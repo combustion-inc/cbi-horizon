@@ -1976,7 +1976,7 @@
           "type": "custom-liquid",
           "name": "Full bundle link (kit page only)",
           "settings": {
-            "custom_liquid": "{%- assign bundle = all_products['beef-wellington-bundle'] -%}\n{%- if product.id != bundle.id -%}\n  <a class=\"button\" href=\"{{ bundle.url }}\">Choose the full bundle</a>\n{%- endif -%}"
+            "custom_liquid": "{%- assign bundle = all_products['beef-wellington-bundle'] -%}\n{%- if product.id != bundle.id -%}\n<p class=\"rte\">\n  <a href=\"{{ bundle.url }}\">Choose the full bundle</a>\n</p>\n{%- endif -%}"
           },
           "blocks": {}
         },
@@ -2225,32 +2225,76 @@
                             "buy_1_current"
                           ]
                         },
-                        "buy_1_price": {
-                          "type": "price",
+                        "product_card_group_gJR46P": {
+                          "type": "_product-card-group",
+                          "name": "t:names.group",
                           "settings": {
-                            "show_sale_price_first": true,
-                            "show_installments": false,
-                            "show_tax_info": false,
-                            "type_preset": "h6",
+                            "content_direction": "column",
+                            "vertical_on_mobile": true,
+                            "horizontal_alignment": "flex-start",
+                            "vertical_alignment": "center",
+                            "align_baseline": false,
+                            "horizontal_alignment_flex_direction_column": "flex-start",
+                            "vertical_alignment_flex_direction_column": "center",
+                            "gap": 12,
                             "width": "fit-content",
-                            "alignment": "left",
-                            "font": "var(--font-heading--family)",
-                            "font_size": "1.5rem",
-                            "line_height": "normal",
-                            "letter_spacing": "normal",
-                            "case": "none",
-                            "text_color": "",
+                            "custom_width": 100,
+                            "width_mobile": "fit-content",
+                            "custom_width_mobile": 100,
+                            "height": "fit",
+                            "custom_height": 100,
+                            "background_media": "none",
+                            "background_color": "",
+                            "video_position": "cover",
+                            "background_image_position": "cover",
+                            "toggle_overlay": false,
+                            "overlay_color": "#00000026",
+                            "overlay_style": "solid",
+                            "gradient_direction": "to top",
+                            "border": "none",
+                            "border_width": 1,
+                            "border_opacity": 100,
+                            "border_color": "",
+                            "border_radius": 0,
+                            "link": "",
+                            "open_in_new_tab": false,
                             "padding-block-start": 0,
                             "padding-block-end": 0,
                             "padding-inline-start": 0,
                             "padding-inline-end": 0
                           },
-                          "blocks": {}
+                          "blocks": {
+                            "price_gxHr6i": {
+                              "type": "price",
+                              "settings": {
+                                "show_sale_price_first": true,
+                                "show_installments": false,
+                                "show_tax_info": false,
+                                "type_preset": "h6",
+                                "width": "fit-content",
+                                "alignment": "left",
+                                "font": "var(--font-heading--family)",
+                                "font_size": "1.5rem",
+                                "line_height": "normal",
+                                "letter_spacing": "normal",
+                                "case": "none",
+                                "text_color": "",
+                                "padding-block-start": 0,
+                                "padding-block-end": 0,
+                                "padding-inline-start": 0,
+                                "padding-inline-end": 0
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "price_gxHr6i"
+                          ]
                         }
                       },
                       "block_order": [
                         "buy_1_info",
-                        "buy_1_price"
+                        "product_card_group_gJR46P"
                       ]
                     }
                   },
@@ -2423,32 +2467,76 @@
                             "buy_2_current"
                           ]
                         },
-                        "buy_2_price": {
-                          "type": "price",
+                        "product_card_group_MCVH64": {
+                          "type": "_product-card-group",
+                          "name": "t:names.group",
                           "settings": {
-                            "show_sale_price_first": true,
-                            "show_installments": false,
-                            "show_tax_info": false,
-                            "type_preset": "h6",
+                            "content_direction": "column",
+                            "vertical_on_mobile": true,
+                            "horizontal_alignment": "flex-start",
+                            "vertical_alignment": "center",
+                            "align_baseline": false,
+                            "horizontal_alignment_flex_direction_column": "flex-start",
+                            "vertical_alignment_flex_direction_column": "center",
+                            "gap": 12,
                             "width": "fit-content",
-                            "alignment": "left",
-                            "font": "var(--font-heading--family)",
-                            "font_size": "1.5rem",
-                            "line_height": "normal",
-                            "letter_spacing": "normal",
-                            "case": "none",
-                            "text_color": "",
+                            "custom_width": 100,
+                            "width_mobile": "fit-content",
+                            "custom_width_mobile": 100,
+                            "height": "fit",
+                            "custom_height": 100,
+                            "background_media": "none",
+                            "background_color": "",
+                            "video_position": "cover",
+                            "background_image_position": "cover",
+                            "toggle_overlay": false,
+                            "overlay_color": "#00000026",
+                            "overlay_style": "solid",
+                            "gradient_direction": "to top",
+                            "border": "none",
+                            "border_width": 1,
+                            "border_opacity": 100,
+                            "border_color": "",
+                            "border_radius": 0,
+                            "link": "",
+                            "open_in_new_tab": false,
                             "padding-block-start": 0,
                             "padding-block-end": 0,
                             "padding-inline-start": 0,
                             "padding-inline-end": 0
                           },
-                          "blocks": {}
+                          "blocks": {
+                            "price_33hgTD": {
+                              "type": "price",
+                              "settings": {
+                                "show_sale_price_first": true,
+                                "show_installments": false,
+                                "show_tax_info": false,
+                                "type_preset": "h6",
+                                "width": "fit-content",
+                                "alignment": "left",
+                                "font": "var(--font-heading--family)",
+                                "font_size": "1.5rem",
+                                "line_height": "normal",
+                                "letter_spacing": "normal",
+                                "case": "none",
+                                "text_color": "",
+                                "padding-block-start": 0,
+                                "padding-block-end": 0,
+                                "padding-inline-start": 0,
+                                "padding-inline-end": 0
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "price_33hgTD"
+                          ]
                         }
                       },
                       "block_order": [
                         "buy_2_info",
-                        "buy_2_price"
+                        "product_card_group_MCVH64"
                       ]
                     }
                   },
