@@ -1,6 +1,7 @@
-{%- render 'button', link: block.settings.link -%}
-
-{%- schema -%}
+{%- if block.settings.link -%}
+  {%- render 'button', link: block.settings.link -%}  
+{%- endif -%}
+{% schema %}
 {
   "name": "t:names.button",
   "tag": null,
@@ -107,4 +108,4 @@
     }
   ]
 }
-{%- endschema -%}
+{% endschema %}
