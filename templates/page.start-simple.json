@@ -446,7 +446,8 @@
         "group_hXMpk9"
       ],
       "custom_css": [
-        ".button:not(.close-button),.button-custom,.popup-link__button {padding: 0.8rem 1.2rem; font-size: 1.2rem; line-height: 1;}",
+        ".button:not(.close-button),.popup-link__button {padding: 0.8rem 1.2rem; font-size: 1.2rem; line-height: 1;}",
+        "h3 {max-width: 300px;}",
         ".popup-link__button svg {margin: 0px -3px 1px -3px;}",
         "@media screen and (min-width: 750px) {.layout-panel-flex--row {flex-wrap: wrap; align-items: stretch; }}",
         ".placeholder-image {display: none;}",
