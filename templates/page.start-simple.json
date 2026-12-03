@@ -523,7 +523,7 @@
                 "height": "fill",
                 "custom_height": 100,
                 "background_media": "none",
-                "background_color": "",
+                "background_color": "{{ settings.color_palette.color7 }}",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -533,13 +533,13 @@
                 "border": "solid",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_color": "",
+                "border_color": "#000000",
                 "border_radius": 20,
                 "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
+                "padding-block-start": 12,
+                "padding-block-end": 12,
                 "padding-inline-start": 12,
                 "padding-inline-end": 12
               },
@@ -552,7 +552,7 @@
                     "width": "100%",
                     "max_width": "narrow",
                     "alignment": "center",
-                    "type_preset": "h6",
+                    "type_preset": "h5",
                     "font": "var(--font-body--family)",
                     "font_size": "1rem",
                     "line_height": "normal",
@@ -575,7 +575,7 @@
                   "name": "t:names.popup_link",
                   "settings": {
                     "behavior": "default",
-                    "heading": "Learn more",
+                    "heading": "Subscribe",
                     "type_preset": "",
                     "padding-block-start": 0,
                     "padding-block-end": 0,
@@ -613,7 +613,9 @@
         "group_hXMpk9"
       ],
       "custom_css": [
-        ".button,.button-custom {padding: 0.25rem 1.2rem; min-height: 44px; height: auto; font-size: 1.2rem; line-height: 1;}"
+        ".button,.button-custom,.popup-link__button {padding: 0.8rem 1.2rem; font-size: 1.2rem; line-height: 1;}",
+        ".popup-link__button {border-radius: var(--style-border-radius-buttons-primary); background-color: var(--button-background-color); color: var(--button-color);}",
+        ".popup-link__button svg {margin: 0px -3px 1px -3px;}"
       ],
       "name": "page",
       "settings": {
