@@ -1,4 +1,4 @@
-{%- if block.settings.link -%}
+{%- if block.settings.link and block.settings.link != "" -%}
   {%- render 'button', link: block.settings.link -%}  
 {%- endif -%}
 {% schema %}
