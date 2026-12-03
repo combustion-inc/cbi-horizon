@@ -446,11 +446,12 @@
         "group_hXMpk9"
       ],
       "custom_css": [
-        ".button,.button-custom,.popup-link__button {padding: 0.8rem 1.2rem; font-size: 1.2rem; line-height: 1;}",
-        ".popup-link__button {border-radius: var(--style-border-radius-buttons-primary); background-color: var(--button-background-color); color: var(--button-color);}",
+        ".button:not(.close-button),.button-custom,.popup-link__button {padding: 0.8rem 1.2rem; font-size: 1.2rem; line-height: 1;}",
         ".popup-link__button svg {margin: 0px -3px 1px -3px;}",
         "@media screen and (min-width: 750px) {.layout-panel-flex--row {flex-wrap: wrap; align-items: stretch; }}",
-        ".placeholder-image {display: none;}"
+        ".placeholder-image {display: none;}",
+        ".close-button svg {width: var(--icon-size-lg); height: var(--icon-size-lg);}",
+        "@media screen and (max-width: 749px) {.dialog-modal {height: revert; width: revert; }}"
       ],
       "name": "page",
       "settings": {
