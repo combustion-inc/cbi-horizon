@@ -108,192 +108,14 @@
           },
           "blocks": {}
         },
-        "content_group_VeB7wR": {
-          "type": "content-group",
-          "name": "Content group",
-          "settings": {
-            "mobj": "setup-guides-1",
-            "items": [],
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 20,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "liquid": ""
-          },
-          "blocks": {
-            "group_CQJjbU": {
-              "type": "group",
-              "name": "t:names.group",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 0,
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "solid",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 20,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 12,
-                "padding-inline-end": 12
-              },
-              "blocks": {
-                "image_JxGhbQ": {
-                  "type": "image",
-                  "name": "t:names.image",
-                  "settings": {
-                    "image": "{{ closest.metaobject.setup_step.image.value }}",
-                    "link": "",
-                    "image_ratio": "adapt",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "group_NVAmpP": {
-                  "type": "group",
-                  "name": "t:names.group",
-                  "settings": {
-                    "content_direction": "column",
-                    "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "center",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 12,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "background_media": "none",
-                    "background_color": "",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 20,
-                    "padding-inline-start": 12,
-                    "padding-inline-end": 12
-                  },
-                  "blocks": {
-                    "button_liquid_QzezCU": {
-                      "type": "button-liquid",
-                      "name": "t:names.button",
-                      "settings": {
-                        "label": "Set up {{ closest.metaobject.setup_step.link.value.text }}",
-                        "link": "{{ closest.metaobject.setup_step.link.value.url }}",
-                        "open_in_new_tab": true,
-                        "style_class": "button",
-                        "width": "fit-content",
-                        "custom_width": 100,
-                        "width_mobile": "fit-content",
-                        "custom_width_mobile": 100
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "button_liquid_QzezCU"
-                  ]
-                }
-              },
-              "block_order": [
-                "image_JxGhbQ",
-                "group_NVAmpP"
-              ]
-            }
-          },
-          "block_order": [
-            "group_CQJjbU"
-          ]
-        },
         "group_hXMpk9": {
           "type": "group",
           "name": "t:names.group",
           "settings": {
             "content_direction": "row",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-end",
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
@@ -326,11 +148,11 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "content_group_FMrRkT": {
+            "content_group_ycmdpe": {
               "type": "content-group",
               "name": "Content group",
               "settings": {
-                "mobj": "setup-guides-2",
+                "mobj": "setup-guides-1",
                 "items": [],
                 "content_direction": "row",
                 "vertical_on_mobile": false,
@@ -340,8 +162,8 @@
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 20,
-                "width": "custom",
-                "custom_width": 66,
+                "width": "fill",
+                "custom_width": 100,
                 "width_mobile": "fit-content",
                 "custom_width_mobile": 100,
                 "height": "fit",
@@ -369,23 +191,23 @@
                 "liquid": ""
               },
               "blocks": {
-                "group_kK7Ere": {
+                "group_CQJjbU": {
                   "type": "group",
                   "name": "t:names.group",
                   "settings": {
                     "content_direction": "column",
-                    "vertical_on_mobile": true,
+                    "vertical_on_mobile": false,
                     "horizontal_alignment": "flex-start",
                     "vertical_alignment": "center",
                     "align_baseline": false,
                     "horizontal_alignment_flex_direction_column": "flex-start",
                     "vertical_alignment_flex_direction_column": "center",
                     "gap": 0,
-                    "width": "fit-content",
-                    "custom_width": 100,
+                    "width": "custom",
+                    "custom_width": 30,
                     "width_mobile": "fit-content",
                     "custom_width_mobile": 100,
-                    "height": "fill",
+                    "height": "fit",
                     "custom_height": 100,
                     "background_media": "none",
                     "background_color": "",
@@ -409,14 +231,14 @@
                     "padding-inline-end": 12
                   },
                   "blocks": {
-                    "image_rhA8Mp": {
+                    "image_JxGhbQ": {
                       "type": "image",
                       "name": "t:names.image",
                       "settings": {
                         "image": "{{ closest.metaobject.setup_step.image.value }}",
                         "link": "",
                         "image_ratio": "adapt",
-                        "width": "fit-content",
+                        "width": "fill",
                         "custom_width": 100,
                         "width_mobile": "fill",
                         "custom_width_mobile": 100,
@@ -433,7 +255,7 @@
                       },
                       "blocks": {}
                     },
-                    "group_jhgYgi": {
+                    "group_NVAmpP": {
                       "type": "group",
                       "name": "t:names.group",
                       "settings": {
@@ -473,12 +295,39 @@
                         "padding-inline-end": 12
                       },
                       "blocks": {
-                        "button_liquid_RFaqbf": {
+                        "text_B6Bq6W": {
+                          "type": "text",
+                          "name": "t:names.text",
+                          "disabled": true,
+                          "settings": {
+                            "text": "<h3>{{ closest.metaobject.setup_step.heading.value }}</h3>",
+                            "width": "fit-content",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "h4",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "text_color": "",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        },
+                        "button_liquid_QzezCU": {
                           "type": "button-liquid",
                           "name": "t:names.button",
                           "settings": {
-                            "label": "Set up {{ closest.metaobject.setup_step.link.value.text }}",
-                            "link": "{{ closest.metaobject.setup_step.link.value.url }}",
+                            "label": "{%- assign link = closest.metaobject.setup_step.link.value  %}{% if link %}Set up {{ link.text -}}{% endif -%}",
+                            "link": "{%- assign link = closest.metaobject.setup_step.link.value -%}{%- if link -%}Set up {{ link.url -}}{%- endif -%}",
                             "open_in_new_tab": true,
                             "style_class": "button",
                             "width": "fit-content",
@@ -490,23 +339,34 @@
                         }
                       },
                       "block_order": [
-                        "button_liquid_RFaqbf"
+                        "text_B6Bq6W",
+                        "button_liquid_QzezCU"
                       ]
+                    },
+                    "custom_liquid_8LAxMt": {
+                      "type": "custom-liquid",
+                      "name": "t:names.custom_liquid",
+                      "settings": {
+                        "custom_liquid": "{% assign parent = closest.metaobject.content_group.content_blocks.value  %}\n{% assign  parent_size = parent.size %}\n{% assign item = parent\n\t| map: 'system'  \n\t| find_index: 'id',  closest.metaobject.setup_step.system.id | plus: 1 %}\n{% if parent_size == item %}\n<div class=\"klaviyo-form-Sxfy8X\"></div>\n{% endif %}"
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
-                    "image_rhA8Mp",
-                    "group_jhgYgi"
+                    "image_JxGhbQ",
+                    "group_NVAmpP",
+                    "custom_liquid_8LAxMt"
                   ]
                 }
               },
               "block_order": [
-                "group_kK7Ere"
+                "group_CQJjbU"
               ]
             },
-            "group_hYeJLB": {
+            "group_xhxPpr": {
               "type": "group",
               "name": "Signup",
+              "disabled": true,
               "settings": {
                 "content_direction": "column",
                 "vertical_on_mobile": true,
@@ -516,11 +376,11 @@
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 12,
-                "width": "fill",
+                "width": "fit-content",
                 "custom_width": 100,
-                "width_mobile": "fill",
+                "width_mobile": "fit-content",
                 "custom_width_mobile": 100,
-                "height": "fill",
+                "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
                 "background_color": "{{ settings.color_palette.color7 }}",
@@ -569,53 +429,29 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
-                },
-                "popup_link_6VGG8z": {
-                  "type": "popup-link",
-                  "name": "t:names.popup_link",
-                  "settings": {
-                    "behavior": "default",
-                    "heading": "Subscribe",
-                    "type_preset": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {
-                    "klaviyo_email_marketing_sms_form_embed_block_YX6hXc": {
-                      "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
-                      "settings": {
-                        "formId": "Sxfy8X"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "klaviyo_email_marketing_sms_form_embed_block_YX6hXc"
-                  ]
                 }
               },
               "block_order": [
-                "text_WNKtVn",
-                "popup_link_6VGG8z"
+                "text_WNKtVn"
               ]
             }
           },
           "block_order": [
-            "content_group_FMrRkT",
-            "group_hYeJLB"
+            "content_group_ycmdpe",
+            "group_xhxPpr"
           ]
         }
       },
       "block_order": [
         "text_fXMeUE",
-        "content_group_VeB7wR",
         "group_hXMpk9"
       ],
       "custom_css": [
         ".button,.button-custom,.popup-link__button {padding: 0.8rem 1.2rem; font-size: 1.2rem; line-height: 1;}",
         ".popup-link__button {border-radius: var(--style-border-radius-buttons-primary); background-color: var(--button-background-color); color: var(--button-color);}",
-        ".popup-link__button svg {margin: 0px -3px 1px -3px;}"
+        ".popup-link__button svg {margin: 0px -3px 1px -3px;}",
+        "@media screen and (min-width: 750px) {.layout-panel-flex--row {flex-wrap: wrap; align-items: stretch; }}",
+        ".placeholder-image {display: none;}"
       ],
       "name": "page",
       "settings": {
