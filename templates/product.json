@@ -495,6 +495,14 @@
               },
               "blocks": {}
             },
+            "custom_liquid_T8VhKL": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{%- assign meta = product.selected_or_first_available_variant.metafields.custom.esd -%}\n{%- unless meta == blank -%}\n<script>\ndocument.addEventListener('variant:update', (event) => {\n  const html = event.detail.data.html;\n  const el = html?.querySelector('[data-variant-metafield]');\n  document.querySelector('#variant-metafield').textContent = el?.textContent || '';\n});\n</script>\n<p\nstyle=\"font-size: 1rem; line-height: unset; margin:0;\"\nclass=\"best-for\" >\n  <strong>Delivery:</strong><span id=\"variant-metafield\" data-variant-metafield=\"{{ meta.value }}\"> {{ meta.value }}</span>\n</p>\n{%- endunless -%}"
+              },
+              "blocks": {}
+            },
             "group_ietxDj": {
               "type": "group",
               "name": "Best for",
@@ -724,6 +732,7 @@
             "divider_VJhene",
             "price_TxBFTN",
             "variant_picker_dCDJRn",
+            "custom_liquid_T8VhKL",
             "group_ietxDj",
             "rebuy_personalization_engine_rebuy_widget_GJxJaz",
             "buy_buttons_eYQEYi",
