@@ -499,7 +499,7 @@
               "type": "custom-liquid",
               "name": "t:names.custom_liquid",
               "settings": {
-                "custom_liquid": "{%- assign meta = product.selected_or_first_available_variant.metafields.custom.esd -%}\n{%- unless meta == blank -%}\n<script>\ndocument.addEventListener('variant:update', (event) => {\n  const html = event.detail.data.html;\n  const el = html?.querySelector('[data-variant-metafield]');\n  document.querySelector('#variant-metafield').textContent = el?.textContent || '';\n});\n</script>\n<p\nstyle=\"font-size: 1rem; line-height: unset; margin:0;\"\nclass=\"best-for\" >\n  <strong>Delivery:</strong><span id=\"variant-metafield\" data-variant-metafield=\"{{ meta.value }}\"> {{ meta.value }}</span>\n</p>\n{%- endunless -%}"
+                "custom_liquid": "{%- assign esd = product.selected_or_first_available_variant.metafields.custom.esd.value -%}\n\n<p\n  class=\"best-for\"\n  style=\"font-size: 1rem; line-height: unset; margin:0;\"\n  data-esd\n  {% if esd == blank %}hidden{% endif %}\n>\n  <strong>Delivery:</strong> <span data-esd-value>{{ esd }}</span>\n</p>\n\n<script>\n  document.addEventListener('variant:update', (event) => {\n    const html = event.detail.data.html;\n    if (!html) return;\n\n    const line = document.querySelector('[data-esd]');\n    if (!line) return;\n\n    const value = html.querySelector('[data-esd-value]')?.textContent.trim() || '';\n    line.querySelector('[data-esd-value]').textContent = value;\n    line.hidden = !value;\n  });\n</script>"
               },
               "blocks": {}
             },
