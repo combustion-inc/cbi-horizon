@@ -272,6 +272,7 @@
                 "text_aGzetp": {
                   "type": "text",
                   "name": "t:names.text",
+                  "disabled": true,
                   "settings": {
                     "text": "<p>{{ closest.product.metafields.card.variant.value }}</p>",
                     "width": "fit-content",
