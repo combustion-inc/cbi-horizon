@@ -2024,7 +2024,6 @@
                     "text_btie8Y": {
                       "type": "text",
                       "name": "t:names.text",
-                      "disabled": true,
                       "settings": {
                         "text": "<p>{{ closest.product.metafields.card.variant.value }}</p>",
                         "width": "fit-content",
