@@ -2024,6 +2024,7 @@
                     "text_btie8Y": {
                       "type": "text",
                       "name": "t:names.text",
+                      "disabled": true,
                       "settings": {
                         "text": "<p>{{ closest.product.metafields.card.variant.value }}</p>",
                         "width": "fit-content",
@@ -2046,11 +2047,20 @@
                         "padding-inline-end": 0
                       },
                       "blocks": {}
+                    },
+                    "custom_liquid_FAiBac": {
+                      "type": "custom-liquid",
+                      "name": "t:names.custom_liquid",
+                      "settings": {
+                        "custom_liquid": "<p style=\"font-size: 14px;\">{{ closest.product.selected_or_first_available_variant.metafields.custom.esd }}</p>"
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
                     "text_pLaJtL",
-                    "text_btie8Y"
+                    "text_btie8Y",
+                    "custom_liquid_FAiBac"
                   ]
                 },
                 "product_card_group_j44wf3": {
@@ -3882,6 +3892,7 @@
                     "text_4bBFaN": {
                       "type": "text",
                       "name": "t:names.text",
+                      "disabled": true,
                       "settings": {
                         "text": "<p>{{ closest.product.metafields.card.variant.value }}</p>",
                         "width": "fit-content",
@@ -3904,11 +3915,20 @@
                         "padding-inline-end": 0
                       },
                       "blocks": {}
+                    },
+                    "custom_liquid_TbAGic": {
+                      "type": "custom-liquid",
+                      "name": "t:names.custom_liquid",
+                      "settings": {
+                        "custom_liquid": "<p style=\"font-size: 14px;\">{{ closest.product.selected_or_first_available_variant.metafields.custom.esd }}</p>"
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
                     "product_title_cfDNKJ",
-                    "text_4bBFaN"
+                    "text_4bBFaN",
+                    "custom_liquid_TbAGic"
                   ]
                 },
                 "product_card_group_J3zMBF": {
@@ -4748,6 +4768,7 @@
                     "text_HAGHhY": {
                       "type": "text",
                       "name": "t:names.text",
+                      "disabled": true,
                       "settings": {
                         "text": "<p>{{ closest.product.metafields.card.variant.value }}</p>",
                         "width": "fit-content",
@@ -4770,11 +4791,20 @@
                         "padding-inline-end": 0
                       },
                       "blocks": {}
+                    },
+                    "custom_liquid_CLjiid": {
+                      "type": "custom-liquid",
+                      "name": "t:names.custom_liquid",
+                      "settings": {
+                        "custom_liquid": "<p style=\"font-size: 14px;\">{{ closest.product.selected_or_first_available_variant.metafields.custom.esd }}</p>"
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
                     "product_title_FppVTp",
-                    "text_HAGHhY"
+                    "text_HAGHhY",
+                    "custom_liquid_CLjiid"
                   ]
                 },
                 "product_card_group_LNTTGP": {
@@ -7208,6 +7238,7 @@
                     "text_8BA7rF": {
                       "type": "text",
                       "name": "t:names.text",
+                      "disabled": true,
                       "settings": {
                         "text": "<p>{{ closest.product.metafields.card.variant.value }}</p>",
                         "width": "fit-content",
@@ -7230,11 +7261,20 @@
                         "padding-inline-end": 0
                       },
                       "blocks": {}
+                    },
+                    "custom_liquid_jY6jYg": {
+                      "type": "custom-liquid",
+                      "name": "t:names.custom_liquid",
+                      "settings": {
+                        "custom_liquid": "<p style=\"font-size: 14px;\">{{ closest.product.selected_or_first_available_variant.metafields.custom.esd }}</p>"
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
                     "product_title_dgT8Ph",
-                    "text_8BA7rF"
+                    "text_8BA7rF",
+                    "custom_liquid_jY6jYg"
                   ]
                 },
                 "product_card_group_bnJRWa": {
