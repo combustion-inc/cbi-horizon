@@ -636,10 +636,10 @@
             "video_player": {
               "type": "lite-vimeo-combustion",
               "settings": {
-                "videoid": "",
+                "videoid": "1253460301",
                 "videotitle": "Beef Wellington, from frozen",
                 "class": "",
-                "aspect": "vertical",
+                "aspect": "fourfive",
                 "autoload": true,
                 "autoplay": true,
                 "muted": true,
@@ -657,7 +657,6 @@
       "block_order": [
         "video_col"
       ],
-      "disabled": true,
       "name": "Video",
       "settings": {
         "content_direction": "column",
@@ -892,6 +891,29 @@
               },
               "blocks": {}
             },
+            "why_2_img": {
+              "type": "image",
+              "settings": {
+                "image": "shopify://shop_images/wellington-plated-topdown.jpg",
+                "link": "",
+                "image_ratio": "square",
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 14,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "why_3_h": {
               "type": "text",
               "settings": {
@@ -989,29 +1011,6 @@
                 "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "why_2_img": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/wellington-plated-topdown.jpg",
-                "link": "",
-                "image_ratio": "square",
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 14,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -1288,6 +1287,31 @@
                 "tool_img_1",
                 "tool_img_2"
               ]
+            },
+            "tool_p2": {
+              "type": "text",
+              "settings": {
+                "text": "<p>These are the three numbers the recipe runs on. Turn on advanced mode in the app to watch all eight sensors at once.</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.foreground }}",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "tool_reads": {
               "type": "group",
@@ -2176,31 +2200,6 @@
                 "read_3"
               ]
             },
-            "tool_p2": {
-              "type": "text",
-              "settings": {
-                "text": "<p>These are the three numbers the recipe runs on. Turn on advanced mode in the app to watch all eight sensors at once.</p>",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "{{ settings.color_palette.foreground }}",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "tool_pull": {
               "type": "group",
               "name": "Pull quote",
@@ -2817,6 +2816,32 @@
                   },
                   "blocks": {}
                 },
+                "recipe_method": {
+                  "type": "text",
+                  "name": "Method",
+                  "settings": {
+                    "text": "<p><strong>Serves</strong> 4 to 6<br><strong>Prep</strong> 4½ hours, plus freezing<br><strong>Cook</strong> 80 minutes</p><ol><li><strong>Prepare the beef.</strong> Trim and season with 1% of its weight in salt. Wrap the meat tightly in plastic wrap, package for sous vide, cook at 130°F (55°C) for 3 hours, and then refrigerate until cold (at least 30 minutes). Shallow-fry in an 80:20 mixture of oil and tallow at 400°F (205°C) for 1 to 2 minutes to develop a medium-brown crust. Blot off excess oil, then chill and refrigerate until needed.</li><li><strong>Prepare the duxelles.</strong> Finely chop the mushrooms and shallots. Cook them together in tallow, oil, or butter with thyme and oregano over medium-low heat until the mixture looks dry, seasoning with salt and pepper to taste. Deglaze with Madeira and continue cooking until the mixture is dry.</li><li><strong>Prepare the cured meat wrapper.</strong> Lay out the slices of lardo on nonstick parchment set on two overlapping sheets of plastic wrap. Work left to right and then bottom to top, overlapping each slice so they hold together as a solid sheet that's the same width as the meat.</li><li><strong>Add the duxelles.</strong> Spread the duxelles over the cured meat sheet with an offset spatula in an even layer about ¼ inch (6mm) thick. Leave about an inch of the cured meat uncovered at the top of the sheet so that it can close the wrapping.</li><li><strong>Wrap the beef.</strong> Coat the tenderloin with pepper and a thin layer of mustard, then place it onto the duxelles about one-third of the way up. Use the plastic wrap to roll things up.</li><li><strong>Wrap in puff pastry.</strong> Roll puff pastry on a floured counter a few inches wider than the meat roll and long enough to wrap around it. Brush the sheet with egg wash, then wrap the pastry tightly around the meat roll. Pinch the ends closed and trim as necessary. Egg wash the surface and cover with the puff pastry lattice (optional). <span style=\"text-decoration:underline\">Make a hole for the Predictive Thermometer and wiggle the probe to make the hole a bit oversized. It will shrink during freezing.</span> Wrap in plastic wrap and freeze until ready to cook and serve. The Wellington can be frozen for months before baking.</li><li><strong>Preheat the oven</strong> to 450°F (230°C).</li><li><strong>Bake the Wellington.</strong> Brush with egg wash and add rosemary sprigs to the lattice windows if you want. <span style=\"text-decoration:underline\">Reinsert the Predictive Thermometer into the hole</span> and bake until the crust is dark golden brown and the surface sensor just beneath the crust has reached 190°F (88°C), which means the crust has cooked through, about 40 minutes. Rotate the Wellington as needed for even browning, and reduce the oven to 350°F (175°C) if the crust is getting too dark too quickly.</li><li><strong>Finish heating the beef.</strong> Once the crust is fully baked, crack the oven door and reduce the oven temperature as low as it goes, at least below 200°F (93°C) and ideally close to 150°F (65°C). Let the meat heat through until the core is at least 105°F (40°C), which takes about another 40 minutes. <span style=\"text-decoration:underline\">Use advanced mode on the Predictive Thermometer to see the temperatures from all 8 sensors.</span> Don't let the surface of the meat exceed 120°F (49°C) during this step, as it will continue to heat to about 130°F (55°C) while the Wellington rests before slicing.</li><li><strong>Slice and serve.</strong></li></ol>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "{{ settings.color_palette.foreground }}",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
                 "recipe_note": {
                   "type": "text",
                   "settings": {
@@ -2841,32 +2866,6 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
-                },
-                "recipe_method": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p><strong>Serves</strong> 4 to 6<br><strong>Prep</strong> 4½ hours, plus freezing<br><strong>Cook</strong> 80 minutes</p><ol><li><strong>Prepare the beef.</strong> Trim and season with 1% of its weight in salt. Wrap the meat tightly in plastic wrap, package for sous vide, cook at 130°F (55°C) for 3 hours, and then refrigerate until cold (at least 30 minutes). Shallow-fry in an 80:20 mixture of oil and tallow at 400°F (205°C) for 1 to 2 minutes to develop a medium-brown crust. Blot off excess oil, then chill and refrigerate until needed.</li><li><strong>Prepare the duxelles.</strong> Finely chop the mushrooms and shallots. Cook them together in tallow, oil, or butter with thyme and oregano over medium-low heat until the mixture looks dry, seasoning with salt and pepper to taste. Deglaze with Madeira and continue cooking until the mixture is dry.</li><li><strong>Prepare the cured meat wrapper.</strong> Lay out the slices of lardo on nonstick parchment set on two overlapping sheets of plastic wrap. Work left to right and then bottom to top, overlapping each slice so they hold together as a solid sheet that's the same width as the meat.</li><li><strong>Add the duxelles.</strong> Spread the duxelles over the cured meat sheet with an offset spatula in an even layer about ¼ inch (6mm) thick. Leave about an inch of the cured meat uncovered at the top of the sheet so that it can close the wrapping.</li><li><strong>Wrap the beef.</strong> Coat the tenderloin with pepper and a thin layer of mustard, then place it onto the duxelles about one-third of the way up. Use the plastic wrap to roll things up.</li><li><strong>Wrap in puff pastry.</strong> Roll puff pastry on a floured counter a few inches wider than the meat roll and long enough to wrap around it. Brush the sheet with egg wash, then wrap the pastry tightly around the meat roll. Pinch the ends closed and trim as necessary. Egg wash the surface and cover with the puff pastry lattice (optional). <span style=\"text-decoration:underline\">Make a hole for the Predictive Thermometer and wiggle the probe to make the hole a bit oversized. It will shrink during freezing.</span> Wrap in plastic wrap and freeze until ready to cook and serve. The Wellington can be frozen for months before baking.</li><li><strong>Preheat the oven</strong> to 450°F (230°C).</li><li><strong>Bake the Wellington.</strong> Brush with egg wash and add rosemary sprigs to the lattice windows if you want. <span style=\"text-decoration:underline\">Reinsert the Predictive Thermometer into the hole</span> and bake until the crust is dark golden brown and the surface sensor just beneath the crust has reached 190°F (88°C), which means the crust has cooked through, about 40 minutes. Rotate the Wellington as needed for even browning, and reduce the oven to 350°F (175°C) if the crust is getting too dark too quickly.</li><li><strong>Finish heating the beef.</strong> Once the crust is fully baked, crack the oven door and reduce the oven temperature as low as it goes, at least below 200°F (93°C) and ideally close to 150°F (65°C). Let the meat heat through until the core is at least 105°F (40°C), which takes about another 40 minutes. <span style=\"text-decoration:underline\">Use advanced mode on the Predictive Thermometer to see the temperatures from all 8 sensors.</span> Don't let the surface of the meat exceed 120°F (49°C) during this step, as it will continue to heat to about 130°F (55°C) while the Wellington rests before slicing.</li><li><strong>Slice and serve.</strong></li></ol>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "{{ settings.color_palette.foreground }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {},
-                  "name": "Method"
                 }
               },
               "block_order": [
@@ -2887,6 +2886,9 @@
       },
       "block_order": [
         "recipe_col"
+      ],
+      "custom_css": [
+        "span[style=\"text-decoration:underline\"] {text-decoration-color: #ffcf4c !important; text-decoration-thickness: 3px !important;}"
       ],
       "name": "Recipe",
       "settings": {
@@ -2916,10 +2918,7 @@
         "border_radius": 0,
         "padding-block-start": 40,
         "padding-block-end": 0
-      },
-      "custom_css": [
-        "span[style=\"text-decoration:underline\"]{text-decoration-color:#ffcf4c!important;text-decoration-thickness:3px!important}"
-      ]
+      }
     },
     "youtube": {
       "type": "section",
