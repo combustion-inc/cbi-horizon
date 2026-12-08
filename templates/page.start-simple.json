@@ -326,7 +326,7 @@
                           "name": "t:names.button",
                           "settings": {
                             "label": "{% if closest.metaobject.setup_step.link %}\n   Set up {{ closest.metaobject.setup_step.link.value.text }}\n{% endif %}",
-                            "link": "{% if closest.metaobject.setup_step.link %}\n   Set up {{ closest.metaobject.setup_step.link.value.url }}\n{% endif %}",
+                            "link": "{% if closest.metaobject.setup_step.link %}{{ closest.metaobject.setup_step.link.value.url }}\n{% endif %}",
                             "open_in_new_tab": true,
                             "style_class": "button",
                             "width": "fit-content",
