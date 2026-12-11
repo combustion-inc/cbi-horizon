@@ -24,7 +24,7 @@
 .wellington-preview-image-close svg{width:20px;height:20px}
 @media(max-width:749px){
  .wellington-preview-recipe{font-size:var(--font-size--lg);padding-bottom:24px}
- .wellington-preview-grid{gap:var(--gap-sm)}
+ .wellington-preview-grid{display:none}
  .wellington-preview-image-dialog{height:auto}
 }
 img[src*="wellington-preview-dec10-hero"]{filter:brightness(1.22)}
