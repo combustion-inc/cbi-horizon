@@ -26,7 +26,7 @@
             "thumbnail_position": "right",
             "thumbnail_width": 44,
             "thumbnail_radius": 0,
-            "aspect_ratio": "1",
+            "aspect_ratio": "adapt",
             "constrain_to_viewport": true,
             "media_fit": "contain",
             "media_radius": 16,
@@ -311,7 +311,7 @@
                             "kit_1_desc": {
                               "type": "text",
                               "settings": {
-                                "text": "<p>Mold, length-adjusting bar, offset spatula and 50 g Activa RM.</p>",
+                                "text": "<p>Mold, length-adjusting bar, offset spatula and 25 g transglutaminase.</p>",
                                 "width": "100%",
                                 "max_width": "none",
                                 "alignment": "left",
@@ -769,9 +769,10 @@
         }
       },
       "custom_css": [
-        ".product-information {--page-width: 90rem;}",
-        "@media screen and (min-width: 750px) {.sticky-add-to-cart__bar {width: var(--narrow-page-width); max-width: 90vw; }}",
-        ".product-card:has(.is-current) .product-card__content {border-color: #121212; background: #ffebb8; box-shadow: inset 0 0 0 1px #121212;}"
+        ".product-information{--page-width:90rem}",
+        "@media(min-width:750px){.sticky-add-to-cart__bar{width:var(--narrow-page-width);max-width:90vw}}",
+        ".product-card:has(.is-current) .product-card__content{border-color:#121212;background:#ffebb8;box-shadow:inset 0 0 0 1px #121212}",
+        "@media(max-width:749px){.media-gallery--grid slideshow-component{display:none}.media-gallery--grid .media-gallery__grid{display:grid;grid-template-columns:1fr 1fr}.media-gallery__grid>:first-child{grid-column:1/-1}}"
       ],
       "settings": {
         "content_width": "content-center-aligned",
@@ -783,544 +784,6 @@
         "background_color": "",
         "padding-block-start": 60,
         "padding-block-end": 0
-      }
-    },
-    "anchor_method": {
-      "type": "custom-liquid",
-      "name": "Anchor #method",
-      "settings": {
-        "custom_liquid": "<div id=\"method\"></div>",
-        "background_color": "",
-        "section_width": "page-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
-    "method": {
-      "type": "section",
-      "blocks": {
-        "method_title": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>How to Build Your Wellington the Easy Way</h2>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h3",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "method_intro": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Build the layers in the mold, roll them around the beef, then chill overnight. Open each step for its ingredients and method.</p>",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "left",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "method_steps": {
-          "type": "content-group",
-          "name": "Steps (wellington-method)",
-          "settings": {
-            "mobj": "wellington-method",
-            "items": [],
-            "content_direction": "row",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 40,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "liquid": ""
-          },
-          "blocks": {
-            "step": {
-              "type": "group",
-              "name": "Step",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "space-between",
-                "gap": 12,
-                "width": "custom",
-                "custom_width": 46,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "step_copy": {
-                  "type": "group",
-                  "name": "Step image + text",
-                  "settings": {
-                    "content_direction": "column",
-                    "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 12,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "background_media": "none",
-                    "background_color": "",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {
-                    "step_img": {
-                      "type": "image",
-                      "settings": {
-                        "image": "{{ closest.metaobject.setup_step.image.value }}",
-                        "link": "",
-                        "image_ratio": "landscape",
-                        "width": "fill",
-                        "custom_width": 100,
-                        "width_mobile": "fill",
-                        "custom_width_mobile": 100,
-                        "height": "fit",
-                        "border": "none",
-                        "border_width": 1,
-                        "border_opacity": 100,
-                        "border_color": "",
-                        "border_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    },
-                    "step_title_row": {
-                      "type": "group",
-                      "name": "Number + heading",
-                      "settings": {
-                        "content_direction": "row",
-                        "vertical_on_mobile": false,
-                        "horizontal_alignment": "flex-start",
-                        "vertical_alignment": "flex-start",
-                        "align_baseline": false,
-                        "horizontal_alignment_flex_direction_column": "flex-start",
-                        "vertical_alignment_flex_direction_column": "center",
-                        "gap": 8,
-                        "width": "fill",
-                        "custom_width": 100,
-                        "width_mobile": "fill",
-                        "custom_width_mobile": 100,
-                        "height": "fit",
-                        "custom_height": 100,
-                        "background_media": "none",
-                        "background_color": "",
-                        "video_position": "cover",
-                        "background_image_position": "cover",
-                        "toggle_overlay": false,
-                        "overlay_color": "#00000026",
-                        "overlay_style": "solid",
-                        "gradient_direction": "to top",
-                        "border": "none",
-                        "border_width": 1,
-                        "border_opacity": 100,
-                        "border_color": "",
-                        "border_radius": 0,
-                        "link": "",
-                        "open_in_new_tab": false,
-                        "placeholder": "",
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {
-                        "step_num": {
-                          "type": "custom-liquid",
-                          "name": "Step number",
-                          "settings": {
-                            "custom_liquid": "<p class=\"h4\">{{ closest.metaobject.content_group.content_blocks.value | map: 'system' | find_index: 'id', closest.metaobject.setup_step.system.id | plus: 1 }}.</p>"
-                          },
-                          "blocks": {}
-                        },
-                        "step_title": {
-                          "type": "text",
-                          "settings": {
-                            "text": "<h3>{{ closest.metaobject.setup_step.heading.value }}</h3>",
-                            "width": "100%",
-                            "max_width": "normal",
-                            "alignment": "left",
-                            "type_preset": "h4",
-                            "font": "var(--font-body--family)",
-                            "font_size": "1rem",
-                            "line_height": "normal",
-                            "letter_spacing": "normal",
-                            "case": "none",
-                            "wrap": "pretty",
-                            "text_color": "",
-                            "background": false,
-                            "background_color": "#00000026",
-                            "corner_radius": 0,
-                            "padding-block-start": 0,
-                            "padding-block-end": 0,
-                            "padding-inline-start": 0,
-                            "padding-inline-end": 0
-                          },
-                          "blocks": {}
-                        }
-                      },
-                      "block_order": [
-                        "step_num",
-                        "step_title"
-                      ]
-                    },
-                    "step_text": {
-                      "type": "text",
-                      "settings": {
-                        "text": "{{ closest.metaobject.setup_step.body | metafield_tag }}",
-                        "width": "100%",
-                        "max_width": "none",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "text_color": "",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "step_img",
-                    "step_title_row",
-                    "step_text"
-                  ]
-                },
-                "step_more": {
-                  "type": "accordion",
-                  "name": "Details",
-                  "settings": {
-                    "icon": "plus",
-                    "dividers": true,
-                    "divider_color": "",
-                    "type_preset": "h6",
-                    "background_color": "",
-                    "text_color": "",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {
-                    "step_row": {
-                      "type": "_accordion-row",
-                      "settings": {
-                        "heading": "Recipe and details",
-                        "open_by_default": false,
-                        "icon": "none",
-                        "width": 20
-                      },
-                      "blocks": {
-                        "details_group": {
-                          "type": "content-group",
-                          "name": "Details (repeats per child)",
-                          "settings": {
-                            "mobj": "",
-                            "items": "{{ closest.metaobject.setup_step.details.value }}",
-                            "content_direction": "column",
-                            "vertical_on_mobile": true,
-                            "horizontal_alignment": "flex-start",
-                            "vertical_alignment": "center",
-                            "align_baseline": false,
-                            "horizontal_alignment_flex_direction_column": "flex-start",
-                            "vertical_alignment_flex_direction_column": "center",
-                            "gap": 12,
-                            "width": "fill",
-                            "custom_width": 100,
-                            "width_mobile": "fill",
-                            "custom_width_mobile": 100,
-                            "height": "fit",
-                            "custom_height": 100,
-                            "background_media": "none",
-                            "background_color": "",
-                            "video_position": "cover",
-                            "background_image_position": "cover",
-                            "toggle_overlay": false,
-                            "overlay_color": "#00000026",
-                            "overlay_style": "solid",
-                            "gradient_direction": "to top",
-                            "border": "none",
-                            "border_width": 1,
-                            "border_opacity": 100,
-                            "border_color": "",
-                            "border_radius": 0,
-                            "link": "",
-                            "open_in_new_tab": false,
-                            "placeholder": "",
-                            "padding-block-start": 0,
-                            "padding-block-end": 0,
-                            "padding-inline-start": 0,
-                            "padding-inline-end": 0,
-                            "liquid": ""
-                          },
-                          "blocks": {
-                            "detail_heading": {
-                              "type": "text",
-                              "name": "Heading",
-                              "settings": {
-                                "text": "<h4>{{ closest.metaobject.setup_step.heading.value }}</h4>",
-                                "width": "100%",
-                                "max_width": "none",
-                                "alignment": "left",
-                                "type_preset": "custom",
-                                "font": "var(--font-subheading--family)",
-                                "font_size": "1.125rem",
-                                "line_height": "normal",
-                                "letter_spacing": "normal",
-                                "case": "none",
-                                "wrap": "pretty",
-                                "text_color": "",
-                                "background": false,
-                                "background_color": "#00000026",
-                                "corner_radius": 0,
-                                "padding-block-start": 0,
-                                "padding-block-end": 0,
-                                "padding-inline-start": 0,
-                                "padding-inline-end": 0
-                              },
-                              "blocks": {}
-                            },
-                            "detail_body": {
-                              "type": "text",
-                              "name": "Body",
-                              "settings": {
-                                "text": "{{ closest.metaobject.setup_step.body | metafield_tag }}",
-                                "width": "100%",
-                                "max_width": "none",
-                                "alignment": "left",
-                                "type_preset": "custom",
-                                "font": "var(--font-body--family)",
-                                "font_size": "1rem",
-                                "line_height": "normal",
-                                "letter_spacing": "normal",
-                                "case": "none",
-                                "wrap": "pretty",
-                                "text_color": "",
-                                "background": false,
-                                "background_color": "#00000026",
-                                "corner_radius": 0,
-                                "padding-block-start": 0,
-                                "padding-block-end": 0,
-                                "padding-inline-start": 0,
-                                "padding-inline-end": 0
-                              },
-                              "blocks": {}
-                            }
-                          },
-                          "block_order": [
-                            "detail_heading",
-                            "detail_body"
-                          ]
-                        }
-                      },
-                      "block_order": [
-                        "details_group"
-                      ]
-                    }
-                  },
-                  "block_order": [
-                    "step_row"
-                  ]
-                }
-              },
-              "block_order": [
-                "step_copy",
-                "step_more"
-              ]
-            }
-          },
-          "block_order": [
-            "step"
-          ]
-        },
-        "method_recipe_link": {
-          "type": "text",
-          "settings": {
-            "text": "<p><a href=\"#recipe\">See the recipe</a></p>",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "left",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "method_title",
-        "method_intro",
-        "method_steps",
-        "method_recipe_link"
-      ],
-      "custom_css": [
-        "@media screen and (min-width: 750px) {.layout-panel-flex--row {flex-wrap: wrap; align-items: stretch; } .accordion:not(:has(details[open])) {display: flex; flex-direction: column; justify-content: flex-end; }}"
-      ],
-      "name": "How to build",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 32,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 56,
-        "padding-block-end": 56
       }
     },
     "anchor_inside": {
@@ -1385,7 +848,7 @@
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h3",
+            "type_preset": "h2",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "line_height": "normal",
@@ -1448,16 +911,15 @@
           "blocks": {
             "inc_item": {
               "type": "group",
-              "name": "Included item",
               "settings": {
                 "content_direction": "column",
                 "vertical_on_mobile": true,
                 "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
+                "vertical_alignment": "flex-start",
                 "align_baseline": false,
                 "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "gap": 16,
                 "width": "custom",
                 "custom_width": 46,
                 "width_mobile": "fill",
@@ -1486,82 +948,37 @@
                 "padding-inline-end": 0
               },
               "blocks": {
-                "inc_panel": {
-                  "type": "group",
-                  "name": "Image panel",
+                "inc_img": {
+                  "type": "image",
                   "settings": {
-                    "content_direction": "column",
-                    "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 0,
+                    "image": "{{ closest.metaobject.setup_step.image.value }}",
+                    "link": "",
+                    "image_ratio": "adapt",
                     "width": "fill",
                     "custom_width": 100,
                     "width_mobile": "fill",
                     "custom_width_mobile": 100,
                     "height": "fit",
-                    "custom_height": 100,
-                    "background_media": "none",
-                    "background_color": "{{ settings.color_palette.color7 }}",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
                     "border": "none",
                     "border_width": 1,
                     "border_opacity": 100,
                     "border_color": "",
-                    "border_radius": 14,
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
+                    "border_radius": 12,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
-                  "blocks": {
-                    "inc_img": {
-                      "type": "image",
-                      "settings": {
-                        "image": "{{ closest.metaobject.setup_step.image.value }}",
-                        "link": "",
-                        "image_ratio": "square",
-                        "width": "fill",
-                        "custom_width": 100,
-                        "width_mobile": "fill",
-                        "custom_width_mobile": 100,
-                        "height": "fit",
-                        "border": "none",
-                        "border_width": 1,
-                        "border_opacity": 100,
-                        "border_color": "",
-                        "border_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "inc_img"
-                  ]
+                  "blocks": {}
                 },
                 "inc_title": {
                   "type": "text",
                   "settings": {
                     "text": "<h3>{{ closest.metaobject.setup_step.heading.value }}</h3>",
                     "width": "100%",
-                    "max_width": "normal",
+                    "max_width": "none",
                     "alignment": "left",
-                    "type_preset": "h5",
+                    "type_preset": "h4",
                     "font": "var(--font-body--family)",
                     "font_size": "1rem",
                     "line_height": "normal",
@@ -1593,7 +1010,7 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
-                    "text_color": "",
+                    "text_color": "#55534e",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -1606,7 +1023,7 @@
                 }
               },
               "block_order": [
-                "inc_panel",
+                "inc_img",
                 "inc_title",
                 "inc_text"
               ]
@@ -1653,6 +1070,863 @@
         "border_radius": 0,
         "padding-block-start": 56,
         "padding-block-end": 56
+      }
+    },
+    "anchor_method": {
+      "type": "custom-liquid",
+      "name": "Anchor #method",
+      "settings": {
+        "custom_liquid": "<div id=\"method\"></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "method": {
+      "type": "section",
+      "blocks": {
+        "method_title": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>How to Build Your Wellington the Easy Way</h2>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "method_recipe_link": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Expand a step for its recipe and photos.</p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "method_equipment": {
+          "type": "accordion",
+          "name": "Details",
+          "settings": {
+            "icon": "plus",
+            "dividers": true,
+            "divider_color": "#d8d6ce",
+            "type_preset": "h6",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "method_eq_row": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Equipment you’ll need",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "method_eq_list": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<ul><li>Kitchen scale</li><li>Food processor</li><li>Rolling pin</li><li>Oven-safe rack</li><li>Pastry brush</li><li>Thermometer</li></ul>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "method_eq_list"
+              ]
+            }
+          },
+          "block_order": [
+            "method_eq_row"
+          ]
+        },
+        "method_steps": {
+          "type": "content-group",
+          "name": "Steps (wellington-method)",
+          "settings": {
+            "mobj": "wellington-method",
+            "items": [],
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 48,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "liquid": ""
+          },
+          "blocks": {
+            "step": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "gap": 16,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "step_row": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "row",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "flex-start",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "flex-start",
+                    "gap": 32,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "background_media": "none",
+                    "background_color": "",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_color": "",
+                    "border_radius": 0,
+                    "link": "",
+                    "open_in_new_tab": false,
+                    "placeholder": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {
+                    "step_media": {
+                      "type": "group",
+                      "settings": {
+                        "content_direction": "column",
+                        "vertical_on_mobile": true,
+                        "horizontal_alignment": "flex-start",
+                        "vertical_alignment": "flex-start",
+                        "align_baseline": false,
+                        "horizontal_alignment_flex_direction_column": "flex-start",
+                        "vertical_alignment_flex_direction_column": "flex-start",
+                        "gap": 16,
+                        "width": "custom",
+                        "custom_width": 45,
+                        "width_mobile": "fill",
+                        "custom_width_mobile": 100,
+                        "height": "fit",
+                        "custom_height": 100,
+                        "background_media": "none",
+                        "background_color": "",
+                        "video_position": "cover",
+                        "background_image_position": "cover",
+                        "toggle_overlay": false,
+                        "overlay_color": "#00000026",
+                        "overlay_style": "solid",
+                        "gradient_direction": "to top",
+                        "border": "none",
+                        "border_width": 1,
+                        "border_opacity": 100,
+                        "border_color": "",
+                        "border_radius": 0,
+                        "link": "",
+                        "open_in_new_tab": false,
+                        "placeholder": "",
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {
+                        "step_img": {
+                          "type": "image",
+                          "settings": {
+                            "image": "{{ closest.metaobject.setup_step.image.value }}",
+                            "link": "",
+                            "image_ratio": "landscape",
+                            "width": "fill",
+                            "custom_width": 100,
+                            "width_mobile": "fill",
+                            "custom_width_mobile": 100,
+                            "height": "fit",
+                            "border": "none",
+                            "border_width": 1,
+                            "border_opacity": 100,
+                            "border_color": "",
+                            "border_radius": 12,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "step_img"
+                      ]
+                    },
+                    "step_copy": {
+                      "type": "group",
+                      "settings": {
+                        "content_direction": "column",
+                        "vertical_on_mobile": true,
+                        "horizontal_alignment": "flex-start",
+                        "vertical_alignment": "flex-start",
+                        "align_baseline": false,
+                        "horizontal_alignment_flex_direction_column": "flex-start",
+                        "vertical_alignment_flex_direction_column": "flex-start",
+                        "gap": 16,
+                        "width": "fill",
+                        "custom_width": 100,
+                        "width_mobile": "fill",
+                        "custom_width_mobile": 100,
+                        "height": "fit",
+                        "custom_height": 100,
+                        "background_media": "none",
+                        "background_color": "",
+                        "video_position": "cover",
+                        "background_image_position": "cover",
+                        "toggle_overlay": false,
+                        "overlay_color": "#00000026",
+                        "overlay_style": "solid",
+                        "gradient_direction": "to top",
+                        "border": "none",
+                        "border_width": 1,
+                        "border_opacity": 100,
+                        "border_color": "",
+                        "border_radius": 0,
+                        "link": "",
+                        "open_in_new_tab": false,
+                        "placeholder": "",
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {
+                        "step_title": {
+                          "type": "custom-liquid",
+                          "settings": {
+                            "custom_liquid": "<h3 class=\"h5\">{{ closest.metaobject.content_group.content_blocks.value | map: 'system' | find_index: 'id', closest.metaobject.setup_step.system.id | plus: 1 }}. {{ closest.metaobject.setup_step.heading.value }}</h3>"
+                          },
+                          "blocks": {}
+                        },
+                        "step_text": {
+                          "type": "text",
+                          "settings": {
+                            "text": "{{ closest.metaobject.setup_step.body | metafield_tag }}",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "custom",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "text_color": "#55534e",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "step_title",
+                        "step_text"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "step_media",
+                    "step_copy"
+                  ]
+                },
+                "step_more": {
+                  "type": "content-group",
+                  "name": "Steps (wellington-method)",
+                  "settings": {
+                    "mobj": "",
+                    "items": "{{ closest.metaobject.setup_step.details.value }}",
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "flex-start",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "gap": 16,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "background_media": "none",
+                    "background_color": "",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_color": "",
+                    "border_radius": 0,
+                    "link": "",
+                    "open_in_new_tab": false,
+                    "placeholder": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "liquid": ""
+                  },
+                  "blocks": {
+                    "step_recipe": {
+                      "type": "accordion",
+                      "settings": {
+                        "icon": "plus",
+                        "dividers": true,
+                        "divider_color": "#d8d6ce",
+                        "type_preset": "h6",
+                        "background_color": "",
+                        "text_color": "",
+                        "border": "none",
+                        "border_width": 1,
+                        "border_opacity": 100,
+                        "border_color": "",
+                        "border_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {
+                        "step_recipe_row": {
+                          "type": "_accordion-row",
+                          "settings": {
+                            "heading": "{{ closest.metaobject.setup_step.heading.value }}",
+                            "open_by_default": false,
+                            "icon": "none",
+                            "width": 20
+                          },
+                          "blocks": {
+                            "step_recipe_content": {
+                              "type": "custom-liquid",
+                              "settings": {
+                                "custom_liquid": "{%- assign r = closest.metaobject.setup_step -%}<div class=\"wr rte\">{{ r.body | metafield_tag }}<ol>{%- for s in r.details.value -%}<li><p><strong>{{ s.heading.value }}</strong></p>{{ s.body | metafield_tag }}{%- if s.image.value -%}<figure>{{ s.image.value | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 800, 1200, 1600', sizes: '(min-width: 750px) 760px, 100vw' }}</figure>{%- endif -%}</li>{%- endfor -%}</ol></div>"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "step_recipe_content"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "step_recipe_row"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "step_recipe"
+                  ]
+                }
+              },
+              "block_order": [
+                "step_row",
+                "step_more"
+              ]
+            }
+          },
+          "block_order": [
+            "step"
+          ]
+        }
+      },
+      "block_order": [
+        "method_title",
+        "method_recipe_link",
+        "method_equipment",
+        "method_steps"
+      ],
+      "custom_css": [
+        ".wr{max-width:760px;padding-block:8px 32px}",
+        ".wr h4{font-size:18px;font-weight:500;margin:24px 0 18px}",
+        ".wr h4:first-child{margin-top:0}",
+        ".wr :is(p,li){font-size:16px;line-height:1.6}",
+        ".wr ol{padding-left:24px}",
+        ".wr ol>li+li{margin-top:28px}",
+        ".wr ol p{color:#55534e;margin:0}",
+        ".wr ol p:first-child{font-size:18px;color:inherit;margin-bottom:8px}",
+        ".wr figure{margin:16px 0 0}",
+        ".wr img{width:100%;height:auto;border-radius:12px}"
+      ],
+      "name": "How to build",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "anchor_joining": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"joining-beef\"></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "joining": {
+      "type": "section",
+      "blocks": {
+        "joining_line": {
+          "type": "group",
+          "name": "Line",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 0,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 15,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "joining_title": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Get more from your tenderloin with meat glue</h2>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "joining_intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Turn the uneven end pieces into another Wellington or extra steaks. The kit’s meat glue (Activa RM) bonds them overnight in the fridge, so they hold together during cooking.</p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "joining_steps": {
+          "type": "content-group",
+          "name": "Steps (wellington-method)",
+          "settings": {
+            "mobj": "wellington-bonding",
+            "items": [],
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 32,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "liquid": ""
+          },
+          "blocks": {
+            "joining_step": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "gap": 16,
+                "width": "custom",
+                "custom_width": 46,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "joining_img": {
+                  "type": "image",
+                  "settings": {
+                    "image": "{{ closest.metaobject.setup_step.image.value }}",
+                    "link": "",
+                    "image_ratio": "landscape",
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_color": "",
+                    "border_radius": 12,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "joining_title": {
+                  "type": "custom-liquid",
+                  "settings": {
+                    "custom_liquid": "<h3 class=\"h5\">{{ closest.metaobject.content_group.content_blocks.value | map: 'system' | find_index: 'id', closest.metaobject.setup_step.system.id | plus: 1 }}. {{ closest.metaobject.setup_step.heading.value }}</h3>"
+                  },
+                  "blocks": {}
+                },
+                "joining_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "{{ closest.metaobject.setup_step.body | metafield_tag }}",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "#55534e",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "joining_img",
+                "joining_title",
+                "joining_text"
+              ]
+            }
+          },
+          "block_order": [
+            "joining_step"
+          ]
+        }
+      },
+      "block_order": [
+        "joining_line",
+        "joining_title",
+        "joining_intro",
+        "joining_steps"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 750px) {.layout-panel-flex--row {flex-wrap: wrap; align-items: stretch; }}"
+      ],
+      "name": "How to build",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "anchor_adjustment": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"adjustment\"></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "adjustment": {
@@ -1727,7 +2001,7 @@
         "adjust_intro": {
           "type": "text",
           "settings": {
-            "text": "<p>The 40 cm length wraps around the roast; the 20 cm width runs along it. Fit the length-adjusting bar to make a shorter wrap for a slimmer tenderloin or roulade, leaving enough to overlap at the seam.</p>",
+            "text": "<p>The 40 cm length wraps around the roast; the 20 cm width runs along it. Measure around the thickest part of your roast, allowing extra for the fillings and a 3 cm sealing strip. Place the bar at the next row of diamonds beyond that length.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
@@ -1819,11 +2093,13 @@
         "adjust_guide"
       ],
       "custom_css": [
-        ".splide-parent .flex {align-items: center;}",
-        ".splide-parent p {font-size: var(--font-size--md);}",
-        ".splide-parent :is(span, button) {font-size: var(--font-size--sm);}",
-        ".splide__arrows {--button-padding-block: 8px; --button-padding-inline: 16px;}",
-        ".splide__slide .metafield-rich_text_field {padding: 20px 28px 0;}"
+        ".splide-parent .flex{align-items:center;flex-wrap:wrap;gap:8px}",
+        ".splide-parent p{font-size:var(--font-size--md)}",
+        ".splide-parent :is(span,button){font-size:var(--font-size--sm)}",
+        ".splide__arrows{--button-padding-block:8px;--button-padding-inline:16px}",
+        ".splide__slide .metafield-rich_text_field{padding:20px 28px 0}",
+        ".shopify-block:has(.splide-block),.splide-block{width:100%;min-width:0}",
+        "@media(max-width:749px){.splide-parent .flex{--padding-inline-start:16px!important;--padding-inline-end:16px!important}}"
       ],
       "name": "Sizing",
       "settings": {
@@ -1853,6 +2129,16 @@
         "border_radius": 0,
         "padding-block-start": 56,
         "padding-block-end": 56
+      }
+    },
+    "anchor_thermometer": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"thermometer\"></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "thermometer": {
@@ -1927,7 +2213,7 @@
         "therm_img": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/wellington-temperature-awareness-eight-sensors.webp",
+            "image": "shopify://shop_images/wellington-temperature-kitchen.jpg",
             "link": "",
             "image_ratio": "adapt",
             "width": "fill",
@@ -1950,7 +2236,7 @@
         "therm_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Know how the beef is cooking beneath the crust. Eight sensors let TrueCore find its coolest point. The Kitchen Display shows the temperature and time remaining, with Wi-Fi for checking the cook in the Combustion app.</p>",
+            "text": "<p>Eight sensors let TrueCore find the coolest point inside your beef. Follow the temperature and time remaining on the Kitchen Display, or check the cook over Wi-Fi in the Combustion app.</p><p>Illustrative readings; follow the recipe’s oven settings.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
@@ -1976,10 +2262,54 @@
           "type": "custom-liquid",
           "name": "Full bundle link (kit page only)",
           "settings": {
-            "custom_liquid": "{%- assign bundle = all_products['beef-wellington-bundle'] -%}\n{%- if product.id != bundle.id -%}\n<p class=\"rte\">\n  <a href=\"{{ bundle.url }}\">Choose the full bundle</a>\n</p>\n{%- endif -%}"
+            "custom_liquid": "{%- assign bundle = all_products['beef-wellington-bundle'] -%}\n{%- if product.id != bundle.id -%}\n<p class=\"rte\">\n  <a href=\"{{ bundle.url }}\">Choose the full bundle — {{ bundle.price | money_without_trailing_zeros }}</a>\n</p>\n{%- endif -%}"
           },
           "blocks": {}
-        },
+        }
+      },
+      "block_order": [
+        "therm_line",
+        "therm_title",
+        "therm_img",
+        "therm_text",
+        "therm_bundle_link"
+      ],
+      "custom_css": [
+        ".product-card:not(:has(.is-current)) {display: none;}"
+      ],
+      "name": "Thermometer",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "buy": {
+      "type": "section",
+      "blocks": {
         "therm_buy": {
           "type": "group",
           "name": "Purchase (current product)",
@@ -2188,7 +2518,7 @@
                             "buy_1_desc": {
                               "type": "text",
                               "settings": {
-                                "text": "<p>Mold, length-adjusting bar, offset spatula and 50 g Activa RM.</p>",
+                                "text": "<p>Mold, length-adjusting bar, offset spatula and 25 g transglutaminase.</p>",
                                 "width": "100%",
                                 "max_width": "none",
                                 "alignment": "left",
@@ -2554,7 +2884,7 @@
               "type": "custom-liquid",
               "name": "Add to cart",
               "settings": {
-                "custom_liquid": "{%- assign v = product.selected_or_first_available_variant -%}\n{%- if v.available -%}\n  <a class=\"button\" href=\"{{ routes.cart_add_url }}?id={{ v.id }}&quantity=1\">Add to cart</a>\n{%- else -%}\n  <span class=\"button\" aria-disabled=\"true\">Sold out</span>\n{%- endif -%}"
+                "custom_liquid": "{%- assign v = product.selected_or_first_available_variant -%}\n{%- if v.available -%}\n  <a class=\"button\" href=\"{{ routes.cart_add_url }}?id={{ v.id }}&quantity=1\">Add to cart — {{ v.price | money_without_trailing_zeros }}</a>\n{%- else -%}\n  <span class=\"button\" aria-disabled=\"true\">Sold out</span>\n{%- endif -%}"
               },
               "blocks": {}
             }
@@ -2566,13 +2896,9 @@
         }
       },
       "block_order": [
-        "therm_line",
-        "therm_title",
-        "therm_img",
-        "therm_text",
-        "therm_bundle_link",
         "therm_buy"
       ],
+      "disabled": true,
       "custom_css": [
         ".product-card:not(:has(.is-current)) {display: none;}"
       ],
@@ -2637,7 +2963,7 @@
         "watch_img": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/food-and-mat-hero-v7.webp",
+            "image": "shopify://shop_images/wellington-hero-full-probe.jpg",
             "link": "",
             "image_ratio": "landscape",
             "width": "fill",
@@ -2780,7 +3106,7 @@
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h3",
+            "type_preset": "h2",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "line_height": "normal",
@@ -2801,7 +3127,7 @@
         "recipe_intro": {
           "type": "text",
           "settings": {
-            "text": "<p>A patterned brioche crust, spinach and mushroom duxelles around a beef tenderloin. Here’s how the components come together.</p><p>Open the illustrated steps above for component recipes and preparation details. The complete cooking schedule will accompany the video.</p>",
+            "text": "<p>For one full-size mold. Salt the beef the night before. Use homemade or unsalted store-bought stock for the duxelles and sauce.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
@@ -2823,16 +3149,16 @@
           },
           "blocks": {}
         },
-        "recipe_acc": {
+        "recipe_equipment": {
           "type": "accordion",
-          "name": "Recipe",
+          "name": "Details",
           "settings": {
             "icon": "plus",
             "dividers": true,
-            "divider_color": "",
+            "divider_color": "#d8d6ce",
             "type_preset": "h6",
             "background_color": "",
-            "text_color": "",
+            "text_color": "{{ settings.color_palette.color5 }}",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
@@ -2844,274 +3170,165 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "recipe_ingredients": {
+            "recipe_eq_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "Ingredients by component",
+                "heading": "Equipment you’ll need",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
               },
               "blocks": {
-                "ing_group": {
-                  "type": "content-group",
-                  "name": "wellington-ingredients",
+                "recipe_eq_list": {
+                  "type": "text",
                   "settings": {
-                    "mobj": "wellington-ingredients",
-                    "items": [],
-                    "content_direction": "column",
-                    "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 12,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "background_media": "none",
-                    "background_color": "",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
+                    "text": "<ul><li>Kitchen scale</li><li>Food processor</li><li>Rolling pin</li><li>Oven-safe rack</li><li>Pastry brush</li><li>Thermometer</li></ul>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0,
-                    "liquid": ""
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "recipe_eq_list"
+              ]
+            }
+          },
+          "block_order": [
+            "recipe_eq_row"
+          ]
+        },
+        "recipe_list": {
+          "type": "content-group",
+          "name": "Steps (wellington-method)",
+          "settings": {
+            "mobj": "wellington-recipes",
+            "items": [],
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 0,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "liquid": ""
+          },
+          "blocks": {
+            "recipe_item": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "divider_color": "#d8d6ce",
+                "type_preset": "h6",
+                "background_color": "",
+                "text_color": "",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "recipe_item_row": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "{{ closest.metaobject.setup_step.heading.value }}",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
                   },
                   "blocks": {
-                    "ing_text": {
-                      "type": "text",
-                      "name": "Heading + body",
+                    "recipe_item_content": {
+                      "type": "custom-liquid",
                       "settings": {
-                        "text": "<p><strong>{{ closest.metaobject.setup_step.heading.value }}</strong></p>{{ closest.metaobject.setup_step.body | metafield_tag }}",
-                        "width": "fit-content",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "text_color": "",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
+                        "custom_liquid": "{%- assign r = closest.metaobject.setup_step -%}<div class=\"wr rte\">{{ r.body | metafield_tag }}<ol>{%- for s in r.details.value -%}<li><p><strong>{{ s.heading.value }}</strong></p>{{ s.body | metafield_tag }}{%- if s.image.value -%}<figure>{{ s.image.value | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 800, 1200, 1600', sizes: '(min-width: 750px) 760px, 100vw' }}</figure>{%- endif -%}</li>{%- endfor -%}</ol></div>"
                       },
                       "blocks": {}
                     }
                   },
                   "block_order": [
-                    "ing_text"
+                    "recipe_item_content"
                   ]
                 }
               },
               "block_order": [
-                "ing_group"
-              ]
-            },
-            "recipe_preparation": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Preparing and assembling the layers",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "prep_group": {
-                  "type": "content-group",
-                  "name": "wellington-preparation",
-                  "settings": {
-                    "mobj": "wellington-preparation",
-                    "items": [],
-                    "content_direction": "column",
-                    "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 12,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "background_media": "none",
-                    "background_color": "",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0,
-                    "liquid": ""
-                  },
-                  "blocks": {
-                    "prep_row": {
-                      "type": "group",
-                      "name": "Number + text",
-                      "settings": {
-                        "content_direction": "row",
-                        "vertical_on_mobile": false,
-                        "horizontal_alignment": "flex-start",
-                        "vertical_alignment": "flex-start",
-                        "align_baseline": false,
-                        "horizontal_alignment_flex_direction_column": "flex-start",
-                        "vertical_alignment_flex_direction_column": "center",
-                        "gap": 6,
-                        "width": "fill",
-                        "custom_width": 100,
-                        "width_mobile": "fill",
-                        "custom_width_mobile": 100,
-                        "height": "fit",
-                        "custom_height": 100,
-                        "background_media": "none",
-                        "background_color": "",
-                        "video_position": "cover",
-                        "background_image_position": "cover",
-                        "toggle_overlay": false,
-                        "overlay_color": "#00000026",
-                        "overlay_style": "solid",
-                        "gradient_direction": "to top",
-                        "border": "none",
-                        "border_width": 1,
-                        "border_opacity": 100,
-                        "border_color": "",
-                        "border_radius": 0,
-                        "link": "",
-                        "open_in_new_tab": false,
-                        "placeholder": "",
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {
-                        "prep_num": {
-                          "type": "custom-liquid",
-                          "name": "Step number",
-                          "settings": {
-                            "custom_liquid": "<p><strong>{{ closest.metaobject.content_group.content_blocks.value | map: 'system' | find_index: 'id', closest.metaobject.setup_step.system.id | plus: 1 }}.</strong></p>"
-                          },
-                          "blocks": {}
-                        },
-                        "prep_text": {
-                          "type": "text",
-                          "name": "Heading + body",
-                          "settings": {
-                            "text": "<p><strong>{{ closest.metaobject.setup_step.heading.value }}</strong></p>{{ closest.metaobject.setup_step.body | metafield_tag }}",
-                            "width": "fit-content",
-                            "max_width": "normal",
-                            "alignment": "left",
-                            "type_preset": "rte",
-                            "font": "var(--font-body--family)",
-                            "font_size": "1rem",
-                            "line_height": "normal",
-                            "letter_spacing": "normal",
-                            "case": "none",
-                            "wrap": "pretty",
-                            "text_color": "",
-                            "background": false,
-                            "background_color": "#00000026",
-                            "corner_radius": 0,
-                            "padding-block-start": 0,
-                            "padding-block-end": 0,
-                            "padding-inline-start": 0,
-                            "padding-inline-end": 0
-                          },
-                          "blocks": {}
-                        }
-                      },
-                      "block_order": [
-                        "prep_num",
-                        "prep_text"
-                      ]
-                    }
-                  },
-                  "block_order": [
-                    "prep_row"
-                  ]
-                }
-              },
-              "block_order": [
-                "prep_group"
+                "recipe_item_row"
               ]
             }
           },
           "block_order": [
-            "recipe_ingredients",
-            "recipe_preparation"
+            "recipe_item"
           ]
-        },
-        "recipe_credit": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Inspired by the chicken-brioche Wellington technique of Mike Klaassen and Arjan Speelman at Ciel Bleu, shared through <a href=\"https://shop.moldbrothers.com/product/172373/\">MoldBrothers</a>.</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "custom",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
         }
       },
       "block_order": [
         "recipe_line",
         "recipe_title",
         "recipe_intro",
-        "recipe_acc",
-        "recipe_credit"
+        "recipe_equipment",
+        "recipe_list"
+      ],
+      "custom_css": [
+        ".wr{max-width:760px;padding-block:8px 32px}",
+        ".wr h4{font-size:18px;font-weight:500;margin:24px 0 18px}",
+        ".wr h4:first-child{margin-top:0}",
+        ".wr :is(p,li){font-size:16px;line-height:1.6}",
+        ".wr ol{padding-left:24px}",
+        ".wr ol>li+li{margin-top:28px}",
+        ".wr ol p{color:#55534e;margin:0}",
+        ".wr ol p:first-child{font-size:18px;color:inherit;margin-bottom:8px}",
+        ".wr figure{margin:16px 0 0}",
+        ".wr img{width:100%;height:auto;border-radius:12px}",
+        ".accordion+.accordion{margin-top:-1px}",
+        ".accordion+.group-block{margin-top:-25px}"
       ],
       "name": "Recipe",
       "settings": {
@@ -3201,11 +3418,11 @@
         "faq_title": {
           "type": "text",
           "settings": {
-            "text": "<h2>FAQs</h2>",
+            "text": "<h2>Frequently asked questions</h2>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h3",
+            "type_preset": "h2",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "line_height": "normal",
@@ -3229,7 +3446,7 @@
           "settings": {
             "icon": "plus",
             "dividers": true,
-            "divider_color": "",
+            "divider_color": "#d8d6ce",
             "type_preset": "h6",
             "background_color": "",
             "text_color": "",
@@ -3256,7 +3473,7 @@
                 "faq_1_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The $99 Wellington kit includes a silicone mold, length-adjusting bar, offset spatula and 50 g of Activa RM. The $299 full Wellington bundle adds a Predictive Thermometer and Kitchen Display, saving $29 compared with buying the kit and $229 thermometer-and-display set separately. Other recipe ingredients are not included.</p>",
+                    "text": "<p>The $99 kit includes the mold, length-adjusting bar, offset spatula and 25 g transglutaminase. The $299 bundle adds a Predictive Thermometer and Kitchen Display, saving $29 over buying them separately. Other recipe ingredients are not included.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3295,7 +3512,7 @@
                 "faq_2_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The 40 × 20 cm working area (about 15.7 × 7.9 in) is designed for a trimmed center-cut roast up to 20 cm long and about 7–8 cm in diameter before adding the layers. The 40 cm direction wraps around the roast; the 20 cm width runs along it. Allow for the layers and an overlap at the seam. A whole, untrimmed tenderloin may be too long. The mold measures 41 × 21 × 1 cm including the frame.</p>",
+                    "text": "<p>Use a center-cut roast up to 20 cm long and about 7–8 cm in diameter before adding the fillings. The 40 cm sheet wraps around it; the 20 cm width runs along it. Allow room for the fillings and an overlapping seam. The mold measures 41 × 21 × 1 cm including its frame.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3334,7 +3551,7 @@
                 "faq_3_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Fit its patterned underside over a row of diamonds to make a shorter sheet for a slimmer roast. Fill between the bar and one end of the mold, leaving the other side empty. Check that the sheet will go around the roast and its layers, with an overlap at the seam. The width stays 20 cm.</p>",
+                    "text": "<p>Seat the patterned underside over a matching diamond row. Fill between the bar and one end of the mold; leave the other side empty. Allow enough pastry to wrap around the roast and fillings with an overlapping seam. The width stays 20 cm.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3373,7 +3590,7 @@
                 "faq_4_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The grooves cast the lattice pattern into a brioche-and-chicken crust. Filling to the rim creates a continuous backing above the diamonds, so the crust releases as one sheet. Spinach and mushroom duxelles farces form the next two layers.</p>",
+                    "text": "<p>Press dough into the raised diamonds and roll level with the rim. The underside takes the lattice pattern; the flat top holds the fillings. No pastry strips to cut or weave.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3403,7 +3620,7 @@
             "faq_5": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "How do I use the mold to roll the Wellington?",
+                "heading": "How do I roll the Wellington?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3412,7 +3629,7 @@
                 "faq_5_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Keep the sheet in the mold while you bake and cool the brioche and spinach, then add Activa, uncooked duxelles farce, a second dusting of Activa and the raw tenderloin. Lift the silicone to help roll the sheet around the beef, peeling the mold away as you go. Leave both cut ends uncovered. Transfer the released roll onto plastic wrap, roll it tightly with the seam underneath and refrigerate overnight.</p>",
+                    "text": "<p>Once the pastry and spinach are baked and cooled, add the duxelles. Release the sheet onto plastic wrap, patterned side down. Brush the bare strip with egg wash and use the plastic to roll the sheet around the raw beef. Keep the plastic outside and both ends open. Chill about 30 minutes, then unwrap, egg-wash and bake.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3451,7 +3668,7 @@
                 "faq_6_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The mold and bar are platinum-cured, food-grade silicone, specified for oven use up to 230°C / 446°F. Support the mold on a flat tray when filling or moving it. Wash with warm soapy water, rinse and dry. Avoid knives, abrasive scrubbers and direct contact with heating elements. Store flat or loosely rolled with the bar.</p>",
+                    "text": "<p>The mold and bar are platinum-cured, food-grade silicone, rated to 230°C / 446°F. Use the mold for the 250°F pastry-and-spinach bake; remove it before the hotter final bake.</p><p>Support it on a flat tray when filling or moving it. Wash with warm soapy water, rinse and dry. Avoid knives, abrasive scrubbers and heating elements. Store flat or loosely rolled.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3481,7 +3698,7 @@
             "faq_7": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "What else can I use the offset spatula for?",
+                "heading": "What temperature should I bake it at?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3490,7 +3707,7 @@
                 "faq_7_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Frost a cake, smooth ganache or lift cookies and pastries. The angled neck keeps your fingers clear while the blade spreads and lifts. Use gentle pressure on silicone.</p>",
+                    "text": "<p>Use 450–500°F convection or 400°F in an air fryer. Lay a narrow strip of parchment on a rack and set the Wellington on top. If the crust browns before the center is ready, reduce to 250°F. Judge doneness by core temperature, not cooking time.</p><p>The core temperature typically rises another 20–25°F during resting, or as much as 30–35°F after air-frying. For a final core temperature of 130°F, remove the Wellington at about 105°F when using convection. With an air fryer, you may need to remove it at a lower core temperature. Watch the core temperature during the rest.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3520,7 +3737,7 @@
             "faq_8": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "What is Activa RM?",
+                "heading": "Can I assemble it ahead and bake from frozen?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3529,7 +3746,7 @@
                 "faq_8_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Activa RM is a transglutaminase preparation from Ajinomoto, often called “meat glue.” It bonds proteins, helping the layered wrap hold against the beef.</p>",
+                    "text": "<p>Yes. Before freezing, make a thermometer hole and wiggle the probe to widen it. Wrap tightly in plastic and freeze. Unwrap before baking. Start at 450°F convection or 400°F in an air fryer, then reduce to 250°F once the crust browns. Monitor the core through cooking and resting.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3559,7 +3776,7 @@
             "faq_9": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "How do I apply Activa RM, and how long does bonding take?",
+                "heading": "What else can I use the offset spatula for?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3568,7 +3785,7 @@
                 "faq_9_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>For this Wellington, use two light, even dustings: one on the cooled spinach before spreading the uncooked duxelles farce, and one on the duxelles before adding the beef. Use the recipe’s measured amount across both applications. Roll promptly, then tighten in plastic wrap to keep the layers in contact.</p><p>Refrigerate overnight for bonding. Ajinomoto’s general guidance for Activa RM is 4–24 hours under refrigeration; the required time varies with the food and conditions.</p><p>Ajinomoto’s general dosage guidance is 0.75–1% of the total mixture’s weight (7.5–10 g per kilogram), but the amount depends on the application. The 50 g pouch is not a single dose.</p>",
+                    "text": "<p>Frost cakes, smooth ganache or lift cookies. The offset blade keeps your fingers clear. Use gentle pressure on silicone.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3598,7 +3815,7 @@
             "faq_10": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "How do I store and handle Activa RM?",
+                "heading": "What is transglutaminase for?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3607,7 +3824,7 @@
                 "faq_10_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Keep it dry, minimize exposure to air and reseal promptly. Freeze after opening and portion with a clean, dry utensil. Ajinomoto recommends using opened RM within one month for best quality. Follow the date on your pouch; repacking does not restart its shelf life.</p><p>Avoid breathing powder dust. Keep raw ingredients cold and follow the recipe’s cooking instructions. Activa bonds proteins; it does not preserve food or replace cooking.</p>",
+                    "text": "<p>Activa RM contains transglutaminase, an enzyme that bonds proteins. Use it to join tenderloin end pieces into a second roast or extra steaks. This optional step helps you use more of the tenderloin.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3637,7 +3854,7 @@
             "faq_11": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "Does Activa RM contain allergens?",
+                "heading": "Is meat glue a natural enzyme?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3646,7 +3863,7 @@
                 "faq_11_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p><strong>Contains milk.</strong> Its ingredients are sodium caseinate (a milk protein), maltodextrin and transglutaminase. Activa RM is not suitable for a milk-free or vegan recipe.</p>",
+                    "text": "<p>Transglutaminases occur naturally. Related enzymes help form skin, hair and blood clots in your body. The food enzyme is made by fermentation. <a href=\"https://ajifoodsolutions.eu/faqs/\" target=\"_blank\" rel=\"noopener\">Learn more from Ajinomoto</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3676,7 +3893,7 @@
             "faq_12": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "Are the images photographs of the product?",
+                "heading": "How do I join pieces of beef?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -3685,7 +3902,7 @@
                 "faq_12_a": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The food and process images are illustrations, and the mold-kit images are digital renders. Thermometer and display photos are from Combustion. Actual color and appearance may vary.</p>",
+                    "text": "<p>Dust both joining faces, mist with water, press together and wrap tightly. Refrigerate about 12 hours. The 25 g pouch covers multiple uses. <a href=\"#joining-beef\">See the five illustrated steps</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -3711,6 +3928,123 @@
               "block_order": [
                 "faq_12_a"
               ]
+            },
+            "faq_13": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How do I store transglutaminase?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "faq_13_a": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Keep dry and follow the pouch’s Best By date. After opening, reseal and freeze; Ajinomoto recommends using it within one month for best quality. Use a clean, dry utensil and avoid inhaling the powder.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "faq_13_a"
+              ]
+            },
+            "faq_14": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Does the transglutaminase preparation contain allergens?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "faq_14_a": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes—milk. Activa RM contains sodium caseinate (milk protein), maltodextrin and transglutaminase. It is not suitable for milk-free or vegan diets.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "faq_14_a"
+              ]
+            },
+            "faq_15": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Are these images photographs?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "faq_15_a": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Cooking images are retouched video frames, with some reconstructed views. Product images include photos and renders. The temperature graphic is illustrative.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "faq_15_a"
+              ]
             }
           },
           "block_order": [
@@ -3725,13 +4059,17 @@
             "faq_9",
             "faq_10",
             "faq_11",
-            "faq_12"
+            "faq_12",
+            "faq_13",
+            "faq_14",
+            "faq_15"
           ]
         },
         "faq_sources": {
           "type": "text",
+          "disabled": true,
           "settings": {
-            "text": "<p><a href=\"https://www.ajihealthandnutrition.com/product/activa-rm/\">More about Activa RM from Ajinomoto</a>. Activa is a trademark of Ajinomoto.</p>",
+            "text": "<p><a href=\"https://www.ajihealthandnutrition.com/product/activa-rm/\" target=\"_blank\" rel=\"noopener\">More about Activa RM from Ajinomoto</a>. Activa is a trademark of Ajinomoto.</p>",
             "width": "fit-content",
             "max_width": "none",
             "alignment": "left",
@@ -3759,6 +4097,9 @@
         "faq_title",
         "faq_acc",
         "faq_sources"
+      ],
+      "custom_css": [
+        ".accordion + .accordion {margin-top: -1px;}"
       ],
       "name": "FAQs",
       "settings": {
@@ -3797,11 +4138,11 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2>You might also like </h2>",
+            "text": "<h2>You might also like</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h4",
+            "type_preset": "h2",
             "font": "var(--font-primary--family)",
             "font_size": "",
             "line_height": "normal",
@@ -3824,15 +4165,15 @@
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 8,
-            "background_color": "{{ settings.color_palette.color7 }}",
-            "border": "solid",
+            "product_card_gap": 16,
+            "background_color": "",
+            "border": "none",
             "border_width": 1,
             "border_opacity": 100,
             "border_color": "",
-            "border_radius": 20,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
+            "border_radius": 12,
+            "padding-block-start": 14,
+            "padding-block-end": 14,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -3841,12 +4182,12 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
                 "border_color": "",
-                "border_radius": 0,
+                "border_radius": 12,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -3887,10 +4228,10 @@
                 "border_radius": 0,
                 "link": "",
                 "open_in_new_tab": false,
-                "padding-block-start": 12,
-                "padding-block-end": 12,
-                "padding-inline-start": 12,
-                "padding-inline-end": 12
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "product_title_DJBCWY": {
@@ -3900,7 +4241,7 @@
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "custom",
+                    "type_preset": "h4",
                     "font": "var(--font-subheading--family)",
                     "font_size": "1rem",
                     "line_height": "tight",
@@ -3956,6 +4297,10 @@
       "block_order": [
         "text_cbcgyb"
       ],
+      "custom_css": [
+        ".card-gallery {background: #f4f4f4; border-radius: 12px;}",
+        ".card-gallery img {mix-blend-mode: multiply;}"
+      ],
       "name": "t:names.product_recommendations",
       "settings": {
         "product": "{{ closest.product }}",
@@ -3979,12 +4324,17 @@
   },
   "order": [
     "main",
-    "anchor_method",
-    "method",
     "anchor_inside",
     "inside",
+    "anchor_method",
+    "method",
+    "anchor_joining",
+    "joining",
+    "anchor_adjustment",
     "adjustment",
+    "anchor_thermometer",
     "thermometer",
+    "buy",
     "watch",
     "anchor_recipe",
     "recipe",
