@@ -1655,6 +1655,30 @@
           }
         },
         "b3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"#recipe\">Jump to the full recipe</a></p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          }
+        },
+        "b4": {
           "type": "accordion",
           "settings": {
             "icon": "plus",
@@ -1717,7 +1741,7 @@
             "b1"
           ]
         },
-        "b4": {
+        "b5": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -2927,7 +2951,8 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5"
       ],
       "name": "Method: prepare the layers"
     },
