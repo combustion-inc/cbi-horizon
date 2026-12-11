@@ -1,5 +1,6 @@
 
 .wellington-preview-anchor{display:block;scroll-margin-top:100px}
+.wellington-preview-image{display:block;width:100%;height:auto;border-radius:12px}
 .wellington-preview-recipe{width:100%;max-width:760px;margin-inline:auto;padding-block:16px 32px;font-size:var(--font-size--xl);line-height:1.5}
 .wellington-preview-recipe :is(p,li){font-size:inherit;line-height:inherit}
 .wellington-preview-recipe h4{margin-block:28px 12px;font-size:var(--font-size--2xl)}
@@ -15,8 +16,8 @@
 .wellington-preview-option>.product-card__link:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:12px}
 .wellington-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-lg);margin-top:var(--margin-xl)}
 .wellington-preview-grid dialog-component{min-width:0}
-.wellington-preview-image-button{display:block;width:100%;padding:0;cursor:zoom-in;border-radius:12px;overflow:hidden}
-.wellington-preview-image-button img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.wellington-preview-image-button{display:block;width:100%;aspect-ratio:3/2;padding:0;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.wellington-preview-image-button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .wellington-preview-image-button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .wellington-preview-image-dialog{padding:48px 16px 16px;width:min(1100px,96vw);max-width:96vw;max-height:96dvh}
 .wellington-preview-image-dialog img{display:block;max-width:100%;max-height:calc(96dvh - 80px);width:auto!important;height:auto!important;margin:auto;object-fit:contain}
