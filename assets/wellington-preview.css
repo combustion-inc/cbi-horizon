@@ -16,7 +16,7 @@
 .wellington-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-lg);margin-top:var(--margin-xl)}
 .wellington-preview-grid dialog-component{min-width:0}
 .wellington-preview-image-button{display:block;width:100%;padding:0;cursor:zoom-in;border-radius:12px;overflow:hidden}
-.wellington-preview-image-button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.wellington-preview-image-button img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
 .wellington-preview-image-button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .wellington-preview-image-dialog{padding:48px 16px 16px;width:min(1100px,96vw);max-width:96vw;max-height:96dvh}
 .wellington-preview-image-dialog img{display:block;max-width:100%;max-height:calc(96dvh - 80px);width:auto!important;height:auto!important;margin:auto;object-fit:contain}
