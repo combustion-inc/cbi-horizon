@@ -6815,7 +6815,7 @@
         ".product-card__content {height:100%; pointer-events:none;}",
         "product-price {margin-top:auto;}",
         ".image-block {background:rgb(var(--color-foreground-rgb)/0.04); border-radius:12px; overflow:hidden;}",
-        ".image-block__image {object-fit:contain;}",
+        ".image-block__image {object-fit:contain; mix-blend-mode:multiply;}",
         ".product-card__link:focus-visible {outline:2px solid currentColor; outline-offset:4px;}"
       ]
     }
