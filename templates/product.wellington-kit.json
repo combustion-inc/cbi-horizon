@@ -2964,7 +2964,7 @@
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Kit_page_-_watch_video_play_button.jpg",
-            "link": "/wellingtonYT",
+            "link": "https://youtu.be/_HCcicc1mvU",
             "image_ratio": "landscape",
             "width": "fill",
             "custom_width": 100,
@@ -2986,7 +2986,7 @@
         "watch_caption": {
           "type": "text",
           "settings": {
-            "text": "<p>Coming soon on YouTube</p>",
+            "text": "<p>Now on YouTube</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
