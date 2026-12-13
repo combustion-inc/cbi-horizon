@@ -3059,7 +3059,7 @@
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 16,
-            "width": "custom",
+            "width": "fill",
             "custom_width": 68,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
@@ -3089,6 +3089,7 @@
           "blocks": {
             "yt_cap": {
               "type": "text",
+              "disabled": true,
               "settings": {
                 "text": "<p>The full video</p>",
                 "width": "100%",
@@ -3112,8 +3113,34 @@
               },
               "blocks": {}
             },
+            "text_rNTCjU": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Watch Easiest Wellington Ever</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "yt_title": {
               "type": "text",
+              "disabled": true,
               "settings": {
                 "text": "<h2>Watch Chris build it, step by step</h2>",
                 "width": "100%",
@@ -3159,45 +3186,21 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
-            },
-            "yt_caption": {
-              "type": "text",
-              "settings": {
-                "text": "<p><strong>Freezing Makes The Perfect Beef Wellington Foolproof &amp; Easy</strong> · Chris Young on YouTube. Every step of the recipe above, with the reasons behind each one.</p>",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "{{ settings.color_palette.foreground }}",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
             }
           },
           "block_order": [
             "yt_cap",
+            "text_rNTCjU",
             "yt_title",
-            "yt_video",
-            "yt_caption"
+            "yt_video"
           ]
         }
       },
       "block_order": [
         "youtube_col"
       ],
-      "name": "YouTube",
+      "disabled": true,
+      "name": "🥳 YouTube",
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -3211,7 +3214,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.color7 }}",
+        "background_color": "",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -3223,10 +3226,9 @@
         "border_opacity": 100,
         "border_color": "",
         "border_radius": 0,
-        "padding-block-start": 40,
-        "padding-block-end": 44
-      },
-      "disabled": true
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
     },
     "anchor_recipe": {
       "type": "custom-liquid",
