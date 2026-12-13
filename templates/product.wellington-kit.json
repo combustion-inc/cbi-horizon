@@ -3045,6 +3045,17 @@
         "padding-block-end": 56
       }
     },
+    "anchor_recipe": {
+      "type": "custom-liquid",
+      "name": "Anchor #recipe",
+      "settings": {
+        "custom_liquid": "<div id=\"recipe\"></div><script>(()=>{const go=(h,e)=>{const t=h&&h.startsWith('#recipe-')&&document.getElementById(h.slice(1));if(!t)return;e&&e.preventDefault();const d=t.nextElementSibling&&t.nextElementSibling.querySelector('details');if(d)d.open=true;t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',h)};document.addEventListener('click',e=>{const a=e.target.closest('a[href^=\"#recipe-\"]');if(a)go(a.getAttribute('href'),e)});addEventListener('load',()=>go(location.hash))})()</script>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "youtube": {
       "type": "section",
       "blocks": {
@@ -3228,17 +3239,6 @@
         "border_radius": 0,
         "padding-block-start": 56,
         "padding-block-end": 56
-      }
-    },
-    "anchor_recipe": {
-      "type": "custom-liquid",
-      "name": "Anchor #recipe",
-      "settings": {
-        "custom_liquid": "<div id=\"recipe\"></div><script>(()=>{const go=(h,e)=>{const t=h&&h.startsWith('#recipe-')&&document.getElementById(h.slice(1));if(!t)return;e&&e.preventDefault();const d=t.nextElementSibling&&t.nextElementSibling.querySelector('details');if(d)d.open=true;t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',h)};document.addEventListener('click',e=>{const a=e.target.closest('a[href^=\"#recipe-\"]');if(a)go(a.getAttribute('href'),e)});addEventListener('load',()=>go(location.hash))})()</script>",
-        "background_color": "",
-        "section_width": "page-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
       }
     },
     "recipe": {
@@ -4531,8 +4531,8 @@
     "thermometer",
     "buy",
     "watch",
-    "youtube",
     "anchor_recipe",
+    "youtube",
     "recipe",
     "anchor_questions",
     "questions",
