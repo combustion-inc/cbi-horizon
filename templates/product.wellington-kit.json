@@ -3014,6 +3014,7 @@
         "watch_img",
         "watch_caption"
       ],
+      "disabled": true,
       "name": "Watch",
       "settings": {
         "content_direction": "column",
@@ -3168,7 +3169,7 @@
               "type": "video",
               "settings": {
                 "source": "url",
-                "video_url": "https://www.youtube.com/watch?v=w96vBKFtPok",
+                "video_url": "https://youtu.be/_HCcicc1mvU",
                 "video_autoplay": false,
                 "video_loop": false,
                 "alt": "",
@@ -3199,7 +3200,6 @@
       "block_order": [
         "youtube_col"
       ],
-      "disabled": true,
       "name": "🥳 YouTube",
       "settings": {
         "content_direction": "column",
@@ -3447,7 +3447,8 @@
               "type": "custom-liquid",
               "settings": {
                 "custom_liquid": "<span id=\"recipe-{{ closest.metaobject.setup_step.system.handle | remove_first: 'wellington-recipe-' }}\" class=\"wr-a\" style=\"display:block;scroll-margin-top:120px\"></span>"
-              }
+              },
+              "blocks": {}
             },
             "recipe_item": {
               "type": "accordion",
@@ -3510,18 +3511,18 @@
         "recipe_list"
       ],
       "custom_css": [
-        ".wr{max-width:760px;padding-block:8px 32px}",
-        ".wr h4{font-size:18px;font-weight:500;margin:24px 0 18px}",
-        ".wr h4:first-child{margin-top:0}",
-        ".wr :is(p,li){font-size:16px;line-height:1.6}",
-        ".wr ol{padding-left:24px}",
-        ".wr ol>li+li{margin-top:28px}",
-        ".wr ol p{color:#55534e;margin:0}",
-        ".wr ol p:first-child{font-size:18px;color:inherit;margin-bottom:8px}",
-        ".wr figure{margin:16px 0 0}",
-        ".wr img{width:100%;height:auto;border-radius:12px}",
-        ".accordion+.wr-a+.accordion{margin-top:-1px}",
-        ".accordion+.group-block{margin-top:-25px}"
+        ".wr {max-width: 760px; padding-block: 8px 32px;}",
+        ".wr h4 {font-size: 18px; font-weight: 500; margin: 24px 0 18px;}",
+        ".wr h4:first-child {margin-top: 0;}",
+        ".wr :is(p, li) {font-size: 16px; line-height: 1.6;}",
+        ".wr ol {padding-left: 24px;}",
+        ".wr ol > li + li {margin-top: 28px;}",
+        ".wr ol p {color: #55534e; margin: 0;}",
+        ".wr ol p:first-child {font-size: 18px; color: inherit; margin-bottom: 8px;}",
+        ".wr figure {margin: 16px 0 0;}",
+        ".wr img {width: 100%; height: auto; border-radius: 12px;}",
+        ".accordion + .wr-a + .accordion {margin-top: -1px;}",
+        ".accordion + .group-block {margin-top: -25px;}"
       ],
       "name": "Recipe",
       "settings": {
