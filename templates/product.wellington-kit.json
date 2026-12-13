@@ -3059,7 +3059,7 @@
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 16,
-            "width": "custom",
+            "width": "fill",
             "custom_width": 68,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
@@ -3089,6 +3089,7 @@
           "blocks": {
             "yt_cap": {
               "type": "text",
+              "disabled": true,
               "settings": {
                 "text": "<p>The full video</p>",
                 "width": "100%",
@@ -3112,8 +3113,34 @@
               },
               "blocks": {}
             },
+            "text_rNTCjU": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Watch Easiest Wellington Ever</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "yt_title": {
               "type": "text",
+              "disabled": true,
               "settings": {
                 "text": "<h2>Watch Chris build it, step by step</h2>",
                 "width": "100%",
@@ -3159,45 +3186,21 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
-            },
-            "yt_caption": {
-              "type": "text",
-              "settings": {
-                "text": "<p><strong>Freezing Makes The Perfect Beef Wellington Foolproof &amp; Easy</strong> · Chris Young on YouTube. Every step of the recipe above, with the reasons behind each one.</p>",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "{{ settings.color_palette.foreground }}",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
             }
           },
           "block_order": [
             "yt_cap",
+            "text_rNTCjU",
             "yt_title",
-            "yt_video",
-            "yt_caption"
+            "yt_video"
           ]
         }
       },
       "block_order": [
         "youtube_col"
       ],
-      "name": "YouTube",
+      "disabled": true,
+      "name": "🥳 YouTube",
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -3211,7 +3214,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.color7 }}",
+        "background_color": "",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -3223,16 +3226,15 @@
         "border_opacity": 100,
         "border_color": "",
         "border_radius": 0,
-        "padding-block-start": 40,
-        "padding-block-end": 44
-      },
-      "disabled": true
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
     },
     "anchor_recipe": {
       "type": "custom-liquid",
       "name": "Anchor #recipe",
       "settings": {
-        "custom_liquid": "<div id=\"recipe\"></div>",
+        "custom_liquid": "<div id=\"recipe\"></div><script>(()=>{const go=(h,e)=>{const t=h&&h.startsWith('#recipe-')&&document.getElementById(h.slice(1));if(!t)return;e&&e.preventDefault();const d=t.nextElementSibling&&t.nextElementSibling.querySelector('details');if(d)d.open=true;t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',h)};document.addEventListener('click',e=>{const a=e.target.closest('a[href^=\"#recipe-\"]');if(a)go(a.getAttribute('href'),e)});addEventListener('load',()=>go(location.hash))})()</script>",
         "background_color": "",
         "section_width": "page-width",
         "padding-block-start": 0,
@@ -3441,6 +3443,12 @@
             "liquid": "{%- style -%}\n .text-block--AQmxacFlZREYwemN4d__recipe_eq_list ul {\n  color: initial;\n}\n{%- endstyle -%}"
           },
           "blocks": {
+            "recipe_anchor": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "<span id=\"recipe-{{ closest.metaobject.setup_step.system.handle | remove_first: 'wellington-recipe-' }}\" class=\"wr-a\" style=\"display:block;scroll-margin-top:120px\"></span>"
+              }
+            },
             "recipe_item": {
               "type": "accordion",
               "settings": {
@@ -3489,6 +3497,7 @@
             }
           },
           "block_order": [
+            "recipe_anchor",
             "recipe_item"
           ]
         }
@@ -3501,18 +3510,18 @@
         "recipe_list"
       ],
       "custom_css": [
-        ".wr {max-width: 760px; padding-block: 8px 32px;}",
-        ".wr h4 {font-size: 18px; font-weight: 500; margin: 24px 0 18px;}",
-        ".wr h4:first-child {margin-top: 0;}",
-        ".wr :is(p, li) {font-size: 16px; line-height: 1.6;}",
-        ".wr ol {padding-left: 24px;}",
-        ".wr ol > li + li {margin-top: 28px;}",
-        ".wr ol p {color: #55534e; margin: 0;}",
-        ".wr ol p:first-child {font-size: 18px; color: inherit; margin-bottom: 8px;}",
-        ".wr figure {margin: 16px 0 0;}",
-        ".wr img {width: 100%; height: auto; border-radius: 12px;}",
-        ".accordion + .accordion {margin-top: -1px;}",
-        ".accordion + .group-block {margin-top: -25px;}"
+        ".wr{max-width:760px;padding-block:8px 32px}",
+        ".wr h4{font-size:18px;font-weight:500;margin:24px 0 18px}",
+        ".wr h4:first-child{margin-top:0}",
+        ".wr :is(p,li){font-size:16px;line-height:1.6}",
+        ".wr ol{padding-left:24px}",
+        ".wr ol>li+li{margin-top:28px}",
+        ".wr ol p{color:#55534e;margin:0}",
+        ".wr ol p:first-child{font-size:18px;color:inherit;margin-bottom:8px}",
+        ".wr figure{margin:16px 0 0}",
+        ".wr img{width:100%;height:auto;border-radius:12px}",
+        ".accordion+.wr-a+.accordion{margin-top:-1px}",
+        ".accordion+.group-block{margin-top:-25px}"
       ],
       "name": "Recipe",
       "settings": {
