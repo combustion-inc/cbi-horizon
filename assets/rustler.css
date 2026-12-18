@@ -4281,6 +4281,42 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
  float:left;font-size:4.1em;font-weight:560;line-height:.78;margin:.045em .08em 0 0
 }
 
+/* Keep the interactivity registered to the ink on a printed credit leaf.
+   On the handset the actual type and links flow together. */
+.rr.handset.single :is(#a-saturday-off,#in-the-garden) .transcript p:first-child::first-letter{
+ float:left;font-size:4.1em;font-weight:560;line-height:.78;margin:.045em .08em 0 0
+}
+.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .transcript{
+ width:100%;height:100%;overflow:visible;clip-path:none;pointer-events:none;
+ color:transparent;opacity:1;position:absolute;inset:0
+}
+.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .register *{
+ font-size:0;color:transparent;margin:0;padding:0;line-height:0;border:0
+}
+.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .register a{
+ position:absolute;display:block;pointer-events:auto;cursor:pointer;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)
+}
+.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .register a:is(:hover,:focus-visible){
+ box-shadow:0 1px 0 #713220;outline-color:#713220
+}
+.rr.handset.single .register{text-align:center;margin:.55em auto 0;font:inherit}
+.rr.handset.single .register h3{font:600 1.23em/1.2 var(--type);font-variant:small-caps;letter-spacing:.06em;color:#54271b;margin:0 auto 1.1em}
+.rr.handset.single .register dl,.rr.handset.single .register div{margin:0;padding:0}
+.rr.handset.single .register dt{font:italic 430 .9em/1.12 var(--type);margin:.83em 0 .19em;color:#603723;text-wrap:balance}
+.rr.handset.single .register dd{font:465 1.08em/1.38 var(--type);margin:0 auto;text-wrap:balance}
+.rr.handset.single .register a{color:inherit;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:#61301766}
+.rr[data-openings].handset.single.bound #a-detour .leaf-content{justify-content:safe center}
+.rr.handset.single #a-detour .transcript{margin-block:auto;padding-block:8cqw;line-height:1.32}
+.rr.handset.single #a-detour .transcript p:nth-last-child(2){text-indent:0;margin-top:1.55em}
+.rr.handset.single #a-detour .transcript p:last-child{font:italic 1.45em/1.25 var(--type);transform:rotate(-4deg);text-align:right;text-indent:0;margin:.55em .8em .3em auto;width:43%;height:2em;overflow:hidden;color:transparent;background:url('./rr-company-sign.webp') no-repeat right center/contain}
+.rr.handset.single #a-detour .phone-number{display:none}
+.rr.handset.single #diablo-again .phone-number{display:none}
+.rr .credits.without-print .register{text-align:center}
+.rr .credits.without-print .register dd{margin:.2em auto .7em}
+.rr .credits.without-print .register dt{font-style:italic}
+.rr.handset.single #a-detour .transcript em{display:inline-block}
+@media(max-width:342px){.rr.handset.single #a-detour .transcript em{display:inline}}
+
 /*
 Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
 with Reserved Font Name "Rye".
