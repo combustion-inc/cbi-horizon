@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>The Ballad of the Barbecue Rustler — Behind the Scenes</title>
+    {% assign card_url = 'rr-rustler-share.jpg' | asset_url | split: '//' | last | prepend: 'https://' %}
+    {% assign card_title = 'The Ballad of the Barbecue Rustler' %}
+    {% assign card_summary = 'Go behind the scenes with Chris Young, from a cowboy in Diablo Canyon to the moment a barbecue fire became a desert sunrise.' %}
+    {% assign card_alt = 'The closed, gold-lettered book on a wooden table. The cover shows a cowboy hat and a barbecue in Diablo Canyon.' %}
+    <link rel="canonical" href="https://combustion.inc/pages/bbq-rustler">
+    <meta name="description" content="{{ card_summary | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:url" content="https://combustion.inc/pages/bbq-rustler">
+    <meta property="og:title" content="{{ card_title | escape }}">
+    <meta property="og:description" content="{{ card_summary | escape }}">
+    <meta property="og:image" content="{{ card_url | escape }}">
+    <meta property="og:image:secure_url" content="{{ card_url | escape }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ card_alt | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ card_title | escape }}">
+    <meta name="twitter:description" content="{{ card_summary | escape }}">
+    <meta name="twitter:image" content="{{ card_url | escape }}">
+    <meta name="twitter:image:alt" content="{{ card_alt | escape }}">
+    <link rel="icon" type="image/svg+xml" href="{{ 'rr-vignette.svg' | asset_url }}">
+    <link rel="preload" as="image" fetchpriority="high"
+      imagesizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)"
+      imagesrcset="{{ 'rr-cover-480.webp' | asset_url }} 480w, {{ 'rr-small-cover.webp' | asset_url }} 600w, {{ 'rr-cover-768.webp' | asset_url }} 768w, {{ 'rr-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-cover.webp' | asset_url }} 1350w">
+    <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-engine-table-lit.webp' | asset_url }}">
+    <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-pair-table-lit.webp' | asset_url }}">
+    <style>
+      /* Keep the global newsletter lightbox out of the reader. This layout
+         is used only on the Rustler page. Leave consent dialogs alone. */
+      body > div:has(> div > [role="dialog"][aria-label="Hello Combustion"] form.klaviyo-form){
+        display:none!important
+      }
+      .rr{
+        --rustler-wood:url("{{ 'rr-wood-1200.webp' | asset_url }}");
+        --rr-back:url("{{ 'rr-behind-1680.webp' | asset_url }}");
+        --rr-paper:url("{{ 'rr-volume-1872.webp' | asset_url }}");
+        --rr-stock:url("{{ 'rr-volume-small.webp' | asset_url }}");
+        --rr-leaf:url("{{ 'rr-leaf-1536.webp' | asset_url }}");
+      }
+      @media(min-width:1100px),(min-width:650px) and (min-resolution:1.5dppx) and (min-height:500px){
+        .rr{--rustler-wood:url("{{ 'rr-wood-1776.webp' | asset_url }}")}
+      }
+      @media(min-width:1920px),(min-width:1280px) and (min-resolution:1.5dppx){
+        .rr{--rustler-wood:url("{{ 'rr-desk.webp' | asset_url }}")}
+      }
+    </style>
+    {{ 'rustler.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'rustler.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main id="MainContent">{{ content_for_layout }}</main>
+  
+  </body>
+</html>

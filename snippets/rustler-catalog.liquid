@@ -1,0 +1,55 @@
+{% doc %}
+  Resolve supported variant IDs against the current market.
+{% enddoc %}
+{
+{% assign item = all_products["combustion-engine"] %}
+"engine":{"variants":[
+{% assign choice = item.variants | where: 'id', 45932136464550 | first %}
+{"picks":"0","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 45932136267942 | first %}
+{"picks":"1","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+]},
+{% assign item = all_products["giant-grill-gauge"] %}
+"gauge":{"variants":[
+{% assign choice = item.variants | where: 'id', 45783217799334 | first %}
+{"picks":"0","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 45783186440358 | first %}
+{"picks":"1","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+]},
+{% assign item = all_products["predictive-thermometer"] %}
+"probe":{"variants":[
+{% assign choice = item.variants | where: 'id', 56548060364966 | first %}
+{"picks":"0","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56548061577382 | first %}
+{"picks":"1","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+]},
+{% assign item = all_products["the-pitmaster-bundle"] %}
+"bundle":{"variants":[
+{% assign choice = item.variants | where: 'id', 56454398935206 | first %}
+{"picks":"000","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56454399000742 | first %}
+{"picks":"100","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56821816656038 | first %}
+{"picks":"001","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56821816721574 | first %}
+{"picks":"101","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56454398967974 | first %}
+{"picks":"010","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56454399033510 | first %}
+{"picks":"110","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56821816688806 | first %}
+{"picks":"011","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+,
+{% assign choice = item.variants | where: 'id', 56821816754342 | first %}
+{"picks":"111","id":{{ choice.id | json }},"price":{{ choice.price | json }},"available":{% if choice.available %}true{% else %}false{% endif %}}
+]}
+}

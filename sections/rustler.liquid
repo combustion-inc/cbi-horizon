@@ -1,0 +1,316 @@
+<article class="rr bound at-table bootstrap" id="rustler" style="--cutaway:url('{{ 'rr-small-egg-insert.webp' | asset_url }}')" data-openings data-currency="{{ cart.currency.iso_code | default: shop.currency }}" data-country="{{ localization.country.iso_code }}" data-checkout="{{ shop.url | escape }}" data-wood="{{ 'rr-wood-1200.webp' | asset_url }}|{{ 'rr-wood-1776.webp' | asset_url }}|{{ 'rr-desk.webp' | asset_url }}">
+<section class="table-scene" aria-label="The Barbecue Rustler worktable">
+  <div class="planks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="still-life">
+    <button class="table-book" type="button" aria-label="Pick up The Ballad of the Barbecue Rustler"><img fetchpriority="high" sizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)" srcset="{{ 'rr-cover-480.webp' | asset_url }} 480w, {{ 'rr-small-cover.webp' | asset_url }} 600w, {{ 'rr-cover-768.webp' | asset_url }} 768w, {{ 'rr-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-cover.webp' | asset_url }} 1350w" src="{{ 'rr-cover-768.webp' | asset_url }}" alt="" draggable="false" width="768" height="1024"></button>
+    <a class="little-book" href="#recipe" aria-label="Read the recipe for Overnight Barbecued Pork in Time and Temperature Oven Cooking">
+      <img src="{{ 'rr-oven-shelf.webp' | asset_url }}" alt="" draggable="false" width="464" height="696">
+    </a>
+    <button class="contact-prints" type="button" aria-label="Browse behind-the-scenes photographs" title="Behind the scenes" aria-controls="photographs">
+      <img fetchpriority="low" src="{{ 'rr-mini-camera.webp' | asset_url }}" alt="" draggable="false" width="392" height="221">
+      <img fetchpriority="low" src="{{ 'rr-mini-crew.webp' | asset_url }}" alt="" draggable="false" width="392" height="221">
+      <img src="{{ 'rr-mini-track.webp' | asset_url }}" alt="" draggable="false" width="392" height="221">
+    </button>
+    {% assign default_engine = all_products['combustion-engine'].variants | where: 'id', 45932136464550 | first %}<div class="gear engine"><span class="cast" aria-hidden="true"><svg class="outline" viewBox="0 0 110 169"><clipPath id="desk-engine"><path d="M0 0H1000V1000H0Z"/></clipPath><g transform="translate(55.0 84.5) rotate(-55) scale(0.20833333333333334) translate(-500 -500)"><g clip-path="url(#desk-engine)"><image width="1000" height="1000" href="{{ 'rr-engine-table-lit.webp' | asset_url }}"/></g></g></svg></span><a class="instrument" href="#shop/engine" aria-label="Pick up the Combustion Engine">
+      <svg viewBox="0 0 110 169" role="img" aria-label="Combustion Engine">
+        <defs>
+          <radialGradient id="print-edge">
+            <stop offset=".32" stop-color="white" stop-opacity="0"/>
+            <stop offset=".77" stop-color="white"/>
+            <stop offset=".94" stop-color="white"/>
+            <stop offset=".989" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="engine-print" maskUnits="userSpaceOnUse" x="0" y="56.8" width="110" height="110">
+            <circle cx="55" cy="111.8" r="55" fill="url(#print-edge)"/>
+          </mask>
+          <linearGradient id="rim-light" x1="0" x2="1" y1="1" y2="0">
+            <stop stop-color="#ffd295" stop-opacity=".092"/><stop offset=".7" stop-color="#9c4201" stop-opacity=".085"/><stop offset="1" stop-color="#3c1e0c" stop-opacity=".20"/>
+          </linearGradient>
+        </defs>
+        <g mask="url(#engine-print)">
+          <image transform="translate(55 111.8) scale(.138714) translate(-792 -958)" width="1600" height="1600" href="{{ 'rr-engine-dial.webp' | asset_url }}"/>
+          <circle cx="55" cy="111.8" r="55" fill="url(#rim-light)"/>
+        </g>
+        <path class="target" d="M11 0H99V15H89V70H21V15H11Z"/>
+        <circle class="target" cx="55" cy="111.8" r="55"/>
+      </svg>
+      </a><a class="price" data-ticket="engine" {% if default_engine.available %}href="{{ shop.url | escape }}/buy/{{ default_engine.id }}:1?context/address_country={{ localization.country.iso_code | url_encode }}"{% else %}aria-disabled="true"{% endif %}><span>Combustion<br>Engine</span><b>{% if default_engine.available %}{{ default_engine.price | money_without_trailing_zeros | strip_html | escape }}{% else %}Sold out{% endif %}</b></a></div>
+    {% assign default_gauge = all_products['giant-grill-gauge'].variants | where: 'id', 45783217799334 | first %}<div class="gear gauge"><span class="cast" aria-hidden="true"><svg class="outline" viewBox="0 0 99 99"><clipPath id="desk-gauge"><path d="M0 0H1000V198L198 1000H0Z"/></clipPath><g transform="translate(49.5 49.5) rotate(-6) scale(0.17699115044247787) translate(-350 -360)"><g clip-path="url(#desk-gauge)"><image width="1000" height="1000" href="{{ 'rr-pair-table-lit.webp' | asset_url }}"/></g></g></svg></span><a class="instrument" href="#shop/gauge" aria-label="Pick up the Giant Grill Gauge">
+      <svg viewBox="386.5 213 1558 1558" role="img" aria-label="Giant Grill Gauge">
+        <defs>
+          <linearGradient id="glass" x1="0" x2=".95" y1="0" y2=".75">
+            <stop stop-color="#fff9de" stop-opacity=".36"/><stop offset=".55" stop-color="#f7eacd" stop-opacity="0"/><stop offset="1" stop-color="#311c0c" stop-opacity=".17"/>
+          </linearGradient>
+        </defs>
+        <image width="2000" height="2000" href="{{ 'rr-gauge-dial.webp' | asset_url }}"/>
+        <circle cx="1165.5" cy="992" r="595" fill="url(#glass)"/>
+        <circle class="target" cx="1165.5" cy="992" r="779"/>
+      </svg>
+      </a><a class="price" data-ticket="gauge" {% if default_gauge.available %}href="{{ shop.url | escape }}/buy/{{ default_gauge.id }}:1?context/address_country={{ localization.country.iso_code | url_encode }}"{% else %}aria-disabled="true"{% endif %}><span>Giant Grill<br>Gauge</span><b>{% if default_gauge.available %}{{ default_gauge.price | money_without_trailing_zeros | strip_html | escape }}{% else %}Sold out{% endif %}</b></a></div>
+    {% assign default_probe = all_products['predictive-thermometer'].variants | where: 'id', 56548060364966 | first %}<div class="gear probe"><span class="cast" aria-hidden="true"><svg class="outline" viewBox="0 0 8 130"><clipPath id="desk-probe"><path d="M1000 208V1000H208Z"/></clipPath><g transform="translate(4.0 65.0) rotate(-230) scale(0.17699115044247787) translate(-650 -670)"><g clip-path="url(#desk-probe)"><image width="1000" height="1000" href="{{ 'rr-pair-table-lit.webp' | asset_url }}"/></g></g></svg></span><a class="instrument" href="#shop/probe" aria-label="Pick up the Predictive Thermometer">
+      <svg viewBox="940.5 493 50 814" role="img" aria-label="Predictive Thermometer">
+        <rect class="target" x="940.5" y="493" width="50" height="814"/>
+      </svg>
+      </a><a class="price" data-ticket="probe" {% if default_probe.available %}href="{{ shop.url | escape }}/buy/{{ default_probe.id }}:1?context/address_country={{ localization.country.iso_code | url_encode }}"{% else %}aria-disabled="true"{% endif %}><span>Predictive<br>Thermometer</span><b>{% if default_probe.available %}{{ default_probe.price | money_without_trailing_zeros | strip_html | escape }}{% else %}Sold out{% endif %}</b></a></div>
+    <a class="buy-set" href="#shop/bundle">
+      <span class="set-name">{{ 'Barbecue Rustler Bundle' }}</span>
+      <span class="set-price"><em>{{ 'See bundle options' }}</em> <strong></strong></span>
+    </a>
+<button class="admission" type="button" aria-label="{{ 'Admit one. Watch the film. A016' | escape }}" aria-haspopup="dialog" aria-controls="screening">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%" viewBox="0 0 288 108">
+ <defs>
+ <filter id="ink-wear"><feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 .76 0"/></filter>
+ <linearGradient id="stock-paper" x2="0.2" y2="1"><stop stop-color="#b55237"/><stop offset=".36" stop-color="#96352a"/><stop offset="1" stop-color="#762720"/></linearGradient>
+ <path id="starpoint" d="M0 -7 2 -2 7 -2 3 1 4 6 0 3 -4 6 -3 1 -7 -2 -2 -2Z"/>
+ <clipPath id="ticketedge"><path d="M8 0 H231 A5 5 0 0 0 241 0 H280 Q281 7 288 8 V43 A11 11 0 0 0 288 65 V100 Q281 101 280 108 H241 A5 5 0 0 0 231 108 H8 Q7 101 0 100 V65 A11 11 0 0 0 0 43 V8 Q7 7 8 0Z"/></clipPath>
+ </defs>
+ <g clip-path="url(#ticketedge)">
+ <rect width="288" height="108" fill="url(#stock-paper)"/>
+ <path d="M237 0 H288 V108 H237Z" fill="#e9c493"/>
+ <g fill="none" stroke="#f3d8a6">
+ <path d="M14 8 H227 V100 H14 L9 95 V70 Q29 54 9 38 V13Z" stroke-width="2"/>
+ <path d="M17 12 H223 V96 H17 L13 92 V72 Q33 54 13 36 V16Z" stroke-width=".85"/>
+ <path d="M31 33H45M192 33H206M41 85H194"/>
+ </g>
+ <g fill="#ffedc4" text-anchor="middle">
+ <use href="#starpoint" x="57" y="32"/><use href="#starpoint" x="180" y="32"/>
+ <text x="118" y="38" font-family="Rustler,Georgia" font-size="16.5" font-weight="600" letter-spacing="1.2">ADMIT ONE</text>
+ <text x="119" y="74" font-family="Rustler,Georgia" font-weight="600" font-size="34" textLength="184" lengthAdjust="spacingAndGlyphs" letter-spacing="-.9">Watch the film</text>
+ </g>
+ <path d="M236 7 V102" stroke="#37180f" stroke-width="3" stroke-dasharray="4,3"/>
+ <path d="M244 9 H276 Q280 12 280 16 V38 Q262 54 280 70 V92 L276 99 H244Z" stroke="#91382b" stroke-width="1.6" fill="none"/>
+ <text transform="translate(263,55) rotate(-90)" fill="#81291d" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" letter-spacing="2.5">A016</text>
+ <rect width="288" height="108" filter="url(#ink-wear)" style="mix-blend-mode:multiply;opacity:.52"/>
+ </g></svg>
+</button>
+<button id="desk-insert" type="button" aria-label="Unfold The Missing Pages from Modernist Cuisine" aria-expanded="false" aria-controls="egg-fold">
+  <span class="slip-stack" aria-hidden="true">
+    <span class="slip-edge"><img alt="" draggable="false" src="{{ 'rr-small-egg-insert.webp' | asset_url }}" fetchpriority="low" width="2900" height="1826"></span>
+    <span class="slip-top"><span class="slip-label"></span></span>
+  </span>
+</button>
+    <svg class="twine" aria-hidden="true" preserveAspectRatio="none">
+      <defs><path id="loops" d=""/></defs>
+      <g id="woven-cords">
+      <use href="#loops" stroke="#2c190e" style="stroke-width:calc(var(--thread,1) * 3px)" transform="translate(1 2)" opacity=".79"/>
+      <use href="#loops" stroke="#977749" style="stroke-width:calc(var(--thread,1) * 2.1px)"/>
+      <use href="#loops" stroke="#f9dfaa" style="stroke-width:calc(var(--thread,1) * 1.45px)" stroke-dasharray="1.5 1.1"/>
+      </g>
+    </svg>
+    <!-- Only the paper end of each loop passes over the tag. -->
+    <svg class="eyelets" aria-hidden="true" preserveAspectRatio="none">
+      <defs><clipPath id="paper-ends"><path id="ticket-tips"/></clipPath></defs>
+      <use href="#woven-cords" clip-path="url(#paper-ends)"/>
+    </svg>
+  </div>
+<script type="application/json" id="tag-words">{"buy":{{ 'Check out with' | json }},"saving":{{ 'All three · Save up to' | json }},"choose":{{ 'See bundle options' | json }}}</script><div class="table-help" role="region" aria-label="{{ 'Book and product links' | escape }}">
+  <strong>{{ 'The book is taking a while to open.' }}</strong>
+  <a href="{{ request.path | escape }}">{{ 'Try loading the book again' }}</a>
+  <a href="/cdn/shop/files/Modernist-Cuisine-The-Missing-Pages-Cracking-the-Egg.pdf?v=1797584221" download>{{ 'Download the Missing Pages PDF' }}</a>
+  <span>{{ 'Choose options on the product page' }}</span>
+  <div><a href="/products/combustion-engine">{{ 'Engine' }}</a> <a href="/products/giant-grill-gauge">{{ 'Gauge' }}</a> <a href="/products/predictive-thermometer">{{ 'Probe' }}</a> <a href="/products/the-pitmaster-bundle">{{ 'Bundle' }}</a></div>
+</div>
+  <header class="shop-head">
+    <a class="rr-logo" href="https://combustion.inc/" target="_blank" rel="noopener" aria-label="Combustion Inc home"><img src="{{ 'rr-logo.svg' | asset_url }}" alt="Combustion Inc" width="223" height="36"></a>
+    
+  </header>
+  <span class="pick-up">Pick up an object · Tap a price to buy</span>
+</section>
+<dialog id="screening" aria-labelledby="film-name" data-film="{{ section.settings.film.id | escape }}">
+  <div class="house">
+    <button type="button" class="leave-screening"><span aria-hidden="true">‹</span> Back to the table</button>
+    <h2 id="film-name">The Ballad of the Barbecue Rustler</h2>
+    {% if section.settings.film != blank %}
+      <div class="screen"></div>
+      <a class="youtube-link" href="https://www.youtube.com/watch?v={{ section.settings.film.id | escape }}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    {% else %}
+      <div class="advance-bill">
+        <template><img src="{{ 'rr-portrait.webp' | asset_url }}" alt="" width="840" height="1000"></template>
+        <p>Coming soon</p>
+      </div>
+    {% endif %}
+  </div>
+</dialog>
+<section id="photographs" class="photographs" aria-label="Behind the scenes" hidden>
+  <header class="print-head">
+    <button type="button" class="to-table" aria-label="Back to the table"><span class="back-mark" aria-hidden="true">‹</span><span class="back-text">Back to the table</span></button>
+    <label class="choose-set"><select aria-label="Choose a shoot"></select></label>
+    <span class="album-total" hidden></span>
+    <button class="all-prints" type="button" aria-controls="print-grid" aria-expanded="false">
+      <svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M0 0h5v5H0zm6.5 0h5v5h-5zM13 0h5v5h-5zM0 6.5h5v5H0zm6.5 0h5v5h-5zm6.5 0h5v5h-5zM0 13h5v5H0zm6.5 0h5v5h-5zm6.5 0h5v5h-5z"/></svg>
+      <span>All photos</span>
+    </button>
+  </header>
+  <nav id="print-grid" aria-label="All behind-the-scenes photographs" hidden></nav>
+  <div class="print-stage">
+    <button type="button" class="advance-print" aria-label="Next photograph" aria-description="Tap the left half for the previous photograph, or the right half for the next.">
+      <img alt="" draggable="false" hidden width="3" height="2">
+    </button>
+    <span class="photo-error" role="status" hidden>Photograph unavailable. Try the next one.</span>
+  </div>
+  <footer class="print-controls">
+    <button type="button" class="prev-print" aria-label="Previous photograph" title="Previous photograph"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M42 10H3M13 2 3 10l10 8"/></svg><span>Previous</span></button>
+    <div class="print-meta"><span class="print-count" aria-live="polite" aria-atomic="true"></span></div>
+    <button type="button" class="next-print" aria-label="Next photograph" title="Next photograph"><span>Next</span><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10H41M31 2l10 8-10 8"/></svg></button>
+  </footer>
+  <nav class="nearby-prints" aria-label="Nearby photographs"></nav>
+</section>
+
+<section class="cookbook" aria-label="Time and Temperature Oven Cooking" hidden>
+  <header class="counter-head">
+    <button class="cookbook-back" type="button"><span class="back-mark" aria-hidden="true">‹</span><span class="back-text">Back to the table</span></button>
+    <button class="read-larger" type="button" aria-pressed="false">Enlarge</button>
+  </header>
+  <div class="cookbook-scroll" tabindex="0" aria-label="Overnight Barbecued Pork, pages 26 and 27">
+    <div class="cookbook-desk">
+      <div class="cookbook-spread">
+        <div class="turn-recipe">
+          <div class="oven-board" aria-hidden="true"><img src="{{ 'rr-oven-shelf.webp' | asset_url }}" alt="" draggable="false" width="464" height="696"></div>
+          <div class="oven-leaf recipe-method">
+            <img class="oven-ink" loading="lazy" src="{{ 'rr-oven-left.webp' | asset_url }}" draggable="false" alt="Page 26. Chapter III. Overnight Barbecued Pork. Mix ¼ cup kosher salt with ¼ cup coarse ground black pepper. Season one 7 to 9 pound pork shoulder (butt) all over, sprinkling it on thickly and rubbing it in. Wrap the pork in a long, wide sheet of foil, fold and tuck both ends and crimp every seam tight. Insert your Predictive Thermometer through the foil and deep into the center of the meat. Hold overnight in the oven on Warm. Read the temperature at the surface of the meat and hold for the time given on page 27. Smoke unwrapped for 1 hour at 400 degrees Fahrenheit, preferably over oak." width="1920" height="2880">
+          </div>
+        </div>
+        <div class="oven-leaf hold-chart">
+          <img class="oven-ink" loading="lazy" src="{{ 'rr-oven-right.webp' | asset_url }}" alt="Page 27. Holding time by measured surface temperature in degrees Fahrenheit. 150 degrees for 21½ hours, 160 for 16 hours, 170 for 12 hours, 180 for 9 hours, or 190 for 6¾ hours. Take the temperature at the surface of the meat, not at the dial." draggable="false" width="1920" height="2880">
+          <video class="oven-motion" src="https://cdn.shopify.com/videos/c/vp/f4207f34e4f7441a83ce3c733cc2fac2/f4207f34e4f7441a83ce3c733cc2fac2.HD-1080p-2.5Mbps-105680951.mp4" playsinline muted preload="none" aria-hidden="true"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="stock-list">{% render 'rustler-catalog' %}</script>
+<section class="counter" aria-labelledby="goods-title" hidden>
+  <header class="counter-head">
+    <button class="counter-back" type="button"><span class="back-mark" aria-hidden="true">‹</span><span class="back-text">Back to the table</span></button>
+    
+  </header>
+  <div class="goods-scroll">
+    <div class="counter-layout">
+      <div class="wares" data-engine="{{ 'rr-engine-table-lit.webp' | asset_url }}" data-pair="{{ 'rr-pair-table-lit.webp' | asset_url }}" aria-hidden="true"></div>
+      <section class="broadside">
+        <div class="imprint" aria-hidden="true">Combustion Inc.</div>
+        <h2 id="goods-title" tabindex="-1"></h2>
+        <div class="goods-pitch">
+          <figure class="endorsement">
+            <blockquote class="drawl"></blockquote>
+            <figcaption>
+              <span>Cowboy Chris</span>
+              <img src="{{ 'rr-cowboy-chris.svg' | asset_url }}" alt="" width="565" height="144" draggable="false">
+            </figcaption>
+          </figure>
+          <dl class="particulars"></dl>
+          <form class="outfit">
+            <div class="choices"></div>
+            <p class="fit-note"></p>
+            <button class="order-button" type="submit">Check out</button>
+            <p class="bundle-value" role="status" hidden></p>
+          </form>
+          <a class="offer" href="#shop/bundle">
+            <span>Get the Barbecue Rustler Bundle</span>
+            <small>Choose options</small>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+{% render 'rustler-album' %}
+<header class="rr-head">
+    <h1 class="running-head">The Ballad of the Barbecue Rustler</h1>
+    <div class="rr-top">
+      <button class="return-table" type="button"><span class="back-mark" aria-hidden="true">‹</span><span class="back-text">Back to the table</span></button><a class="rr-logo" href="https://combustion.inc/" aria-label="Combustion Inc home"><img src="{{ 'rr-logo.svg' | asset_url }}" width="223" height="36" alt="Combustion Inc"></a>
+<button class="gallery-toggle" aria-pressed="false" aria-controls="gallery">Gallery</button>
+<button class="rr-menu" aria-expanded="false" aria-controls="rr-nav"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 2q7-1 12 2 5-3 12-2v15q-7-1-12 2-5-3-12-2zM13 4v15"/></svg>Contents</button>
+      <nav id="rr-nav" aria-label="Contents"><button class="again">Front cover</button>
+<a href="#rustler">I &ensp; The Ballad of the Barbecue Rustler</a><a href="#cowboy" class="within-chapter">Diablo Canyon</a><a href="#a-jury-of-my-own-choosing">II &ensp; A Jury of My Own Choosing</a><a href="#meet-mr-stall">III &ensp; Mister Stall</a><a href="#cracking-the-egg">IV &ensp; Cracking the Egg</a><a href="#a-poor-use-of-daylight">V &ensp; A Poor Use of Daylight</a></nav></div></header>
+<div class="gallery-grid" id="gallery" aria-label="All book spreads" role="navigation" hidden><figure data-spread="0"><div><img src="{{ 'rr-view-behind.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#rustler" aria-label="Open The Ballad of the Barbecue Rustler"></a></div><figcaption>The Ballad of the Barbecue Rustler</figcaption></figure><figure data-spread="2"><div><img src="{{ 'rr-spread-1.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#cowboy" aria-label="Open Diablo Canyon · 2–3"></a><a href="#in-the-saddle" aria-label="Open the facing page for Diablo Canyon · 2–3"></a></div><figcaption>Diablo Canyon · 2–3</figcaption></figure><figure data-spread="4"><div><img src="{{ 'rr-spread-2.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#the-walk" aria-label="Open Diablo Canyon · 4–5"></a><a href="#riding" aria-label="Open the facing page for Diablo Canyon · 4–5"></a></div><figcaption>Diablo Canyon · 4–5</figcaption></figure><figure data-spread="6"><div><img src="{{ 'rr-spread-3.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#smoke-drawing" aria-label="Open Diablo Canyon · 6–7"></a><a href="#two-takes" aria-label="Open the facing page for Diablo Canyon · 6–7"></a></div><figcaption>Diablo Canyon · 6–7</figcaption></figure><figure data-spread="8"><div><img src="{{ 'rr-spread-4.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#a-jury-of-my-own-choosing" aria-label="Open A Jury of My Own Choosing · 8–9"></a><a href="#kitchen-plate" aria-label="Open the facing page for A Jury of My Own Choosing · 8–9"></a></div><figcaption>A Jury of My Own Choosing · 8–9</figcaption></figure><figure data-spread="10"><div><img src="{{ 'rr-spread-5.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#three-men" aria-label="Open A Jury of My Own Choosing · 10–11"></a><a href="#between-takes" aria-label="Open the facing page for A Jury of My Own Choosing · 10–11"></a></div><figcaption>A Jury of My Own Choosing · 10–11</figcaption></figure><figure data-spread="12"><div><img src="{{ 'rr-spread-6.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#finish-your-chew" aria-label="Open A Jury of My Own Choosing · 12–13"></a><a href="#the-verdict" aria-label="Open the facing page for A Jury of My Own Choosing · 12–13"></a></div><figcaption>A Jury of My Own Choosing · 12–13</figcaption></figure><figure data-spread="14"><div><img src="{{ 'rr-spread-7.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#meet-mr-stall" aria-label="Open Mister Stall · 14–15"></a><a href="#a-considerable-apparatus" aria-label="Open the facing page for Mister Stall · 14–15"></a></div><figcaption>Mister Stall · 14–15</figcaption></figure><figure data-spread="16"><div><img src="{{ 'rr-spread-8.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#a-saturday-afternoon" aria-label="Open Mister Stall · 16–17"></a><a href="#the-optical-bench" aria-label="Open the facing page for Mister Stall · 16–17"></a></div><figcaption>Mister Stall · 16–17</figcaption></figure><figure data-spread="18"><div><img src="{{ 'rr-spread-9.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#a-cup-of-coffee" aria-label="Open Mister Stall · 18–19"></a><a href="#riding-the-light" aria-label="Open the facing page for Mister Stall · 18–19"></a></div><figcaption>Mister Stall · 18–19</figcaption></figure><figure data-spread="20"><div><img src="{{ 'rr-spread-10.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#in-the-reflection" aria-label="Open Mister Stall · 20–21"></a><a href="#under-wraps" aria-label="Open the facing page for Mister Stall · 20–21"></a></div><figcaption>Mister Stall · 20–21</figcaption></figure><figure data-spread="22"><div><img src="{{ 'rr-spread-11.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#cracking-the-egg" aria-label="Open Cracking the Egg · 22–23"></a><a href="#a-few-more-pages" aria-label="Open the facing page for Cracking the Egg · 22–23"></a></div><figcaption>Cracking the Egg · 22–23</figcaption></figure><figure data-spread="24"><div><img src="{{ 'rr-spread-12.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#an-hour-of-smoke" aria-label="Open Cracking the Egg · 24–25"></a><a href="#under-the-hamburgers" aria-label="Open the facing page for Cracking the Egg · 24–25"></a></div><figcaption>Cracking the Egg · 24–25</figcaption></figure><figure data-spread="26"><div><img src="{{ 'rr-spread-13.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#the-last-take" aria-label="Open Cracking the Egg · 26–27"></a><a href="#in-the-workshop" aria-label="Open the facing page for Cracking the Egg · 26–27"></a></div><figcaption>Cracking the Egg · 26–27</figcaption></figure><figure data-spread="28"><div><img src="{{ 'rr-spread-14.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#the-underside" aria-label="Open Cracking the Egg · 28–29"></a><a href="#a-fire-in-the-egg" aria-label="Open the facing page for Cracking the Egg · 28–29"></a></div><figcaption>Cracking the Egg · 28–29</figcaption></figure><figure data-spread="30"><div><img src="{{ 'rr-spread-15.webp' | asset_url }}" alt="" loading="lazy" width="800" height="516"><a href="#fitting-the-egg" aria-label="Open Cracking the Egg · 30–31"></a><a href="#the-missing-pages" aria-label="Open the facing page for Cracking the Egg · 30–31"></a></div><figcaption>Cracking the Egg · 30–31</figcaption></figure><figure data-spread="32"><div><img src="{{ 'rr-spread-16.webp' | asset_url }}" alt="" loading="lazy" width="806" height="516"><a href="#a-poor-use-of-daylight" aria-label="Open A Poor Use of Daylight · 32–33"></a><a href="#how-long-to-hold-it" aria-label="Open the facing page for A Poor Use of Daylight · 32–33"></a></div><figcaption>A Poor Use of Daylight · 32–33</figcaption></figure><figure data-spread="34"><div><img src="{{ 'rr-spread-17.webp' | asset_url }}" alt="" loading="lazy" width="806" height="516"><a href="#a-match-in-the-desert" aria-label="Open A Poor Use of Daylight · 34–35"></a><a href="#two-sunrises" aria-label="Open the facing page for A Poor Use of Daylight · 34–35"></a></div><figcaption>A Poor Use of Daylight · 34–35</figcaption></figure><figure data-spread="36"><div><img src="{{ 'rr-spread-18.webp' | asset_url }}" alt="" loading="lazy" width="806" height="516"><a href="#a-lone-harmonica" aria-label="Open A Poor Use of Daylight · 36–37"></a><a href="#big-green-egg-of-arabia" aria-label="Open the facing page for A Poor Use of Daylight · 36–37"></a></div><figcaption>A Poor Use of Daylight · 36–37</figcaption></figure></div>
+<div class="library">
+    <div class="camera"><button type="button" id="mapbtn" class="keepsake" aria-expanded="false" aria-controls="map" aria-label="Unfold the Diablo Canyon survey map" title="Unfold map"><span class="fragment"><img data-art="{{ 'rr-small-survey.webp' | asset_url }}" alt="" width="1320" height="940"></span></button>
+<button class="keepsake print-stack" type="button" aria-controls="riding" aria-label="Next canyon photograph" title="Next canyon photograph">
+  <img class="snapshot" data-id="saddle" data-caption="It helps if you don’t let the audience see your boots." data-desc="Chris stands in his boots on the far side of the Egg, leaning on the lid handle. The lens is level with the grill." data-art="{{ 'rr-mini-saddle.webp' | asset_url }}" draggable="false" alt="" width="392" height="220"><img class="snapshot" data-id="canyon" data-page-src="{{ 'rr-album-canyon.webp' | asset_url }}" data-caption="That little black speck weighs about two hundred pounds." data-desc="The Egg stands alone on the canyon floor, dwarfed by the cliffs on either side." data-art="{{ 'rr-mini-canyon.webp' | asset_url }}" draggable="false" alt="" width="392" height="221"><img class="snapshot" data-id="track" data-page-src="{{ 'rr-album-track.webp' | asset_url }}" data-caption="The camera and the microphone had to keep up with me." data-desc="A camera on rails follows Chris across the sand while a boom operator walks beside it." data-art="{{ 'rr-mini-track.webp' | asset_url }}" draggable="false" alt="" width="392" height="221"><img class="snapshot" data-id="monitor" data-page-src="{{ 'rr-album-monitor.webp' | asset_url }}" data-caption="Even the monitor needed a little shade." data-desc="Seen over the lid of the Egg, a crew member adjusts a hooded monitor in the sun." data-art="{{ 'rr-mini-monitor.webp' | asset_url }}" draggable="false" alt="" width="392" height="221"><img class="snapshot" data-id="camera" data-page-src="{{ 'rr-album-camera.webp' | asset_url }}" data-caption="When I talk to you, this is how close you are." data-desc="Chris, wearing sunglasses under his white hat, smiles beside the camera." data-art="{{ 'rr-mini-camera.webp' | asset_url }}" draggable="false" alt="" width="392" height="221"><img class="snapshot" data-id="crew" data-page-src="{{ 'rr-album-crew.webp' | asset_url }}" data-caption="For this shot I rode two wooden boxes." data-desc="Chris sits on two stacked wooden boxes beside the Egg. The crew has the camera, boom and lighting references in position." data-art="{{ 'rr-mini-crew.webp' | asset_url }}" draggable="false" alt="" width="392" height="221">
+</button>
+<span class="transcript photo-status" role="status"></span>
+<div id="map" class="survey-sheet" aria-hidden="true"><div class="survey-insert"><img alt="The estimated route runs west-northwest from the parking area, past the afternoon setup at 0.30 mile, to the Big Green Egg at 0.46 mile." data-art="{{ 'rr-survey.svg' | asset_url }}" width="1320" height="940"><div class="panel"></div><div class="flap"><div class="panel"></div><div class="panel reverse"></div></div></div></div>
+<div class="map-controls">
+  <button type="button" id="putaway">Fold map</button>
+  <span>Swipe to follow the route</span>
+</div>
+<button id="egg-saved" type="button" aria-label="Pull out The Missing Pages from Modernist Cuisine" aria-expanded="false" aria-controls="egg-fold"></button>
+<div id="egg-fold" hidden role="region" aria-label="The missing pages of Modernist Cuisine, Volume Two">
+  <div class="egg-paper" tabindex="0" aria-label="Cracking the Egg. Select a detail to enlarge.">
+    <div class="egg-folio"><img data-spread-src="{{ 'rr-egg-insert.webp' | asset_url }}" alt="Cracking the Egg. The intact cooker on the left and a cross section on the right. Arrows trace the air supply up through the coals and around the ceramic deflector and water pan to the pork." width="2900" height="1826" draggable="false"></div>
+  </div>
+  <div class="insert-failed" role="status" hidden><p>{{ 'The picture didn’t load. You can still download the print edition.' }}</p><button type="button" class="insert-retry">{{ 'Try again' }}</button></div>
+  <div class="egg-fold-tools">
+    <button type="button" class="other-half">Other page</button>
+    <button type="button" class="enlarge" aria-pressed="false">Enlarge</button>
+    <a class="egg-download" href="/cdn/shop/files/Modernist-Cuisine-The-Missing-Pages-Cracking-the-Egg.pdf?v=1797584221" download="Modernist-Cuisine-The-Missing-Pages-Cracking-the-Egg.pdf" target="_blank" rel="noopener" aria-description="{{ 'Cracking the Egg, print edition, 2.4 MB' | escape }}">
+      <svg width="16" height="17" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M1 12v3h14v-3"/></svg>
+      <span>Download <span class="egg-quality">print-quality </span>PDF</span>
+    </a>
+    <button type="button" class="fold-away">Fold away</button>
+  </div>
+</div>
+
+      <div class="binding" hidden data-front="{{ 'rr-behind-1680.webp' | asset_url }}" data-paper="{{ 'rr-volume-1872.webp' | asset_url }}" data-reverse="{{ 'rr-leaf-1536.webp' | asset_url }}">
+        <button class="front-board" aria-label="Open The Ballad of the Barbecue Rustler">
+          <img width="1350" height="1800" fetchpriority="high" sizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)" srcset="{{ 'rr-cover-480.webp' | asset_url }} 480w, {{ 'rr-small-cover.webp' | asset_url }} 600w, {{ 'rr-cover-768.webp' | asset_url }} 768w, {{ 'rr-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-cover.webp' | asset_url }} 1350w" src="{{ 'rr-cover-768.webp' | asset_url }}" alt="">
+          <span class="pastedown" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="volume">
+        <div class="sheets">
+          <section id="title" class="half-title" data-section="Title page" data-side="verso" data-page="0" tabindex="-1"><div class="leaf-content"><div class="ink"><div class="title-ink">
+              <h1><img src="{{ 'rr-title.svg' | asset_url }}" width="1020" height="277" alt="The Ballad of the Barbecue Rustler" fetchpriority="high"></h1>
+              
+              <p>Behind the Scenes</p>
+              <small>With Color Plates</small>
+              <span class="device time" aria-hidden="true"></span>
+            </div></div></div></section>
+          <section id="picture" class="portrait" data-section="Frontispiece" data-side="recto" data-page="0" tabindex="-1"><div class="leaf-content"><div class="ink"><figure><div class="title-plate"><img data-art="{{ 'rr-portrait.webp' | asset_url }}" data-small="{{ 'rr-small-portrait.webp' | asset_url }}" width="836" height="1169" style="--native:0.715141" alt="Cowboy Chris traces the rising line of a graph in the smoke above the Egg in Diablo Canyon." fetchpriority="high"></div><figcaption>“An hour, properly spent, is more than enough.”</figcaption></figure></div></div></section>
+<section class="opener canyon-leaf" data-side="verso" id="cowboy" tabindex="-1" data-page="2" data-section="Diablo Canyon" aria-label="Diablo Canyon" data-numeral="I"><div class="leaf-content"><div class="plate-window"><div class="surface"><img class="printed-leaf" data-art="{{ 'rr-dc-cowboy-1248.webp' | asset_url }}" data-master="{{ 'rr-dc-cowboy.webp' | asset_url }}" alt="" width="2048" height="2820" loading="eager" decoding="sync" draggable="false"></div></div><div class="transcript"><p>I <span class="lead">have a professional</span> interest in people who talk to camera. I’ve been making YouTube videos for a while now, and I’m still occasionally surprised by how difficult it is to give the impression that you’re talking to somebody. Tim Blake Nelson does it beautifully, on horseback, at the start of the Coen brothers’ <em>The Ballad of Buster Scruggs</em>.</p><p>One of the things I find particularly endearing about Buster is how pleased he is to make your acquaintance. He’s in possession of a considerable amount of information on a great variety of subjects, and he’s absolutely delighted to have found somebody to share it with. It never seems to occur to him that you might find him an insufferable know-it-all.</p><p>I recognize a little of myself in this. One of the advantages of talking to a camera is that you can’t see the expression on the other <span class="last-words">fellow’s face.</span></p><p>I was making a video in which I proposed to explain to people who enjoy spending all Saturday afternoon tending a barbecue how, with a little knowledge of thermodynamics, they could dispense with practically the <span class="last-words">entire afternoon.</span></p><p>I was rather pleased with myself for having figured <span class="last-words">this out.</span></p><p>And who better to deliver the news than <span class="last-words">Buster Scruggs?</span></p><p>I got hold of the Coens’ screenplay. I was amused to see how little I had to change to make Buster’s account of a long day in the saddle apply to a long day beside <span class="last-words">a smoker.</span></p></div><span class="phone-number" aria-hidden="true">2</span></div></section>
+<section class="opener canyon-leaf" data-side="recto" id="in-the-saddle" tabindex="-1" data-page="3" data-section="Diablo Canyon" aria-label="Diablo Canyon" data-numeral="I"><div class="leaf-content"><div class="plate-window"><div class="surface"><img class="printed-leaf" data-art="{{ 'rr-dc-in-the-saddle-1248.webp' | asset_url }}" data-small="{{ 'rr-small-dc-in-the-saddle.webp' | asset_url }}" data-master="{{ 'rr-dc-in-the-saddle.webp' | asset_url }}" alt="" width="2048" height="2820" loading="eager" decoding="sync" draggable="false"><div class="ink aperture" style="left:7.03125%;top:5.673758865248227%;width:84.375%"><figure class="wipe" id="canyon-compare" data-edges="[[7.31,1.17],[6.89,1.17],[6.46,1.38],[6.14,1.48],[5.72,1.69],[5.4,1.8],[5.08,1.91],[4.77,2.12],[4.45,2.22],[4.24,2.33],[3.92,2.44],[3.71,2.54],[3.39,2.65],[3.18,2.75],[2.97,2.86],[2.75,2.97],[2.65,3.07],[2.44,3.07],[2.22,3.18],[2.12,3.28],[1.91,3.28],[1.8,3.39],[1.69,3.39],[1.59,3.5],[1.48,3.5],[1.38,3.6],[1.27,3.6],[1.17,3.71],[1.17,3.71],[1.06,3.71],[1.06,3.71],[0.95,3.81],[0.95,3.81],[0.95,3.81],[0.85,3.81],[0.85,3.81],[0.85,3.81],[0.85,3.81],[0.85,3.92],[0.85,3.81],[0.85,3.81],[0.85,3.81],[0.85,3.81],[0.85,3.81],[0.95,3.81],[0.95,3.81],[0.95,3.81],[0.95,3.81],[1.06,3.81],[1.06,3.71],[1.06,3.71],[1.17,3.71],[1.17,3.71],[1.27,3.71],[1.27,3.71],[1.38,3.6],[1.38,3.6],[1.38,3.6],[1.48,3.6],[1.48,3.6],[1.59,3.5],[1.59,3.5],[1.69,3.5],[1.69,3.5],[1.8,3.5],[1.8,3.5],[1.91,3.39],[1.91,3.39],[2.01,3.39],[2.01,3.39],[2.12,3.39],[2.12,3.28],[2.12,3.28],[2.22,3.28],[2.22,3.28],[2.33,3.28],[2.33,3.28],[2.44,3.18],[2.44,3.18],[2.44,3.18],[2.54,3.18],[2.54,3.18],[2.65,3.18],[2.65,3.18],[2.75,3.07],[2.75,3.07],[2.75,3.07],[2.86,3.07],[2.86,3.07],[2.97,3.07],[2.97,2.97],[2.97,2.97],[3.07,2.97],[3.07,2.97],[3.18,2.97],[3.18,2.97],[3.28,2.86],[3.28,2.86],[3.39,2.86],[3.39,2.86],[3.39,2.86]]"><div class="wipe-frame" style="--ratio:1.8305084745762712"><div class="exposure"><img data-art="{{ 'rr-dc-nelson.webp' | asset_url }}" draggable="false" alt="Tim Blake Nelson in The Ballad of Buster Scruggs on the left, Chris Young in the same spot in Diablo Canyon on the right." width="1728" height="944"></div><span class="edge" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" step="1" aria-label="Compare Buster Scruggs and Cowboy Chris"></div></figure></div></div></div><div class="transcript"></div><div class="transcript"><p>Slide right and watch the skyline as I turn <span class="last-words">into Buster.</span></p><p>Buster ends his first sentence with the word <em>monotonous</em>. He’s describing the scenery. I thought it was a pretty good word for the proceedings at <span class="last-words">a barbecue.</span></p><p>Once I’d put the word in exactly the same place in the sentence, it seemed a shame not to deliver the sentence in exactly the same place in <span class="last-words">New Mexico.</span></p><p>I spent a July afternoon in the blazing sun, walking up and down Diablo Canyon, just outside Santa Fe, trying to find where the Coens had put <span class="last-words">the camera.</span></p><p>If you look at the photograph above, you’ll see a little step in the skyline just over the tuning pegs of Nelson’s guitar. That’s where you can see past one cliff to another. Every time I moved, a little more or a little less of the second cliff came <span class="last-words">into view.</span></p></div><span class="phone-number" aria-hidden="true">3</span></div></section>
+<section class="opener canyon-leaf" data-side="verso" id="the-walk" tabindex="-1" data-page="4" data-section="Diablo Canyon" aria-label="Diablo Canyon" data-numeral="I"><div class="leaf-content"><div class="plate-window"><div class="surface"><img class="printed-leaf" data-art="{{ 'rr-dc-the-walk-1248.webp' | asset_url }}" data-master="{{ 'rr-dc-the-walk.webp' | asset_url }}" alt="" width="2048" height="2820" loading="eager" decoding="sync" draggable="false"></div></div><div class="transcript"><p>I had the opening of the movie on my phone. I’d take a picture, compare the two skylines and move a few feet. When I could see about as much of the second cliff as the Coens had, I knew I’d come <span class="last-words">pretty close.</span></p><p><span class="desk-verb">Unfold the map</span><button type="button" class="tap-verb" aria-controls="map">Unfold the map</button> tucked under the book and you can trace the walk from the parking lot to the spot I settled on. It’s just shy of half a mile. I walked considerably farther <span class="last-words">finding it.</span></p><p>Half a mile seemed a perfectly reasonable walk when all I had to carry was a phone. In September we carried in a dolly, the track for it to run on and enough shade to keep an entire film crew out of <span class="last-words">the sun.</span></p><p>One advantage Tim Blake Nelson had over me was that his horse could get to the location under its own power. My Big Green Egg weighed about two hundred pounds. We took it apart, carried it up the canyon a piece at a time and put it back <span class="last-words">together again.</span></p><p>To ride a Big Green Egg you stand on the far side of it, put both feet firmly on the ground and lean on the handle of the lid. From where we’d put the camera I was sitting very comfortably in <span class="last-words">the saddle.</span></p><p>Just before I deliver Buster’s line there’s some discussion of my posture. Somebody behind the camera wonders if my chin shouldn’t be down a little. I lower it. “Okay. Here?” I’m told that’s good. “Shoulders good?” Two yeses. Now I can be <span class="last-words">perfectly natural.</span></p></div><span class="phone-number" aria-hidden="true">4</span></div></section>
+<section class="opener canyon-leaf" data-side="recto" id="riding" tabindex="-1" data-page="5" data-section="Diablo Canyon" aria-label="Diablo Canyon" data-numeral="I"><div class="leaf-content"><div class="plate-window"><div class="surface"><img class="printed-leaf" data-art="{{ 'rr-dc-riding-1248.webp' | asset_url }}" data-small="{{ 'rr-small-dc-riding.webp' | asset_url }}" data-master="{{ 'rr-dc-riding.webp' | asset_url }}" alt="Chris stands in his boots on the far side of the Egg, leaning on the lid handle. The lens is level with the grill." width="2048" height="2820" loading="eager" decoding="sync" draggable="false"></div></div><div class="transcript"><p>It helps if you don’t let the audience see <span class="last-words">your boots.</span></p><p>When I get to the point in a cooking video where I think you’d benefit from seeing a graph, I have a pretty good idea where to stand to be out of its way. How would a man on horseback show you <span class="last-words">a graph?</span></p><p>Well, there was a perfectly good supply of smoke coming out of the top of my horse. I could pick up a wisp of it on the end of my finger and draw a curve showing how much of that smoke was sticking to the pork. Then I could circle the last hour, the only one I thought was earning <span class="last-words">its keep.</span></p><p>What particularly appealed to me was how I was going to get rid of the graph. I gave myself the following direction in <span class="last-words">the screenplay.</span></p><p><em>He turns to the graph and blows it apart.</em></p></div><span class="phone-number" aria-hidden="true">5</span></div></section>
+<section class="opener canyon-leaf" data-side="verso" id="smoke-drawing" tabindex="-1" data-page="6" data-section="Diablo Canyon" aria-label="Diablo Canyon" data-numeral="I"><div class="leaf-content"><div class="plate-window"><div class="surface"><img class="printed-leaf" data-art="{{ 'rr-dc-smoke-drawing-1248.webp' | asset_url }}" data-master="{{ 'rr-dc-smoke-drawing.webp' | asset_url }}" alt="" width="2048" height="2820" loading="eager" decoding="sync" draggable="false"></div></div><div class="transcript"><p>I forgot to blow the <span class="last-words">smoke away.</span></p><p>If you listen to the end of my first attempt, in the clip on page seven, you’ll hear somebody say, “Delivery was great.” It was. I’d said every word I was supposed to say. We were losing the light, and in my hurry I’d neglected to check what else I was supposed <span class="last-words">to do.</span></p><p>I could have let the smoke drift away. But I’d just made what seemed to me an unanswerable case for doing away with your Saturday afternoon. I wanted the satisfaction of blowing the whole <span class="last-words">argument away.</span></p><p>Two weeks later, in Seattle, I put the shirt and hat back on and we shot it again against a blue screen. Try drawing a curve in the air, turning to talk to somebody and then putting your finger back on the high point of the curve. You have to remember where you <span class="last-words">left it.</span></p><p>To put the New Mexico sun back on my face I used the photograph of the two balls you see beside my head in the clip. The bright spot on the mirrored one told me where the sun had been. The gray one told me how much light was getting in under the brim of <span class="last-words">my hat.</span></p><p>All I needed now was a view of Diablo Canyon to put in place of the blue screen. I had exactly the view I wanted, right down to the smoke curling up out of the barbecue. Unfortunately, I was <span class="last-words">in it.</span></p></div><span class="phone-number" aria-hidden="true">6</span></div></section>
+<section class="opener canyon-leaf" data-side="recto" id="two-takes" tabindex="-1" data-page="7" data-section="Diablo Canyon" aria-label="Diablo Canyon" data-numeral="I"><div class="leaf-content"><div class="plate-window"><div class="surface"><img class="printed-leaf" data-art="{{ 'rr-dc-two-takes-1248.webp' | asset_url }}" data-small="{{ 'rr-small-dc-two-takes.webp' | asset_url }}" data-master="{{ 'rr-dc-two-takes.webp' | asset_url }}" alt="The crew holds a gray ball and a mirror ball next to Chris to record the light in Diablo Canyon." width="2048" height="2820" loading="eager" decoding="sync" draggable="false"><div class="aperture reshoot-film">
+<video data-film-src="https://cdn.shopify.com/videos/c/vp/72404efb653645fabfd4f2fed576b184/72404efb653645fabfd4f2fed576b184.HD-720p-3.0Mbps-105680950.mp4" data-hls="https://cdn.shopify.com/videos/c/vp/72404efb653645fabfd4f2fed576b184/72404efb653645fabfd4f2fed576b184.m3u8" data-compact="https://cdn.shopify.com/videos/c/vp/72404efb653645fabfd4f2fed576b184/72404efb653645fabfd4f2fed576b184.SD-480p-1.2Mbps-105680950.mp4" playsinline preload="none" aria-label="The original take, lighting reference, Seattle blue-screen retake, moving background plate, keyed and relit composites, and the finished smoke effect."><track kind="captions" srclang="en" label="English" src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wNjAgLS0+IDAwOjAwOjAzLjAxMCBsaW5lOi0zClRoZSBsYXN0IGhvdXLigJlzIHRoZSBvbmx5IG9uZQplYXJuaW7igJkgaXRzIGtlZXAuCgowMDowMDowMy4zMjAgLS0+IDAwOjAwOjA2LjQwMCBsaW5lOi0zClRoZSBzdWZmZXJpbuKAmSB3YXMgbmV2ZXIKd2hhdCBtYWRlIGJhcmJlY3VlIGdyZWF0LgoKMDA6MDA6MDcuODcwIC0tPiAwMDowMDowOC45NDAgbGluZTotMwpbQ3Jld10gWW91IGhpdCB0aGUgbWFyay4KCjAwOjAwOjA4Ljk4MCAtLT4gMDA6MDA6MDkuNjQwIGxpbmU6LTMKW0NocmlzXSBPa2F5LgoKMDA6MDA6MDkuNzEwIC0tPiAwMDowMDoxMC41NjAgbGluZTotMwpbQ3Jld10gRGVsaXZlcnkgd2FzIGdyZWF0LgoKMDA6MDA6MTAuNjYwIC0tPiAwMDowMDoxMi4zMjAgbGluZTotMwpbQ2hyaXNdIENhbiBJIHdhdGNoIHBsYXliYWNrIG9uIHRoYXQ/CgowMDowMDoxMi4zODAgLS0+IDAwOjAwOjE0Ljk4MCBsaW5lOi0zCltUaGUgY3JldyBob2xkcyB1cCBhIGdyYXkgYmFsbAphbmQgYSBtaXJyb3IgYmFsbCB0byByZWNvcmQgdGhlIGxpZ2h0Ll0KCjAwOjAwOjE1LjA0MCAtLT4gMDA6MDA6MTYuNjUwIGxpbmU6LTMKW0NocmlzIHN0YW5kcyBpbiBmcm9udCBvZiBhIGJsdWUgc2NyZWVuLl0KCjAwOjAwOjE2LjcwMCAtLT4gMDA6MDA6MTguNjQwIGxpbmU6LTMKQXBwZWFycyBmb3IgbW9zdCBvZiB0aGUgY29vaywKCjAwOjAwOjE4LjY4MCAtLT4gMDA6MDA6MjEuMjUwIGxpbmU6LTMKdGhlIHNtb2tl4oCZcyBqdXN0IGtlZXBpbuKAmSBpdHNlbGYgY29tcGFueS4KCjAwOjAwOjIxLjM3MCAtLT4gMDA6MDA6MjIuOTcwIGxpbmU6LTMKV2hpY2ggbGVhZHMgbWUgdG8gY29uY2x1ZGUsCgowMDowMDoyMy4xOTAgLS0+IDAwOjAwOjI2LjI5MCBsaW5lOi0zCnRoZSBsYXN0IGhvdXLigJlzIHRoZSBvbmx5IG9uZQplYXJuaW7igJkgaXRzIGtlZXAuCgowMDowMDoyNy4zMDAgLS0+IDAwOjAwOjI5LjU1MCBsaW5lOi0zCltDaHJpcyBibG93cyB0aGUgc21va2UgYXdheS5dCg=="></video>
+<button type="button" class="start" aria-label="Play both takes and the effects breakdown, 30 seconds">
+  <svg class="play-mark" viewBox="0 0 44 50" aria-hidden="true"><path d="M3 3L41 25 3 47Z"/></svg>
+  <span class="playline">Back in Diablo Canyon without leaving Seattle.</span>
+</button>
+<button type="button" class="pause" aria-label="Pause film" tabindex="-1"></button>
+<div class="controls">
+<button type="button" class="toggle" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="when-playing" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="when-stopped" d="M4 2L18 10 4 18Z"/></svg></button>
+<input type="range" min="0" max="30.155125" value="0" step=".025" aria-label="Film position">
+<time>0:00</time>
+<button type="button" class="cc" aria-label="English captions" aria-pressed="false">CC</button>
+<button type="button" class="wide" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.1" d="M8 3H3V8M12 3H17V8M17 12V17H12M8 17H3V12"/></svg></button>
+</div>
+<button type="button" class="warning" hidden>Couldn't load the film. Tap to retry.</button>
+</div>
+</div></div><div class="transcript"><p>As it happens, at the end of that first attempt in New Mexico I did something very useful. I walked out of the picture. For a fraction of a second before the camera stopped you could see the bit of canyon I’d been standing in <span class="last-words">front of.</span></p><p>Watch the smoke coming out of the vent on the barbecue as I walk off in the clip above. Suppose I’d put a still photograph of the empty canyon behind me in Seattle. What would have given <span class="last-words">me away?</span></p><p>You’d have seen one wisp of smoke follow my finger all over the sky while another hung absolutely motionless above the lid. So on the left, where the barbecue is, I let the movie run. On the right, where I’d been, I used <span class="last-words">the photograph.</span></p><p>It took me a month to blow the <span class="last-words">smoke away.</span></p></div><span class="phone-number" aria-hidden="true">7</span></div></section>
+{% render 'rustler-jury' %}
+{% render 'rustler-stall' %}
+{% render 'rustler-egg' %}
+{% render 'rustler-daylight' %}
+</div><button class="inspect-title" aria-label="Enlarge the title page" aria-pressed="false"></button>
+        <button class="inspect-plate" aria-label="Enlarge the portrait" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <nav class="stepper" aria-label="Page controls">
+    <button class="back" aria-label="Previous page">←</button>
+    <button class="position" aria-label="Open the contents">Turn the page</button>
+    <button class="forward" aria-label="Next page">→</button>
+  </nav>
+  <p aria-live="polite" class="spoken"></p>
+  <div class="print-extra">Chris Young &ensp;·&ensp; The Ballad of the Barbecue Rustler &ensp;·&ensp; Combustion Inc.</div>
+</article>
+{% schema %}
+{"name":"Barbecue Rustler","tag":"section","class":"rustler-edition","settings":[
+  {"type":"video_url","id":"film","label":"Film on YouTube","accept":["youtube"],"info":"Leave blank to show Coming soon on the admission ticket."}
+]}
+{% endschema %}
