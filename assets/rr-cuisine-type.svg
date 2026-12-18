@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 401 117">
+ <defs>
+  <path id="m" d="M0 32V0H10L27 24L44 0H54V32H46V9L30 32H24L8 9V32Z"/>
+  <path id="o" fill-rule="evenodd" d="M12 0H30Q42 0 42 10V22Q42 32 30 32H12Q0 32 0 22V10Q0 0 12 0ZM14 7Q8 7 8 12V20Q8 25 14 25H28Q34 25 34 20V12Q34 7 28 7Z"/>
+  <path id="d" fill-rule="evenodd" d="M0 0H27Q41 0 41 12V20Q41 32 27 32H0ZM8 7V25H26Q33 25 33 19V13Q33 7 26 7Z"/>
+  <path id="e" d="M0 0H34V7H8V13H33V19H8V25H35V32H0Z"/>
+  <path id="r" fill-rule="evenodd" d="M0 0H29Q40 0 40 9V12Q40 18 34 19Q40 20 40 26V32H32V28Q32 23 27 23H8V32H0ZM8 7V16H28Q32 16 32 12V11Q32 7 28 7Z"/>
+  <path id="n" d="M0 0H12L35 24V0H43V32H31L8 8V32H0Z"/>
+  <path id="i" d="M0 0H8V32H0Z"/>
+  <path id="s" d="M39 10H31Q31 6 26 6H13Q8 6 8 10Q8 13 13 13H28Q40 13 40 22Q40 32 28 32H11Q0 32 0 22H8Q8 26 13 26H27Q32 26 32 22Q32 19 27 19H12Q0 19 0 10Q0 0 12 0H28Q39 0 39 10Z"/>
+  <path id="t" d="M0 0H38V7H23V32H15V7H0Z"/>
+  <path id="c" d="M41 12H33Q33 7 27 7H14Q8 7 8 13V20Q8 25 14 25H27Q33 25 33 20H41Q41 32 29 32H12Q0 32 0 22V10Q0 0 12 0H29Q41 0 41 12Z"/>
+  <path id="u" d="M0 0H8V20Q8 25 14 25H27Q33 25 33 20V0H41V22Q41 32 29 32H12Q0 32 0 22Z"/>
+ </defs>
+ <g fill="#261e19">
+  <g transform="translate(0 2)">
+   <path d="M23 13H135V15H23ZM257 13H369V15H257Z"/>
+   <text x="196" y="22" font-family="Georgia,serif" text-anchor="middle" letter-spacing="3" font-size="26" font-style="italic">from</text>
+  </g>
+  <g transform="translate(3 40)">
+   <use xlink:href="#m"/><use xlink:href="#o" x="61"/><use xlink:href="#d" x="110"/><use xlink:href="#e" x="158"/><use xlink:href="#r" x="199"/><use xlink:href="#n" x="246"/><use xlink:href="#i" x="296"/><use xlink:href="#s" x="311"/><use xlink:href="#t" x="357"/>
+  </g>
+  <g transform="translate(72 82)">
+   <use xlink:href="#c"/><use xlink:href="#u" x="48"/><use xlink:href="#i" x="96"/><use xlink:href="#s" x="111"/><use xlink:href="#i" x="158"/><use xlink:href="#n" x="173"/><use xlink:href="#e" x="223"/>
+  </g>
+ </g>
+</svg>
