@@ -81,10 +81,9 @@ for (const film of all('.reshoot-film')) {
   function ready(){
     film.classList.remove('waiting');film.removeAttribute('aria-busy');
   }
-  v.onplaying=()=>{
-    if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(ready);
-    else ready();
-  };
+  // The waiting state hides the video. A hidden WebKit element may
+  // suppress frame callbacks, including after a pause and a seek.
+  v.onplaying=ready;
   const fail=e=>{
     if(e?.name==='AbortError'||!film.classList.contains('active'))return;
     ready();q('.warning').hidden=false;
@@ -99,7 +98,10 @@ for (const film of all('.reshoot-film')) {
     if(!v.hasAttribute('src')) {
       // Short, inline breakdowns start faster using a progressive Shopify MP4.
       const lowData=navigator.connection?.saveData || ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
-      v.src = lowData && v.dataset.compact ? v.dataset.compact : v.dataset.filmSrc;
+      // One printed leaf at phone width. Shopify's 852px copy covers even
+      // a 3x screen here and keeps range requests small on long seeks.
+      const smallRide = film.closest('#riding-the-light') && v.getBoundingClientRect().width <= 284;
+      v.src = (lowData || smallRide) && v.dataset.compact ? v.dataset.compact : v.dataset.filmSrc;
     }
     film.classList.add('active','waiting');
     film.setAttribute('aria-busy','true');
