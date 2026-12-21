@@ -72,6 +72,18 @@ cbi-movie:is([data-show-bar], [data-needs-play], [data-bar-keys]) .cbi-bar {
   opacity: 1;
   pointer-events: auto;
 }
+cbi-movie:has(> .cbi-bar [data-cc]) > video::-webkit-media-text-track-container {
+  transition: transform 0s 140ms;
+}
+cbi-movie:is([data-show-bar], [data-needs-play], [data-bar-keys]):has(> .cbi-bar [data-cc]) > video::-webkit-media-text-track-container {
+  transform: translateY(-54px);
+  transition-delay: 0s;
+}
+@supports not selector(video::-webkit-media-text-track-container) {
+  cbi-movie:has(> .cbi-bar [data-cc][aria-pressed="true"]) > video {
+    height: calc(100% - 54px);
+  }
+}
 cbi-movie .cbi-bar button {
   appearance: none;
   display: grid;
