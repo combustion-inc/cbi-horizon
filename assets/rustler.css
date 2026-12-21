@@ -4865,3 +4865,100 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  background:linear-gradient(#efe0bd,#e7d3a8) 84% 50% / 82% 85% no-repeat
 }
 .rr.bound .camera.fronts .sheets :is(#title,#picture,.device.time){background-image:none!important}
+
+/* Only coated rectangles reflect the light. The gutter, the caption and the paper remain dry. */
+.rr[data-openings] .title-plate{position:relative}
+.rr[data-openings] .print-varnish{position:absolute;z-index:3;inset:0;display:block;pointer-events:none;--reflection-x:11%;--veiling:.43;--diameter:12.3%;
+  background:
+   radial-gradient(ellipse var(--diameter) 71% at var(--reflection-x) 48%,#fff0e0 0%,#fff0decc 18%,#fde9cb5b 48%,#f7dbb905 89%,transparent 100%);
+  opacity:var(--veiling);mix-blend-mode:screen;
+}
+.rr[data-openings] .print-varnish::after{content:'';position:absolute;inset:0;background:url('./rr-fibre-840.webp') center center / 75% auto;mix-blend-mode:multiply;opacity:.78;filter:grayscale(1) contrast(3.5) brightness(.99);
+ mask-image:radial-gradient(ellipse var(--diameter) 71% at var(--reflection-x) 48%,#000 0%,#0009 35%,transparent 89%)}
+.rr[data-openings] .print-varnish.frontprint,.rr[data-openings] .print-varnish.paired,.rr[data-openings] .print-varnish.single-print{--reflection-x:3%}
+.rr[data-openings] .print-varnish.endpainting{--reflection-x:9%}
+.rr[data-openings] .print-varnish.paired{display:none}
+.rr[data-openings] .camera.fronts:not(.covering,.crossing) .volume>.print-varnish.paired{display:block;inset:9% 9.6% 13.5% 54.78%}
+.rr[data-openings] .print-varnish.single-print{inset:9% 19.2% 13.5% 9.56%}
+.rr[data-openings] .portrait-turn.turned .print-varnish{display:none}
+.rr[data-openings] .without-print .print-varnish{display:none}
+.rr[data-openings]:not(.handset) .transcript .story-name{margin:0}
+/* Compact screens set real text. The engraving carries the actual initial
+   in the text stream. The tablet and desktop pages are press impressions. */
+.rr[data-openings].handset.single .canyon-leaf .transcript{color:#2d2016}
+.rr[data-openings].handset.single .chapter-start .transcript{font-size:clamp(15.25px,4vw,20px);line-height:1.2;padding-top:5.9cqw;margin-inline:7.7% 5%}
+.rr[data-openings].handset.single #cowboy .transcript{font-size:clamp(15.25px,4vw,20px);line-height:1.20;padding-top:5.9cqw;margin-inline:7.7% 5%}
+.rr[data-openings].handset.single .transcript :is(.story-name,.register h3){
+ display:grid;grid-template-columns:max-content;justify-content:center;
+ font:bold 1.84em/1.14 Superclarendon,Rockwell,Georgia,serif;
+ letter-spacing:-.014em;color:#2c1c10;margin:0 0 .54em;text-align:center;
+ white-space:nowrap;text-transform:none;transform:scaleX(.64)
+}
+.rr[data-openings].handset.single #three-men .story-name{font-size:min(1.84em,7.25cqw)}
+.rr[data-openings].handset.single .chapter-start .transcript .stamp{
+ display:block;float:left;height:2.96lh;width:var(--width,2lh);margin-right:.36em;
+ position:relative;line-height:inherit;text-align:center;font-weight:620;
+ background:var(--engraving) center .115lh/100% auto no-repeat;color:transparent
+}
+.rr[data-openings].handset.single .chapter-start .stamp::first-letter{font-size:4.25em;line-height:.82}
+.rr[data-openings].handset.single :is(#cowboy,.chapter-start) .transcript .lead{font-weight:550;line-height:0;letter-spacing:.033em;font-size:.785em;text-transform:uppercase}
+.rr[data-openings].handset.single .chapter-start .transcript .stamp-o+.lead,
+.rr[data-openings].handset.single .chapter-start .transcript .stamp-m+.lead,
+.rr[data-openings].handset.single #a-saturday-afternoon .stamp-i+.lead,
+.rr[data-openings].handset.single .chapter-start .transcript .stamp-a+.lead{white-space:nowrap}
+.rr[data-openings].handset.single .transcript .stamp-i{--width:2.0000lh;--engraving:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MiAxMjgiPgogPHRpdGxlPkk8L3RpdGxlPgogPGRlZnM+CiAgPHBhdGggaWQ9ImZhY2UiIGQ9Ik00IDNoNzd2MjZoLTZjLTItOS05LTEzLTEzLTctMiAzLTIgOC0yIDE2djQ2YzAgOCAwIDEyIDIgMTYgNCA2IDExIDIgMTMtN2g2djI2SDRWOTNoNmMyIDkgOSAxMyAxMyA3IDItNCAyLTggMi0xNlYzOGMwLTggMC0xMy0yLTE2LTQtNi0xMS0yLTEzIDdINFoiLz4KIDwvZGVmcz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI2MTcwZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZmlsbD0iIzI2MTcwZSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNODEgM2w2IDZ2MjZoLTdsLTUtNmg2Wk04MiA5M2w1IDZ2MjZIMTBsLTYtNmg3OFpNNjEgMjB2NjhxMCAyMCA3IDE1VjI1TDY0IDE5Wk00IDI5bDYgNmg2cTItMTAgNy05IC01LTE2LTEzIDNaIi8+CiAgPHVzZSBocmVmPSIjZmFjZSIgc3Ryb2tlLXdpZHRoPSIzLjQiLz4KICA8cGF0aCBkPSJNMTAgMjBWOWg2NXYxMWMtMTAtMTItMjEtNi0yMSAxMXY1N2MwIDE4IDExIDI0IDIxIDEzdjEySDEwdi0xMmMxMCAxMSAyMSA1IDIxLTEzVjMxYzAtMTctMTEtMjMtMjEtMTFaIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogIDxwYXRoIHN0cm9rZS13aWR0aD0iNC4xIiBkPSJNMTEgMTFoNjNNMjQgMTZoMzdNMzAgMjJoMjVNMzIgMjhoMjFtLTIwIDZoMTltLTE5IDZoMTltLTE5IDZoMTkiLz4KICA8cGF0aCBzdHJva2Utd2lkdGg9IjMuMiIgZD0iTTMzIDUyaDE5bS0xOSA2aDE5bS0xOSA2aDE5Ii8+CiAgPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjMiIGQ9Ik0zMyA3MGgxOW0tMTkgNmgxOW0tMTkgNmgxOW0tMTkgNmgxOSIvPgogIDxwYXRoIHN0cm9rZS13aWR0aD0iMS42IiBkPSJNMzMgOTRoMTltLTIxIDZoMjNtLTI3IDZoMzEiLz4KIDwvZz4KPC9zdmc+Cg==')}
+.rr[data-openings].handset.single .transcript .stamp-a{--width:2.8478lh;--engraving:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzEgMTI4Ij4KIDx0aXRsZT5BPC90aXRsZT4KIDxkZWZzPjxwYXRoIGlkPSJmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00IDExOXYtMTJjMTAgMCAxMy0zIDE3LTE1bDMwLTg5aDI1bDMwIDkwYzMgOSA1IDE0IDE1IDE0djEySDY2di0xMmMxMCAwIDEyLTMgMTAtMTFsLTQtMTJIMzhsLTQgMTJjLTIgOCAwIDExIDEwIDExdjEyWk00MiA3MGgyNkw1NSAyOVoiLz48cGF0aCBpZD0iaSIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMCAxMTNxMTAtMyAxNi0xOUw1NSA5aDE3bDI5IDg3cTMgMTEgMTMgMTdINzNxMTMtMyA4LTE4bC01LTE3SDM0bC02IDE3cS01IDE1IDEwIDE4Wk0zNSA3Nmg0MEw1NSAxNVoiLz48Y2xpcFBhdGggaWQ9ImZpZWxkIj48dXNlIGhyZWY9IiNpIi8+PC9jbGlwUGF0aD48L2RlZnM+CiA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyNjE3MGUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogPHVzZSBocmVmPSIjZiIgeD0iNS4yIiB5PSI1LjUiIHN0cm9rZS13aWR0aD0iMy40Ii8+CiA8dXNlIGhyZWY9IiNmIiB4PSI0LjIiIHk9IjQuNSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiA8dXNlIGhyZWY9IiNmIiB4PSIxLjMiIHk9IjEuMyIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KIDx1c2UgaHJlZj0iI2YiIHN0cm9rZS13aWR0aD0iMy40Ii8+CiA8dXNlIGhyZWY9IiNpIiBzdHJva2Utd2lkdGg9IjIiLz4KIDxnIGNsaXAtcGF0aD0idXJsKCNmaWVsZCkiPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgMTBoMTMxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAxNmgxMzEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDIyaDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgMjhoMTMxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAzNGgxMzEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDQwaDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgNDZoMTMxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSIzLjIiIGQ9Ik0wIDUyaDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMy4yIiBkPSJNMCA1OGgxMzEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjMuMiIgZD0iTTAgNjRoMTMxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSIyLjQiIGQ9Ik0wIDcwaDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBkPSJNMCA3NmgxMzEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTAgODJoMTMxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSIyLjQiIGQ9Ik0wIDg4aDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMS43IiBkPSJNMCA5NGgxMzEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjEuNyIgZD0iTTAgMTAwaDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xNSIgZD0iTTAgMTA2aDEzMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xNSIgZD0iTTAgMTEyaDEzMSIvPjwvZz48L2c+PC9zdmc+Cg==')}
+.rr[data-openings].handset.single .transcript .stamp-o{--width:2.6304lh;--engraving:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjEgMTI4Ij4KIDx0aXRsZT5PPC90aXRsZT4KIDxkZWZzPjxwYXRoIGlkPSJmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01NyAzQzIwIDMgNCAyNCA0IDYxczE2IDU4IDUzIDU4YzM2IDAgNTMtMjEgNTMtNThTOTMgMyA1NyAzWk01NyAxOEM0MiAxOCAzNyAzMiAzNyA2MXM1IDQzIDIwIDQzIDIwLTE0IDIwLTQzLTUtNDMtMjAtNDNaIi8+PHBhdGggaWQ9ImkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTcgOUMyNSA5IDEwIDI4IDEwIDYxczE1IDUyIDQ3IDUyYzMxIDAgNDctMTkgNDctNTJTODggOSA1NyA5Wk01NyAxMkMzOSAxMiAzMSAyNyAzMSA2MXM4IDQ5IDI2IDQ5IDI2LTE1IDI2LTQ5LTgtNDktMjYtNDlaIi8+PGNsaXBQYXRoIGlkPSJmaWVsZCI+PHVzZSBocmVmPSIjaSIvPjwvY2xpcFBhdGg+PC9kZWZzPgogPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjYxNzBlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KIDx1c2UgaHJlZj0iI2YiIHg9IjUuMiIgeT0iNS41IiBzdHJva2Utd2lkdGg9IjMuNCIvPgogPHVzZSBocmVmPSIjZiIgeD0iNC4yIiB5PSI0LjUiIHN0cm9rZS13aWR0aD0iNiIvPgogPHVzZSBocmVmPSIjZiIgeD0iMS4zIiB5PSIxLjMiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiA8dXNlIGhyZWY9IiNmIiBzdHJva2Utd2lkdGg9IjMuNCIvPgogPHVzZSBocmVmPSIjaSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiA8ZyBjbGlwLXBhdGg9InVybCgjZmllbGQpIj48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDEwaDEyMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgMTZoMTIxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAyMmgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDI4aDEyMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgMzRoMTIxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCA0MGgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDQ2aDEyMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMy4yIiBkPSJNMCA1MmgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjMuMiIgZD0iTTAgNThoMTIxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSIzLjIiIGQ9Ik0wIDY0aDEyMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBkPSJNMCA3MGgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTAgNzZoMTIxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSIyLjQiIGQ9Ik0wIDgyaDEyMSIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBkPSJNMCA4OGgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjEuNyIgZD0iTTAgOTRoMTIxIi8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjciIGQ9Ik0wIDEwMGgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjEuMTUiIGQ9Ik0wIDEwNmgxMjEiLz48cGF0aCBzdHJva2Utd2lkdGg9IjEuMTUiIGQ9Ik0wIDExMmgxMjEiLz48L2c+PC9nPjwvc3ZnPgo=')}
+.rr[data-openings].handset.single .transcript .stamp-m{--width:3.4130lh;--engraving:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTcgMTI4Ij4KIDx0aXRsZT5NPC90aXRsZT4KIDxkZWZzPjxwYXRoIGlkPSJmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00IDNoNDhsMjIgNjVMOTcgM2g0OXYxMmMtMTEgMC0xNCAzLTE0IDE0djY1YzAgMTAgMyAxMyAxNCAxM3YxMkg5MXYtMTJjMTAgMCAxMy0zIDEzLTEzVjQwTDc2IDExOUg2MkwzNiA0MXY1M2MwIDEwIDMgMTMgMTQgMTN2MTJINHYtMTJjMTEgMCAxNC0zIDE0LTEzVjI5QzE4IDE4IDE1IDE1IDQgMTVaIi8+PHBhdGggaWQ9ImkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTAgOWgzOGwyNiA3NUwxMDEgOWgzOXEtMTQgMy0xNCAyMHY2NXEwIDE3IDE0IDE5SDk4cTEyLTMgMTItMTlWMTlMNzIgMTEzaC02TDMwIDE5djc1cTAgMTcgMTMgMTlIMTBxMTQtMyAxNC0xOVYyOVEyNCAxMiAxMCA5WiIvPjxjbGlwUGF0aCBpZD0iZmllbGQiPjx1c2UgaHJlZj0iI2kiLz48L2NsaXBQYXRoPjwvZGVmcz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI2MTcwZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8dXNlIGhyZWY9IiNmIiB4PSI1LjIiIHk9IjUuNSIgc3Ryb2tlLXdpZHRoPSIzLjQiLz4KIDx1c2UgaHJlZj0iI2YiIHg9IjQuMiIgeT0iNC41IiBzdHJva2Utd2lkdGg9IjYiLz4KIDx1c2UgaHJlZj0iI2YiIHg9IjEuMyIgeT0iMS4zIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogPHVzZSBocmVmPSIjZiIgc3Ryb2tlLXdpZHRoPSIzLjQiLz4KIDx1c2UgaHJlZj0iI2kiIHN0cm9rZS13aWR0aD0iMiIvPgogPGcgY2xpcC1wYXRoPSJ1cmwoI2ZpZWxkKSI+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAxMGgxNTciLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDE2aDE1NyIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgMjJoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAyOGgxNTciLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDM0aDE1NyIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgNDBoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCA0NmgxNTciLz48cGF0aCBzdHJva2Utd2lkdGg9IjMuMiIgZD0iTTAgNTJoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIzLjIiIGQ9Ik0wIDU4aDE1NyIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMy4yIiBkPSJNMCA2NGgxNTciLz48cGF0aCBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTAgNzBoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIyLjQiIGQ9Ik0wIDc2aDE1NyIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBkPSJNMCA4MmgxNTciLz48cGF0aCBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTAgODhoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjciIGQ9Ik0wIDk0aDE1NyIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMS43IiBkPSJNMCAxMDBoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjE1IiBkPSJNMCAxMDZoMTU3Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjE1IiBkPSJNMCAxMTJoMTU3Ii8+PC9nPjwvZz48L3N2Zz4K')}
+.rr[data-openings].handset.single .canyon-leaf:not(.kitchen-title) .transcript p:not(.legend),
+.rr[data-openings].handset.single .kitchen-copy[data-side=recto]:not(.single-photo) .transcript p:first-child{
+ text-wrap:pretty;hyphens:manual;font-weight:445
+}
+.rr[data-openings].handset.single .canyon-leaf.text-page .transcript p+p,
+.rr[data-openings].handset.single #cowboy .transcript p+p{margin-top:.16lh;text-indent:1.22em}
+.rr[data-openings].handset.single .canyon-leaf:not(.text-page) .transcript p+p+p{margin-top:.30lh}
+.rr[data-openings].handset.single #in-the-saddle .transcript p:first-child{text-wrap:balance;font-weight:445}
+.rr[data-openings].handset.single #cowboy .transcript em,
+.rr[data-openings].handset.single #cowboy .transcript .together{white-space:nowrap}
+.rr[data-openings].handset.single .kitchen-title .print-varnish{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(100cqw,72.62cqh);height:auto;aspect-ratio:2048/2820}
+@media(orientation:landscape){
+ .rr[data-openings].handset.single :is(#cowboy,.chapter-start) .transcript{font-size:clamp(16px,2.4vw,19px);line-height:1.27}
+}
+@media(forced-colors:active){
+ .rr[data-openings].handset.single .chapter-start .transcript .stamp{background:none;color:CanvasText}
+}
+/* Only on single-leaf phones, the existing transcript takes the place of the
+   reduced caption inside the plate image. Keep both physically on the leaf. */
+.rr[data-openings].handset.single .kitchen-title[data-side=recto]:not(.coda,.without-print) .leaf-content{
+ --leaf-image-height:min(137.695cqw,100cqh - 50px);
+ --plate-center:calc(50% - 10px)
+}
+.rr[data-openings].handset.single .kitchen-title[data-side=recto]:not(.coda,.without-print) :is(.printed-leaf,.print-varnish){
+ top:var(--plate-center);width:calc(var(--leaf-image-height) * .72624)
+}
+.rr[data-openings].handset.single :is(.kitchen-title,#kitchen-plate)[data-side=recto]:not(.coda,.without-print) .printed-leaf{
+ clip-path:var(--picture-edge);mask-image:none
+}
+.rr[data-openings].handset.single .kitchen-title[data-side=recto]:not(.coda,.without-print) .transcript{
+ width:86%;height:auto;left:7%;top:calc(var(--plate-center) + var(--leaf-image-height) * .325 + 10px);
+ overflow:visible;clip-path:none;position:absolute;margin:0;padding:0;color:#35261a;mix-blend-mode:multiply;pointer-events:none;
+}
+.rr[data-openings].handset.single .kitchen-title[data-side=recto] blockquote{
+ text-align:center;text-wrap:balance;font:italic 458 clamp(14px,min(4.7cqw,4.5cqh),21px)/1.1 Rustler,Georgia,serif;margin:0;padding:0;border:none;letter-spacing:0;
+}
+@media(min-width:373px) and (max-width:383px) {
+ .rr[data-openings].handset.single #cowboy .transcript p{letter-spacing:-.003em}
+}
+
+/* Give the title and its punctuation a common line in the dedication. */
+.rr[data-openings].handset.single #a-detour .transcript p:nth-last-child(2){text-indent:0;margin-top:1.55em;text-wrap:balance}
+.rr[data-openings].handset.single #a-detour .transcript p:nth-last-child(2) em{display:inline}
+.rr[data-openings].handset.single #a-detour .transcript p:nth-last-child(2) em::before{content:"";display:block}
+.rr[data-openings].handset.single #a-detour .transcript p:last-child{margin:.55em .8em .3em auto;text-indent:0}
+.rr[data-openings].handset.single :is(#the-walk,#smoke-drawing) .transcript p+p{margin-top:.22lh}
+@media (orientation:landscape) and (max-height:525px) {
+ .rr[data-openings].handset.single .kitchen-title[data-side=recto]:not(.coda,.without-print) .leaf-content{
+  --leaf-image-height:min(137.695cqw,calc(128cqh - 73px));
+  --plate-center:calc(50% - 25px + var(--leaf-image-height) * .052);
+ }
+}

@@ -204,6 +204,48 @@ const startAtTable = !query.has('rr_view') && (!location.hash || location.hash==
 let atTable=false, zoomingTable=false;
 root.classList.toggle('book-ready',!startAtTable);
 const platesOnly = root.hasAttribute('data-openings');
+// Locate the varnish by the same coordinate map that projects the ink into the gutter.
+function plateShape(coda){
+ const x0=(coda?103:116)/1024, y0=(coda?143:104)/1410;
+ const x1=1-x0, y1=y0+(coda?1091:1056)/1410;
+ const edges=[[],[]];
+ function sheetU(d){return d+.030*(1-Math.exp(-d/.074))*(1-d)**2-.006*Math.sin(2*Math.PI*d)}
+ for(let i=0;i<=28;i++){
+  const u=x0+.0007+(x1-x0-.0014)*i/28;let l=0,r=1;
+  for(let j=0;j<23;j++){const d=(l+r)*.5;if(sheetU(d)<u)l=d;else r=d}
+  const d=(l+r)*.5,hinge=Math.exp(-d/.134),arch=Math.exp(-(((d-.31)/.27)**2))
+  const z=.091*hinge-.017*arch+.016*d*d*d,m=.012*hinge-.006*arch
+  for(let e=0;e<2;e++){
+   const y=((e?y1-.0007:y0+.0007)+.575*z-.55*m)/(1+z-m);
+   edges[e].push((100*d).toFixed(3)+'% '+(100*y).toFixed(3)+'%')
+  }
+ }
+ return 'polygon('+edges[0].concat(edges[1].reverse()).join(',')+')'
+}
+function varnish(host,leaf,kind){
+ if(!host||!leaf)return;
+ const gloss=document.createElement('div');gloss.setAttribute('aria-hidden','true');gloss.className='print-varnish '+kind;host.append(gloss);
+ if(kind==='painting'||kind==='endpainting')gloss.style.clipPath=plateShape(kind==='endpainting')
+ if(kind==='painting')host.style.setProperty('--picture-edge',gloss.style.clipPath)
+ leaf._varnish=phase=>{
+  if(phase<=0||reduce.matches){gloss.style.removeProperty('--reflection-x');gloss.style.removeProperty('--veiling');gloss.style.removeProperty('--diameter');return}
+  const u=Math.min(1,phase),rise=Math.sin(Math.PI*.5*u)
+  gloss.style.setProperty('--reflection-x',((kind==='painting'?11:kind==='endpainting'?9:3)+75*u**1.72).toFixed(2)+'%')
+  gloss.style.setProperty('--diameter',(12.3+10.5*rise).toFixed(2)+'%')
+  gloss.style.setProperty('--veiling',(0.43+.21*rise).toFixed(3))
+ }
+}
+
+// Hinges already know their own motion. There is no moving light while reading.
+if (platesOnly) {
+ varnish($('#picture .title-plate'), $('#picture'), 'frontprint');
+ for (const page of leaves) {
+  if (!page.matches('.kitchen-title[data-side=recto]')) continue;
+  varnish(page.querySelector('.leaf-content'),page,page.classList.contains('coda')?'endpainting':'painting');
+ }
+ varnish(volume,volume,'paired');
+}
+
 const availablePanels = platesOnly ? ['gallery'] : ['gallery', 'screenplay'];
 const last = leaves.length - 1;
 let single = false,
@@ -583,7 +625,7 @@ function closeBook(fromTitle=false) {
   camera.classList.add('covering');
   coverControls();
   poseCover();
-  $('.spoken').textContent='The Ballad of the Barbecue Rustler, front cover';
+  $('.spoken').textContent='The Ballad of a Barbecue Rustler, front cover';
   place(0);
   if (!atTable) board.focus({preventScroll:true});
   if (fromTitle) { swing(-1);return; }
@@ -714,6 +756,7 @@ function settle() {
   volume.style.removeProperty('transform');
   if(finished.faces) {
     for(const el of finished.faces) {
+      if(el._varnish)el._varnish(0);
       el.classList.remove('turn-face','resting');
       el.removeAttribute('inert');
       for(const key of ['transform','visibility','--fold','--hollow','--shadow'])
@@ -764,6 +807,7 @@ function turnFrontispiece(before,n,focus) {
   const leaf = document.createElement('div');
   leaf.className = 'portrait-turn';
   bridge.append(leaf);
+  varnish(leaf,leaf,'single-print');
   camera.append(bridge);
   camera.classList.add('crossing');
   const state=motion={bridge, delay:rev, focus, from:before, to:n};
@@ -779,6 +823,7 @@ function turnFrontispiece(before,n,focus) {
       'translate('+((rw/2+x-rx)*away)+'px,'+((y-ry)*away)+'px) rotateZ('+-5*away+'deg) rotateX('+8*away+'deg) rotateY('+-3*away+'deg) scale('+sx+','+sy+')');
     leaf.style.transform = 'rotateY('+-180*angle+'deg)';
     leaf.classList.toggle('turned',angle>=.5);
+    if(leaf._varnish)leaf._varnish(angle*2);
     leaf.style.setProperty('--darken',.38*Math.sin(angle*Math.PI));
     bridge.style.opacity = 1-smooth((progress-.61)/.35);
   });
@@ -825,6 +870,7 @@ function animateTurn(before,n,focus) {
     const lift=Math.sin(Math.PI*phase);
     const angle=sign*(back?1-phase:-phase)*180;
     active.style.transform=Math.abs(angle)<.03 ? 'translateZ(0)' : 'perspective('+depth+'px) rotateY('+angle+'deg) skewY('+(-1.8*sign*lift*lift)+'deg)';
+    if(active._varnish)active._varnish(Math.abs(angle)/90);
     active.style.setProperty('--fold',String(lift*.42));
     active.style.setProperty('--hollow',(24+phase*60)+'%');
     active.style.setProperty('--shadow',String(lift*.36));
@@ -840,7 +886,7 @@ function resize() {
   const width = room.width || innerWidth;
   const height = Math.min(window.innerHeight, room.height || innerHeight);
   const leafWidth = Math.min(width * .965, Math.max(0, height - 129) * 1.5521) * .452;
-  const phone = platesOnly && (leafWidth < 426 || (height > width && matchMedia('(pointer: coarse)').matches));
+  const phone = platesOnly && (leafWidth < (width >= 980 && height >= 714 ? 410 : 426) || (height > width && matchMedia('(pointer: coarse)').matches));
   root.classList.toggle('handset',phone);
   single = phone;
   for (const i of openings) {
