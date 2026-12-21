@@ -13,12 +13,13 @@
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const entry of entries) {
       const movie = entry.target;
-      movie.inView = entry.isIntersecting && entry.intersectionRatio >= (movie.opening ? 0.5 : 0.12);
+      movie.visibleRatio = entry.isIntersecting ? entry.intersectionRatio : 0;
       movie.sync();
     }
   }, { threshold: [0, 0.12, 0.5] });
 
   class Movie extends HTMLElement {
+    get inView() { return this.visibleRatio >= (this.highlight ? 0.5 : 0.12); }
     connectedCallback() {
       this.video = this.querySelector('video');
       if (!this.video || movies.has(this)) return;
@@ -31,7 +32,7 @@
       this.bar = this.querySelector('.cbi-bar');
       this.stopping = false;
       this.button = this.querySelector('.cbi-play');
-      this.inView = false;
+      this.visibleRatio = 0;
       this.selfPaused = false;
       this.failed = false;
       this.manual = false;
@@ -63,6 +64,11 @@
         this.stopping = false;
       }, { signal });
       video.addEventListener('ended', () => {
+        // Keep the last frame until the next slide takes over.
+        if (this.highlight) {
+          this.sync();
+          return;
+        }
         this.selfPaused = true;
         this.removeAttribute('data-started');
         if (this.button) this.button.hidden = false;
@@ -240,7 +246,7 @@
         if (user && this.video.controls && !this.video.paused) this.video.focus({ preventScroll: true });
       }).catch(error => {
         if (this.failed || !this.video.paused) return;
-        if (error?.name === 'NotAllowedError') this.opening?.blocked();
+        if (error?.name === 'NotAllowedError') this.highlight?.blocked(this);
         if (this.bar && this.inView && !document.hidden && !this.selfPaused) this.setAttribute('data-needs-play', '');
         this.removeAttribute('data-started');
         if (this.button) this.button.hidden = false;
@@ -260,9 +266,11 @@
         this.video.autoplay = Boolean(visible && canAuto);
         if (!canAuto && this.video.paused && !this.selfPaused) this.setAttribute('data-needs-play', '');
       }
-      if (!visible || (this.timed && !this.running)) {
+      if (!visible || (this.timed && (!this.running || this.highlight?.moving))) {
         this.removeAttribute('data-show-bar');
         this.stop();
+      } else if (this.highlight && this.video.ended) {
+        this.highlight.advance(this);
       } else if (this.timed || canAuto) {
         this.start(false);
       } else if (this.auto && motion.matches && this.video.muted && !this.manual) {
@@ -275,63 +283,69 @@
   window.addEventListener('pageshow', syncAll);
   motion.addEventListener?.('change', syncAll);
 
-  // On phones the first Highlights transition belongs to the clip, not a page-load timer.
-  function holdFirstHighlight(splide, refresh) {
+  // On mobile the active video determines the slide length, including on repeat visits.
+  function connectHighlights(splide, refresh) {
     const root = splide.root;
     if (root.id !== 'highlights' || !observer) return;
-    const mobile = matchMedia('(max-width: 749px)');
-    if (!mobile.matches || splide.index !== 0) return;
-    const first = root.querySelector('li.splide__slide:not(.splide__slide--clone) cbi-movie[data-timed]');
-    if (first?.dataset.libraryId !== '1015056616') return;
     const toggle = root.querySelector('.splide__toggle');
     const clock = splide.Components.Autoplay;
-    if (!toggle || !clock) return;
-    const video = first.video;
-    const poster = first.nextElementSibling;
+    const clips = [...root.querySelectorAll('li.splide__slide:not(.splide__slide--clone) cbi-movie[data-timed]')];
+    if (!toggle || !clock || !clips.length || clips.length !== splide.length) return;
+    const mobile = matchMedia('(max-width: 749px)');
+    const loops = clips.map(clip => clip.video.loop);
     const enabled = () => toggle.classList.contains('is-active');
-    const loop = video.loop;
-    let holding = true;
-    // pause(false) suspends the interval without changing the shopper's play/pause choice.
-    const suspend = () => {
-      if (holding && !clock.isPaused()) clock.pause(false);
+    const current = clip => mobile.matches && clips[splide.index] === clip && enabled();
+    const playback = {
+      moving: false,
+      advance(clip) {
+        if (current(clip) && !this.moving) splide.go('>');
+      },
+      blocked(clip) {
+        if (current(clip) && clip.inView && !document.hidden) {
+          clock.pause();
+          queueMicrotask(refresh);
+        }
+      }
     };
-    const release = (advance = false, destroying = false) => {
-      if (!holding) return;
-      holding = false;
-      first.opening = null;
-      video.loop = loop;
-      video.removeEventListener('ended', completed);
-      mobile.removeEventListener?.('change', resized);
-      if (destroying) return;
-      if (enabled()) {
+    // Splide keeps its buttons and swipe handling. Suspend only the automatic timer.
+    const suspend = () => {
+      if (mobile.matches && !clock.isPaused()) clock.pause(false);
+    };
+    const configure = () => {
+      clips.forEach((clip, i) => {
+        clip.highlight = mobile.matches ? playback : null;
+        clip.video.loop = mobile.matches ? false : loops[i];
+      });
+      if (mobile.matches) {
+        suspend();
+        const first = clips[0];
+        const poster = first.nextElementSibling;
+        if (poster?.tagName === 'IMG') {
+          poster.loading = 'eager';
+          poster.fetchPriority = 'high';
+        }
+        if (!saveData && !motion.matches) first.video.preload = 'metadata';
+      } else if (enabled()) {
         clock.play();
-        if (advance && splide.index === 0) splide.go('>');
       }
       queueMicrotask(refresh);
     };
-    const completed = () => {
-      if (holding && first.inView && !document.hidden && enabled()) release(true);
-    };
-    const resized = () => { if (!mobile.matches) release(); };
-    first.opening = {
-      blocked() {
-        if (holding && first.inView && enabled() && !document.hidden) clock.pause();
-      }
-    };
-    suspend();
-    video.loop = false;
-    if (poster?.tagName === 'IMG') {
-      poster.loading = 'eager';
-      poster.fetchPriority = 'high';
-    }
-    if (!saveData && !motion.matches) video.preload = 'metadata';
-    video.addEventListener('ended', completed);
-    mobile.addEventListener?.('change', resized);
+    // A swipe can settle on the same slide. Resume it there or start the chosen one.
+    splide.on('move scroll dragging', () => { playback.moving = true; });
+    splide.on('moved scrolled dragged', () => {
+      playback.moving = false;
+      if (mobile.matches) queueMicrotask(refresh);
+    });
     splide.on('autoplay:play', suspend);
-    // A swipe or a pagination choice is allowed to skip the opening clip.
-    splide.on('move', index => { if (index !== 0) release(); });
-    splide.on('scrolled', () => { if (splide.index !== 0) release(); });
-    splide.on('destroy', () => release(false, true));
+    mobile.addEventListener?.('change', configure);
+    splide.on('destroy', () => {
+      mobile.removeEventListener?.('change', configure);
+      clips.forEach((clip, i) => {
+        clip.highlight = null;
+        clip.video.loop = loops[i];
+      });
+    });
+    configure();
   }
 
   window.CbiMovies = {
@@ -364,7 +378,7 @@
         // A click during a focus pause doesn't emit another autoplay:pause.
         root.querySelector('.splide__toggle')?.addEventListener('click', afterToggle);
         if (saveData && root.querySelector('cbi-movie[data-timed]')) splide.Components.Autoplay.pause();
-        holdFirstHighlight(splide, refresh);
+        connectHighlights(splide, refresh);
       });
       splide.on('destroy', () => root.querySelector('.splide__toggle')?.removeEventListener('click', afterToggle));
       splide.on('ready moved scrolled refresh resized hidden autoplay:play autoplay:pause', () => queueMicrotask(refresh));
