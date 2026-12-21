@@ -38,7 +38,7 @@
         {% endfor %}
       }
     </style>
-    {{ 'combustion.css' | asset_url | stylesheet_tag }}
+    {{ 'cbi-videos.css' | asset_url | stylesheet_tag }}
     {%- comment -%} Combustion retheme: head tracking/integration scripts {%- endcomment -%}
     {% render 'custom-head-scripts' %}
 
@@ -174,7 +174,11 @@
         data-product-transition="{{ settings.transition_to_main_product }}"
         data-template="{{ template }}"
       >
-        {{ content_for_layout }}
+        {% if page.handle == 'predictive-thermometer-basics' or page.handle == 'retailer-assets' %}
+          {% render 'cbi-page-videos', markup: content_for_layout, handle: page.handle %}
+        {% else %}
+          {{ content_for_layout }}
+        {% endif %}
       </main>
 
       <footer>

@@ -1,5 +1,5 @@
 <div class="splide-block">
-	<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
 	{%- style -%}
 	.section-{{ block.id }}-padding {
@@ -17,12 +17,11 @@
 
 	{% assign parameters = block.settings.parameters %}
 	{% assign slides = block.settings.slides %}
-	{% if parameters contains 'video' and slides contains 'vimeo' %}
-		<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-video@0.8.0/dist/js/splide-extension-video.min.js"></script>
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-video@0.8.0/dist/css/splide-extension-video.min.css">
-	{% endif %}
+  {% if slides contains 'data-splide-vimeo=' %}
+    {% capture slides %}{% render 'cbi-video-slides', slides: slides, timed: block.settings.splide_autoplay %}{% endcapture %}
+  {% endif %}
 	{% if parameters contains 'autoScroll' %}
-		<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+		<script defer src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
 	{% endif %}
 
 	{% assign title = block.settings.title | handleize %}
@@ -31,38 +30,10 @@
 	var splide =  new Splide('#{{ title }}', {
 		{{ parameters }}
 		})
-	{% if block.settings.splide_autoplay %}
-		splide.on('autoplay:pause', function(pauseVideoWhenCarouselPause) {
-			splide.Components.Video.pause();
-			console.log("video is paused");
-		});
-		splide.on('autoplay:play', function(playVideoWhenCarouselPlay) {
-			splide.Components.Video.play();
-			console.log("video is playing");
-		});
-	{% endif %}
-		splide.mount( window.splide?.Extensions );
-	{%- comment -%} {% if block.settings.splide_autoplay %}
-		var toggleButton = splide.root.querySelector( '#{{ title }} .toggle-button' );
-
-		splide.on( 'autoplay:play', function () {
-		toggleButton.setAttribute( 'aria-label', 'Pause autoplay' );
-		} );
-
-		splide.on( 'autoplay:pause', function () {
-		toggleButton.setAttribute( 'aria-label', 'Start autoplay' );
-		} );
-		toggleButton.addEventListener( 'click', function () {
-		var Autoplay = splide.Components.Autoplay;
-
-		if ( Autoplay.isPaused() ) {
-			Autoplay.play();
-		} else {
-			Autoplay.pause();
-		}
-		} );
-	{% endif %}
-	{%- endcomment -%}
+    {% if slides contains '<cbi-movie' %}
+      window.CbiMovies?.connect(splide);
+    {% endif %}
+    splide.mount(window.splide?.Extensions);
 	});
 	</script>
 	<div class="section-{{ block.id }}-padding">

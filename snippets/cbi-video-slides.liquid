@@ -1,0 +1,16 @@
+{% comment %}
+  The saved slide builders supply a numeric key and an image for each slide.
+  Keep the image, headline, custom interval, and position. Only upgrade the player.
+{% endcomment %}
+{%- assign parts = slides | split: 'data-splide-vimeo="https://vimeo.com/' -%}
+{{- parts.first -}}
+{%- for part in parts offset: 1 -%}
+  {%- assign key = part | split: '"' | first -%}
+  {%- assign attr_end = key | append: '"' -%}
+  {%- assign container = '<div class="splide__slide__container">' -%}
+  {%- capture player -%}
+    {{- container -}}
+    {% render 'cbi-video', key: key, carousel: true, timed: timed, muted: timed, repeat: timed %}
+  {%- endcapture -%}
+  {{- part | remove_first: attr_end | replace_first: container, player -}}
+{%- endfor -%}

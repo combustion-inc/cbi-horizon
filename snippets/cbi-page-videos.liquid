@@ -1,0 +1,27 @@
+{% comment %}
+  Isolate the two old page-body embeds in the theme. Preserve all other content.
+  The retailer clip is deliberately excluded from the online library.
+{% endcomment %}
+{%- assign embed_id = '782127777' -%}
+{%- if handle == 'retailer-assets' -%}
+  {%- assign embed_id = '' -%}
+{%- endif -%}
+{%- assign marker = 'player.vimeo.com/video/' | append: embed_id -%}
+{%- if markup contains marker -%}
+  {%- assign halves = markup | split: marker -%}
+  {%- if handle == 'retailer-assets' -%}
+    {%- assign prefix = 'style="padding:177.78% 0 0 0;position:relative;"><iframe src="https://' -%}
+  {%- else -%}
+    {%- assign prefix = 'style="padding: 56.25% 0 0 0; position: relative;"><iframe src="https://' -%}
+  {%- endif -%}
+  {%- assign suffix = halves.last | split: '</iframe></div>' | first -%}
+  {%- capture old_embed -%}<div {{ prefix }}{{ marker }}{{ suffix }}</iframe></div>{%- endcapture -%}
+  {%- capture replacement -%}
+    {%- if handle == 'predictive-thermometer-basics' -%}
+      {% render 'cbi-video', key: '782127777' %}
+    {%- endif -%}
+  {%- endcapture -%}
+  {{- markup | replace_first: old_embed, replacement | remove: '<script src="https://player.vimeo.com/api/player.js"></script>' -}}
+{%- else -%}
+  {{- markup -}}
+{%- endif -%}

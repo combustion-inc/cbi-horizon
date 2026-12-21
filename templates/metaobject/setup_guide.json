@@ -131,7 +131,6 @@
                 "videotitle": "",
                 "class": "",
                 "aspect": "vertical",
-                "autoload": true,
                 "autoplay": false,
                 "muted": true,
                 "loop": false
@@ -191,7 +190,7 @@
         "group_iTIwgS"
       ],
       "custom_css": [
-        "div.shopify-block:has(lite-vimeo-combustion[videoid=\"\"]) {display: none;}"
+        "div.shopify-block:has(.cbi-video-empty) {display: none;}"
       ],
       "name": "t:names.custom_section",
       "settings": {
