@@ -204,47 +204,524 @@ const startAtTable = !query.has('rr_view') && (!location.hash || location.hash==
 let atTable=false, zoomingTable=false;
 root.classList.toggle('book-ready',!startAtTable);
 const platesOnly = root.hasAttribute('data-openings');
-// Locate the varnish by the same coordinate map that projects the ink into the gutter.
-function plateShape(coda){
- const x0=(coda?103:116)/1024, y0=(coda?143:104)/1410;
- const x1=1-x0, y1=y0+(coda?1091:1056)/1410;
- const edges=[[],[]];
+// The printer's 1024 × 1410 sheet, before the paper curls into the binding.
+// Trim is measured from the gutter. Both faces use the same press projection.
+const plateOutlines=new Map();
+const halfTone=[87,80,850,464];
+const pictureTrims={
+ 'in-the-saddle':[87,88,850,447],
+ riding:[85,87,854,481],
+ 'two-takes':[113,84,798,422],
+ 'in-the-workshop':[199.5,80,625,1111],
+ 'a-fire-in-the-egg':[87,80,850,1100],
+ 'two-sunrises':[87,80,850,840]
+};
+function plateShape([x,y,w,h],verso,film=false){
+ const key=[x,y,w,h,verso,film].join('/');
+ if(plateOutlines.has(key))return plateOutlines.get(key);
+ const x0=x/1024,y0=y/1410,x1=(x+w)/1024,y1=(y+h)/1410;
+ const edges=[[],[]],bleed=film?-.0004:.0007;
  function sheetU(d){return d+.030*(1-Math.exp(-d/.074))*(1-d)**2-.006*Math.sin(2*Math.PI*d)}
  for(let i=0;i<=28;i++){
-  const u=x0+.0007+(x1-x0-.0014)*i/28;let l=0,r=1;
+  const u=x0+bleed+(x1-x0-2*bleed)*i/28;let l=0,r=1;
   for(let j=0;j<23;j++){const d=(l+r)*.5;if(sheetU(d)<u)l=d;else r=d}
   const d=(l+r)*.5,hinge=Math.exp(-d/.134),arch=Math.exp(-(((d-.31)/.27)**2))
   const z=.091*hinge-.017*arch+.016*d*d*d,m=.012*hinge-.006*arch
   for(let e=0;e<2;e++){
-   const y=((e?y1-.0007:y0+.0007)+.575*z-.55*m)/(1+z-m);
-   edges[e].push((100*d).toFixed(3)+'% '+(100*y).toFixed(3)+'%')
+   const v=((e?y1-bleed:y0+bleed)+.575*z-.55*m)/(1+z-m);
+   edges[e].push([verso?1-d:d,v])
   }
  }
- return 'polygon('+edges[0].concat(edges[1].reverse()).join(',')+')'
+ const pts=edges[0].concat(edges[1].reverse());
+ const pc=d=>(d*100).toFixed(3)+'%';
+ const values=i=>pts.map(q=>q[i]);
+ const xMin=film?Math.min(...values(0)):0,yMin=film?Math.min(...values(1)):0;
+ const width=film?Math.max(...values(0))-xMin:1,height=film?Math.max(...values(1))-yMin:1;
+ const clip='polygon('+pts.map(([u,v])=>pc((u-xMin)/width)+' '+pc((v-yMin)/height)).join(',')+')';
+ const outline=film?{x:pc(xMin),y:pc(yMin),w:pc(width),h:pc(height),edge:clip}:clip;
+ plateOutlines.set(key,outline);
+ return outline;
 }
 function varnish(host,leaf,kind){
  if(!host||!leaf)return;
  const gloss=document.createElement('div');gloss.setAttribute('aria-hidden','true');gloss.className='print-varnish '+kind;host.append(gloss);
- if(kind==='painting'||kind==='endpainting')gloss.style.clipPath=plateShape(kind==='endpainting')
- if(kind==='painting')host.style.setProperty('--picture-edge',gloss.style.clipPath)
+ const verso=leaf.dataset.side==='verso',photo=kind==='halftone';
+ let origin=kind==='painting'?11:kind==='endpainting'?9:3;
+ if(photo){
+  const [x,y,w,h]=pictureTrims[leaf.id]||halfTone;
+  gloss.style.clipPath=plateShape([x+1,y+1,w-2,h-2],verso);
+  // The workshop print moved to the left leaf. Its tall film, unlike
+  // the other windows, inherited the old right-hand rectangle.
+  if(leaf.id==='in-the-workshop'){
+   const film=host.querySelector('.reshoot-film');
+   if(film)for(const [name,v] of Object.entries(plateShape([x,y,w,h],verso,true)))
+    film.style.setProperty('--workshop-'+name,v);
+  }
+  origin=x/10.24+.9;
+  gloss.style.setProperty('--rest-x',(verso?100-origin:origin).toFixed(2)+'%');
+  gloss.style.setProperty('--reflection-y',((y+h*.464)/14.10).toFixed(2)+'%');
+  gloss.style.setProperty('--falloff',(h*.82/14.10).toFixed(2)+'%');
+ } else if(kind==='painting'||kind==='endpainting'){
+  gloss.style.clipPath=plateShape(kind==='endpainting'?[103,143,818,1091]:[116,104,792,1056],false);
+  if(kind==='painting')host.style.setProperty('--picture-edge',gloss.style.clipPath);
+ }
  leaf._varnish=phase=>{
   if(phase<=0||reduce.matches){gloss.style.removeProperty('--reflection-x');gloss.style.removeProperty('--veiling');gloss.style.removeProperty('--diameter');return}
-  const u=Math.min(1,phase),rise=Math.sin(Math.PI*.5*u)
-  gloss.style.setProperty('--reflection-x',((kind==='painting'?11:kind==='endpainting'?9:3)+75*u**1.72).toFixed(2)+'%')
-  gloss.style.setProperty('--diameter',(12.3+10.5*rise).toFixed(2)+'%')
-  gloss.style.setProperty('--veiling',(0.43+.21*rise).toFixed(3))
+  const u=Math.min(1,phase),rise=Math.sin(Math.PI*.5*u);
+  const x=origin+Math.min(75,96-origin)*u**1.72;
+  gloss.style.setProperty('--reflection-x',(verso?100-x:x).toFixed(2)+'%');
+  gloss.style.setProperty('--diameter',((photo?11.5:12.3)+10.5*rise).toFixed(2)+'%');
+  gloss.style.setProperty('--veiling',((photo ? .38 : .43)+.21*rise).toFixed(3));
  }
 }
 
-// Hinges already know their own motion. There is no moving light while reading.
+// One coating per window, including both sides of a wipe and every video frame.
+// It lives inside the scrollable plate on phones and never catches a pointer.
 if (platesOnly) {
  varnish($('#picture .title-plate'), $('#picture'), 'frontprint');
  for (const page of leaves) {
-  if (!page.matches('.kitchen-title[data-side=recto]')) continue;
-  varnish(page.querySelector('.leaf-content'),page,page.classList.contains('coda')?'endpainting':'painting');
+  if (page.matches('.kitchen-title[data-side=recto]'))
+   varnish(page.querySelector('.leaf-content'),page,page.classList.contains('coda')?'endpainting':'painting');
+  else if (page.matches('.film-page,.multi-page,.single-photo')||pictureTrims[page.id])
+   varnish(page.querySelector('.plate-window .surface'),page,'halftone');
  }
  varnish(volume,volume,'paired');
 }
+
+// Same survey as the overhead shot in Riding the Light. Metres along the long
+// edge first. Draw the same furniture on the printed page and its enlargement.
+function opticalPlan(detail=false){
+ const pin=[.46506277,.81258222],m1=[1.776,.65524167],m2=[.124,.43848148],knife=[1.27752052,.31417232],coffee=[1.137,.534];
+ const add=([x,y],[u,v],f=1)=>[x+u*f,y+v*f], sub=(a,b)=>add(a,b,-1);
+ const norm=v=>v.map(n=>n/Math.hypot(...v)),perp=([x,y])=>[-y,x],dot=([x,y],[u,v])=>x*u+y*v;
+ const dir=(a,b)=>norm(sub(b,a)),normal=(a,b,c)=>norm(sub(dir(b,c),dir(a,b)));
+ const n1=normal(pin,m1,m2),n2=normal(m1,m2,knife),across=dir(m1,m2),out=dir(m2,knife);
+ const face=[[-.998374,.057002],[.999796,-.020184]],cases=[[1.770,.645],[.159,.428]];
+ const glass=add(cases[0],perp(face[0]),.390);
+ const surface=(p,n,d)=>add(add(p,perp(n),d),n,d*d/(4*1.27));
+ const num=n=>+n.toFixed(2),xy=([x,y])=>[num(52+420*x),num(18+420*y)],pt=p=>xy(p).join(' ');
+ const at=(p,d)=>'translate('+pt(p)+') rotate('+num(Math.atan2(d[1],d[0])*180/Math.PI)+')';
+ const line=(a,b)=>'M'+pt(a)+' L'+pt(b);
+ const ink='#432f21',red='#96351e',copper='#b76a30',cream='#f8edd5',teal='#216269';
+ const ticks=(count,call)=>Array.from({length:count},(_,i)=>call(i)).join('');
+ const wood=(v,i)=>{
+  const a=cases[i],h=face[i],k=i?n2:n1;
+  const hinge=add(a,perp(h),.185),end=i?[.516,.682]:add(hinge,perp(h),.37);
+  const edge=pt(surface(v,k,-.127))+' Q'+pt(add(v,k,-(.127**2)/5.08))+' '+pt(surface(v,k,.127));
+  return `<g transform="${at(a,h)}">
+    <path d="M-54 -71H4V83H-54Z" fill="#68462b" opacity=".18" stroke="none"/>
+    <path d="M0 -78H-57V78H0V68H-44V-68H0Z" fill="#af7a46"/>
+    <path d="M-52 -74H-3M-52 74H-3M-53 -78V78M-48 -70V68" stroke="${cream}" stroke-width="1.2"/>
+    <path d="M-44 -68H-2V68H-44Z" fill="#59432f"/>
+    <path d="${ticks(13,j=>`M-42 ${j*10-54}l35 -9`)}" stroke="#321f16" stroke-width="1.4"/>
+    <path d="M-24 -66V66 M-21 -66V66" stroke="#e8bf7b" stroke-width="1"/>
+   </g>
+   <path d="${line(hinge,end)}" stroke-width="9"/><path d="${line(hinge,end)}" stroke="#cea367" stroke-width="4.2"/>
+   <circle cx="${xy(hinge)[0]}" cy="${xy(hinge)[1]}" r="6.2" fill="#d7a155"/>
+   <path d="M${edge}" stroke-width="13"/><path d="M${edge}" stroke="#a3b9b0" stroke-width="8"/><path d="M${edge}" stroke="ivory" stroke-width="3"/>`
+ };
+ // Trace the parallel section to the second mirror. The two rays bracketing
+ // the warm plume reach opposite sides of the focus. Deflections magnified.
+ function sample(d,bend){
+  const a=surface(m1,n1,-d),b=add(a,across,(coffee[0]-a[0])/across[0]);
+  const towards=norm(add(across,perp(across),-bend));
+  let y=d;
+  for(let i=0;i<4;i++){
+   const off=dot(sub(surface(m2,n2,y),b),perp(towards));
+   y-=off/dot(perp(n2),perp(towards));
+  }
+  const c=surface(m2,n2,y);
+  const focus=add(knife,perp(out),bend*Math.hypot(...sub(knife,m2)));
+  const aim=dir(c,focus);
+  const g=add(c,aim,dot(sub(glass,c),face[0])/dot(aim,face[0]));
+  return [pin,a,b,c,focus,g];
+ }
+ const axial=sample(0,0);
+ const rays=[[-.116,0],[-.084,0],[-.056,-.033],[-.015,.033],[.028,0],[.071,0],[.116,0]];
+ const bundle=rays.map(([d])=>sample(d,0));
+ const examples=rays.map(([d,bend])=>sample(d,bend));
+ const lamp=`<g transform="${at(pin,dir(pin,m1))}">
+   <rect x="-136" y="-32" width="104" height="64" rx="4" fill="#8a6545"/>
+   <rect x="-129" y="-25" width="93" height="50" rx="2" fill="#544739"/>
+   <path d="${ticks(8,i=>`M${i*8-122} -21v42`)}" stroke="#c0a06a" stroke-width="3"/>
+   <path d="M-62 -19H-14V19H-62Z" fill="#bf9257"/><path d="M-50 -13H-5V13H-50Z" fill="#fff0ba"/>
+   <path d="M-32 13q27 -12 0 -26M-27 0H-8" fill="none" stroke="${copper}"/>
+   <path d="M-4 -36H4V-3H-4ZM-4 36H4V3H-4Z" fill="#705134"/>
+   <circle r="4.2" fill="#fff3a5" stroke="${red}" stroke-width="1.8"/>
+  </g>`;
+ const cup=`<g transform="translate(${pt(coffee)})">
+   <ellipse rx="25" ry="24" cx="4" cy="5" fill="#573316" stroke="none" opacity=".18"/>
+   <path d="M16 -14Q38 -26 37 -9T18 0" fill="none" stroke-width="10"/>
+   <path d="M16 -14Q38 -26 37 -9T18 0" fill="none" stroke="${cream}" stroke-width="5.3"/>
+   <circle r="23" fill="${cream}"/><circle r="18.4" fill="#553624"/>
+   <path d="M-13 -3q1 -9 11 -11M2 -14l3 1" stroke="#e5c99f" stroke-width="2.5" fill="none"/>
+  </g>`;
+ const box=`<g transform="${at(glass,perp(face[0]))}">
+   <rect x="-45" y="-8" width="90" height="16" fill="#815a35"/>
+   <rect x="-37" y="-4.5" width="74" height="9" fill="#fff4ca" stroke-width="1.4"/>
+  </g>`;
+ const razor=`<g transform="${at(knife,out)}">
+  <g class="rr-knife">
+   <rect x="-15" y="-43" width="30" height="34" rx="1.8" fill="#aa824e"/>
+   <path d="M-5 -24H6V0H-5Z" fill="#97a8a5"/>
+   <path d="M-5 -2H6" stroke="#fff5dc"/>
+   <circle r="5" cy="-30" fill="#f9d79c"/>
+  </g></g>`;
+ const marks=[['Mirror 2',140,88],['Pinhole',222,444],['Mirror 1',821,445],['Blade',574,61],['Screen',866,65]];
+ const letters=marks.map(([text,x,y],j)=>`<text x="${x}" y="${y}"${detail?` data-mark="${[3,0,1,5,4][j]}"`:''}>${text}</text>`).join('');
+ const arrow=(a,b,offset)=>`<path transform="${at(add(a,sub(b,a),offset),dir(a,b))}" d="M-15 -9L11 0L-15 9L-10 0Z" fill="${red}" stroke="${cream}" stroke-width="1.4"/>`;
+ const leg=(i)=>{
+  const lo=bundle[0],hi=bundle[bundle.length-1];
+  return `<g${detail?` data-leg="${i}"`:''}>
+   <path fill="${copper}" opacity=".092" stroke="none" d="${line(lo[i],lo[i+1])} L${pt(hi[i+1])} L${pt(hi[i])}Z"/>
+   <path d="${bundle.filter((_,j)=>!detail||i===0||!rays[j][1]).map(r=>line(r[i],r[i+1])).join('')}" stroke="${copper}" fill="none" stroke-width="1.6" stroke-opacity="${detail ? .64 : .84}"/>
+   <path d="${line(axial[i],axial[i+1])}" stroke="${red}" stroke-width="${detail?2.6:3.5}" style="opacity:var(--guide-opacity,1)"/>
+   ${i===4?'':arrow(axial[i],axial[i+1],[.45,.52,.42,.59][i])}
+  </g>`
+ };
+ let bent='';
+ if(detail){
+  for(let i of [2,3]){
+   const r=examples[i],cls=i===2?'caught':'clear';
+   bent+='<path class="rr-undeviated" d="'+line(r[2],bundle[i][3])+'" stroke="#604c32" stroke-dasharray="6 7" stroke-width="2"/>';
+   bent+=`<g class="rr-${cls}" fill="none" stroke="${i===2?teal:'#b44420'}" stroke-width="4.25">
+    <path data-bent="${i}" pathLength="1140" stroke-dasharray="1140" d="M${r.slice(1,5).map(pt).join(' L')}"/>
+    <path class="rr-past" d="${line(r[4],r[5])}"/>
+   </g>`;
+  }
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 484" aria-hidden="true" class="rr-plan" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M50 16H950V468H50Z" stroke-width="2" stroke="#6b5234"/>
+  <path d="M56 22H944V462H56Z" stroke-width="1" stroke="#836844"/>
+  <path d="M63 132H936M63 344H936" stroke-width="1.5" opacity=".107" stroke="#8d7046"/>
+  ${wood(m1,0)}${wood(m2,1)}${box}${lamp}${cup}
+  ${detail?`<g class="rr-plume" transform="translate(${pt(coffee)})" stroke-width="3.1" stroke="#6f5644">
+   <path d="M-10 -6c-29 -26 27 -26 0 -52"/><path d="M2 -12c31 -16 -13 -30 12 -60"/><path d="M17 -5c27 -19 -4 -28 9 -37"/>
+  </g>`:''}
+  ${ticks(5,leg)}${bent}${razor}
+  <g text-anchor="middle" stroke="none" style="font:italic 550 ${detail?38:40}px Rustler, Georgia, serif" fill="${ink}">${letters}</g>
+ </svg>`;
+}
+
+// The miniature is printed into the leaf. The phone edition uses live type and
+// the same SVG. Nothing animates, requests video or paints a canvas off page.
+function fitOptics(leaf){
+ if(!leaf)return;
+ const launch=document.createElement('button');
+ launch.type='button';
+ launch.className='rr-follow';
+ launch.setAttribute('aria-label','Follow the light through the schlieren apparatus');
+ launch.setAttribute('aria-haspopup','dialog');
+ leaf.querySelector('.leaf-content').append(launch);
+ const mobile=launch.cloneNode();
+ mobile.classList.add('on-paper');
+ mobile.innerHTML=opticalPlan()+'<span aria-hidden="true">Follow the light</span>';
+ leaf.querySelector('.transcript').append(mobile);
+ let demo;
+ launch.onclick=mobile.onclick=()=>{
+  if(!demo)demo=makeExperiment();
+  pauseFilms();
+  demo();
+ };
+
+ function makeExperiment(){
+  const elm=document.createElement('dialog');
+  elm.className='rr-optics';
+  elm.setAttribute('aria-label','How to see hot air. An animated overhead view of the schlieren apparatus.');
+  const arrow='<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 9H20M13 2L20 9L13 16" fill="none" stroke="currentColor" stroke-width="1.65"/></svg>';
+  const playIcon='<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1L15 9L1 17Z" fill="currentColor"/></svg>';
+  const pauseIcon='<svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M3 1V17M11 1V17" stroke="currentColor" stroke-width="3.5"/></svg>';
+  elm.innerHTML=`<div class="rr-sheet">
+   <h2>How to see hot air</h2>
+   <button class="rr-opt-close" type="button" aria-label="Back to the book" autofocus><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3L21 21M3 21L21 3" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
+   <div class="rr-tabletop">${opticalPlan(true)}</div>
+   <div class="rr-demonstration">
+    <figure class="rr-at-edge">
+     <svg viewBox="0 0 180 180" aria-hidden="true">
+      <circle r="88" cx="90" cy="90" fill="#594a38"/>
+      <g class="rr-focus">
+       <path d="M2 73L90 90L2 107M178 73L90 90L178 107" fill="#ffd98a" opacity=".4"/>
+       <path d="M2 73L90 90L178 107M2 107L90 90L178 73M1 90H179" fill="none" stroke="#ffecbc" stroke-width="2"/>
+       <path d="M7 60L90 71" stroke="#8be8e5" stroke-width="4"/>
+       <path class="rr-hide-ray" d="M90 71L176 82" stroke="#8be8e5" stroke-width="4"/>
+       <path d="M7 120L90 109L176 98" stroke="#ffa678" stroke-width="4" fill="none"/>
+       <circle cx="90" cy="90" r="10" fill="#ffe9a8" opacity=".32"/>
+       <circle cx="90" cy="90" r="6" fill="#fffce4"/>
+      </g>
+      <g class="rr-edge">
+       <path d="M82 2H98V67L90 90L82 67Z" fill="#a5b0ae" stroke="#252018" stroke-width="1.5"/>
+       <path d="M84 4V65L90 88L90 4Z" fill="#f6f2de"/>
+       <path d="M83 66H97" stroke="#5d544c"/>
+      </g>
+     </svg>
+     <figcaption>At the blade</figcaption>
+    </figure>
+    <div class="rr-opt-explain">
+      <div class="rr-opt-step" aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+      <div class="rr-opt-nav">
+       <button type="button" class="rr-opt-back" aria-label="Previous step">${arrow}</button>
+       <button type="button" class="rr-opt-play"></button>
+       <button type="button" class="rr-opt-next" aria-label="Next step">${arrow}</button>
+      </div>
+    </div>
+    <figure class="rr-at-glass">
+     <canvas width="220" height="220" aria-hidden="true"></canvas>
+     <figcaption>On the screen</figcaption>
+    </figure>
+   </div>
+   <div class="rr-opt-control">
+    <button class="rr-out" type="button">Blade out</button>
+    <input type="range" min="0" max="50" value="0" step="1" aria-label="How much of the bright spot the blade covers">
+    <button class="rr-in" type="button">Halfway in</button>
+   </div>
+  </div>`;
+  root.append(elm);
+  const q=s=>elm.querySelector(s);
+  const plan=q('.rr-plan'),slider=q('input'),play=q('.rr-opt-play'),previous=q('.rr-opt-back'),next=q('.rr-opt-next');
+  const stageText=q('.rr-opt-step'),mark=Array.from(plan.querySelectorAll('[data-mark]'));
+  const spot=q('.rr-focus'),tip=q('.rr-edge'),knife=q('.rr-knife'),plume=q('.rr-plume');
+  const caught=q('.rr-caught'),clear=q('.rr-clear'),hideRay=q('.rr-hide-ray');
+  const display=q('canvas'),ctx=display.getContext('2d',{alpha:false});
+  const svg=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+  const uid='rl-'+Math.random().toString(36).slice(2,10);
+  // Clip parallel to each leg. Only the wave of illumination moves. The
+  // focus, opening pinhole and aperture stay where the apparatus puts them.
+  const clips=Array.from(plan.querySelectorAll('[data-leg]'),(group,i)=>{
+   const cp=svg('clipPath'),rect=svg('rect');
+   cp.id=uid+'-'+i;
+   rect.setAttribute('y','0');rect.setAttribute('height','484');
+   cp.append(rect);plan.append(cp);
+   group.setAttribute('clip-path','url(#'+cp.id+')');
+   return {rect,group};
+  });
+  const steps=[
+   [0, 'The pinhole', 'Start at the pinhole in front of my lamp. Light fans out from that single bright point to fill the first mirror.'],
+   [4.8, 'The first mirror', 'I’ve put the pinhole at the focus of a parabolic mirror. See how the rays come back parallel?'],
+   [9.4, 'Over the coffee', 'Two rays pass through the steam. They bend where warm air meets cool. I’ve exaggerated the bend so you can see it.'],
+   [14.9, 'The second mirror', 'At the last corner of the Z the mirror brings the rays to a point. Our two rays arrive a little high and a little low.'],
+   [20.8, 'With the blade out', 'There’s my cup, upside down on the screen. All the light gets through. Can you see any hot air?'],
+   [25.4, 'Halfway in', 'The blade stops the higher ray, leaving a dark streak. The lower ray slips past and makes a bright one. Slide the blade out.']
+  ];
+  const end=31.5,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
+  let bubble=0,run=false,time=0,clock=0,tick=0,last=0,raf=0,step=-1,manual=null;
+  function setText(i,which){
+   magnify(i);
+   previous.disabled=i===0;
+   next.disabled=i===steps.length-1;
+   const [title,words]=which||steps[i].slice(1);
+   stageText.firstElementChild.textContent=['I','II','III','IV','V','VI'][i]+' . '+title;
+   stageText.lastElementChild.textContent=words;
+   for(const t of mark)t.setAttribute('fill',+t.dataset.mark===i?'#9c2916':'#432f21');
+  }
+  // The two loupes follow the reader. First they show the pinhole and the
+  // first reflection, then the exaggerated deflection, finally the cutoff.
+  const point=q('.rr-at-edge'),glass=q('.rr-at-glass');
+  const lens=(host,view)=>{
+   const item=svg('svg');
+   item.setAttribute('viewBox','0 0 180 180');
+   item.setAttribute('aria-hidden','true');
+   item.innerHTML='<circle r="90" cx="90" cy="90" fill="#4d3e2f"/><g fill="none" stroke-linejoin="round">'+view+'</g>';
+   host.prepend(item);
+   return item;
+  };
+  const hole=lens(point,`<path d="M0 38L90 90L0 142" fill="#e998475e"/>
+   <path d="M5 48L90 90L174 124 M0 90H180 M5 132L90 90L174 56" stroke="#ffce82" stroke-width="2.5"/>
+   <path d="M84 0H95V86H84ZM84 180H95V94H84Z" fill="#c29c67" stroke="#2c2119" stroke-width="2"/>
+   <path d="M85 0V86 M85 94V180" stroke="ivory" stroke-width="2"/>
+   <circle cx="90" cy="90" r="6" fill="#fff3c9"/>`);
+  const reflector=lens(glass,`<path d="M120 0Q171 90 120 180L156 180L160 0" fill="#241d17"/>
+   <path d="M118 0Q169 90 118 180" stroke="#a3b9b0" stroke-width="14"/>
+   <path d="M110 0Q162 90 110 180" stroke="#fff2d4" stroke-width="4"/>
+   <path class="rr-incident" d="M14 126L126 35M14 126L136 79M14 126L130 134" stroke="#ffcc7e" stroke-width="2.8"/>
+   <g class="rr-return" stroke="#fff8dc" stroke-width="3">
+    <path d="M126 35L0 18 M136 79L0 61 M130 134L0 117"/>
+    <path d="M71 19L60 26L69 35 M90 65L79 71.5L88 81 M93 120L82 128L91 137"/>
+   </g>`);
+  const reference=`<path d="M0 68H180M0 112H180" stroke="#ead9b0" stroke-dasharray="4 5" opacity=".85" stroke-width="2.25"/>`;
+  const still=lens(point,`<path d="M0 68H180" stroke="#8be8e5" stroke-width="4"/>
+   <path d="M0 112H180" stroke="#ffa678" stroke-width="4"/>
+   <path d="M90 60L78 68L90 76 M90 104L78 112L90 120" stroke="#fff0cc" stroke-width="3"/>`);
+  const warm=lens(glass,`<path d="M100 -10Q50 38 90 87T73 190" stroke="#efa058" stroke-width="32" opacity=".25"/>
+   <path d="M100 -10Q50 38 90 87T73 190" stroke="#ffdcad" stroke-width="13" opacity=".18"/>
+   ${reference}
+   <path class="rr-deflect-a" d="M180 68H100Q82 68 0 68" stroke="#8be8e5" stroke-width="4"/>
+   <path class="rr-deflect-b" d="M180 112H100Q82 112 0 112" stroke="#ffa678" stroke-width="4"/>`);
+  function magnify(i){
+   const early=i<2,over=i===2,final=i>=3;
+   for(const [el,show] of [[hole,early],[reflector,early],[still,over],[warm,over],[spot.ownerSVGElement,final],[display,final]])
+    el.style.display=show?'block':'none';
+   point.querySelector('figcaption').textContent=early?'The pinhole':over?'In still air':'At the blade';
+   glass.querySelector('figcaption').textContent=early?'At the mirror':over?'Over the coffee':'On the screen';
+  }
+  const fan=q('.rr-incident'),backbeam=q('.rr-return'),blue=q('.rr-deflect-a'),orange=q('.rr-deflect-b');
+  const straight=plan.querySelectorAll('.rr-undeviated');
+
+  // Interpret the density gradient across small, rising filaments as the
+  // displacement of the pinhole image. At full transmission the field is flat.
+  // This is an animated schematic. A real Z instrument inverts the image.
+  const w=display.width,image=ctx.createImageData(w,w),tones=new Uint8Array(w*w);
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++)tones[y*w+x]=Math.max(0,24-((x-105)**2+(y-105)**2)/515)+Math.random()*5;
+  function glassView(heat,amount,lit){
+   const pix=image.data;
+   for(let y=0;y<w;y++){
+    const d=(y-82)/130,fade=clamp((1-d)*2.7)*clamp(d*27);
+    const t=7*d-heat*2.25,eddy=11*d-heat*3.05;
+    const sway=15*Math.sin(t)*d+8*Math.sin(eddy)*d;
+    const center=104+sway;
+    const bands=[center-28+Math.sin(t*1.3)*6+9*d,center-11+6*Math.cos(eddy),center+11+10*Math.sin(t*.78),center+29+9*Math.cos(eddy*.79)-11*d];
+    const spreads=[6+3*Math.cos(eddy),10+5*Math.sin(t),4+3*Math.sin(eddy),7+4*Math.cos(t)];
+    for(let x=0;x<w;x++){
+     let shift=0;
+     if(d>0 && amount && lit && Math.abs(x-center)<72){
+      for(let i=0;i<4;i++){
+       const u=(x-bands[i])/spreads[i];
+       if(Math.abs(u)<3.5)shift+=u*Math.exp(-u*u*.5);
+      }
+     }
+     const transmission=1-amount*.5+Math.max(-.48,Math.min(.48,shift*fade*.7))*amount;
+     const v=30+lit*(187*transmission+tones[y*w+x]);
+     const n=(y*w+x)*4;
+     pix[n]=v*1.015;pix[n+1]=v;pix[n+2]=v*.935;pix[n+3]=255;
+    }
+   }
+   ctx.putImageData(image,0,0);
+   ctx.fillStyle='#1e1c19';
+   ctx.beginPath();ctx.moveTo(70,82);ctx.bezierCurveTo(70,52,66,22,81,21);
+   ctx.lineTo(130,21);ctx.bezierCurveTo(145,22,140,52,140,82);ctx.closePath();ctx.fill();
+   ctx.lineWidth=9;ctx.strokeStyle='#1e1c19';ctx.beginPath();
+   ctx.moveTo(71,37);ctx.bezierCurveTo(36,31,37,73,71,69);ctx.stroke();
+  }
+  let lastGlass=-1,lastDraw=-1,previousFrame='',manualText='';
+  function paint(force=false){
+   const i=steps.reduce((ix,v,n)=>time>=v[0]?n:ix,0);
+   const through=(t,d)=>ease(clamp((time-t)/d));
+   const amount=manual??through(25.45,1.65);
+   const light=through(19.2,1.2);
+   if(i!==step||manualText!==(manual===null?'':manual===0?'out':'in')){
+    step=i;manualText=manual===null?'':manual===0?'out':'in';
+    setText(i,manualText==='out'?['Blade out','The coffee’s just as hot. All the light gets through, so the screen clears. Slide the blade back in.']:
+     manualText==='in'?['At the edge','The blade catches more light from one side of each wisp than the other. Try drawing it back out.']:null);
+   }
+   const frame=time+'/'+amount;
+   if(frame!==previousFrame){
+    previousFrame=frame;
+    const fractions=[through(.12,2.8),through(4.8,2.5),through(9.4,2.75),through(14.9,3.2),light];
+    const X=[246,802,529.54,103,588.56,794];
+    clips.forEach(({rect,group},j)=>{
+     const a=X[j],b=X[j+1],v=a+(b-a)*fractions[j];
+     rect.setAttribute('x',Math.min(a,v)-.6);
+     rect.setAttribute('width',Math.abs(v-a)+1.2);
+     group.style.opacity=fractions[j]>0?1:0;
+    });
+    const d=through(9.85,1.35);
+    fan.style.opacity=through(1.65,1.25);
+    backbeam.style.opacity=through(4.8,.95);
+    blue.setAttribute('d','M180 68H100Q82 68 0 '+(68-35*d));
+    orange.setAttribute('d','M180 112H100Q82 112 0 '+(112+35*d));
+    for(const l of straight)l.style.opacity=through(9.5,1)*(1-through(14.5,.4))*.85;
+    plan.style.setProperty('--guide-opacity',1-.67*through(9.35,.55));
+    for(const g of [caught,clear]){
+     const p=g.firstElementChild;
+     p.style.strokeDashoffset=String(1140-(260+413*fractions[2]+467*fractions[3]));
+     g.style.opacity=through(9.4,.45);
+    }
+    const past=1-clamp((amount-.56)*10);
+    caught.lastElementChild.style.opacity=light*past;
+    clear.lastElementChild.style.opacity=light;
+    hideRay.style.opacity=past;
+    spot.style.opacity=through(16.85,1.25);
+    tip.setAttribute('transform','translate(0 '+(-43*(1-amount))+')');
+    knife.setAttribute('transform','translate(0 '+(-36.4*(1-amount))+')');
+    slider.value=Math.round(amount*50);
+    slider.setAttribute('aria-valuetext',amount===0?'Blade out':slider.value+' percent covered');
+   }
+   if(force||clock-lastDraw>=1/25||(i>=3&&lastGlass!==light)){
+    lastDraw=clock;
+    Array.from(plume.children).forEach((p,j)=>{
+     const t=clock*2+j*1.9;
+     p.setAttribute('transform','translate('+3*Math.cos(t)+' '+3.5*Math.sin(t)+')');
+     p.style.opacity=.51+Math.sin(t)*.21;
+    });
+    if(i>=3&&(force||amount||lastGlass!==light))glassView(clock,amount,light);
+    lastGlass=i>=3?light:-1;
+   }
+  }
+  function setPlay(){
+   const done=time>=end;
+   const label=done?'Replay':run?'Pause':'Play';
+   play.innerHTML=(run&&!done?pauseIcon:playIcon)+'<span>'+label+'</span>';
+   play.setAttribute('aria-label',label+' the light path');
+  }
+  function animate(now){
+   raf=0;
+   if(!elm.open||(!run&&!bubble)||document.hidden)return;
+   const dt=last?Math.min(.1,(now-last)/1000):0;
+   last=now;
+   clock+=dt;
+   if(!run){bubble=Math.max(0,bubble-dt);paint();if(bubble)raf=requestAnimationFrame(animate);return}
+   const wasRunning=time<end;
+   time=Math.min(end,time+dt);
+   paint();
+   if(wasRunning&&time===end){
+    run=false;setPlay();
+   }
+   if(run)raf=requestAnimationFrame(animate);
+  }
+  function schedule(playing){
+   cancelAnimationFrame(raf);
+   last=0;raf=0;run=playing;
+   bubble=!run&&manual!==null&&!reduce.matches?3:0;
+   paint(true);setPlay();
+   if((run||bubble)&&elm.open&&!document.hidden)raf=requestAnimationFrame(animate);
+  }
+  function begin(){
+   time=0;clock=0;lastDraw=-1;manual=null;
+   if(reduce.matches)time=steps[1][0]-.01;
+   schedule(!reduce.matches);
+  }
+  play.onclick=()=>{
+   if(time>=end){time=clock=0;manual=null;lastDraw=-1}
+   schedule(!run);
+  };
+  const stepTo=i=>{
+   if(i<0||i>=steps.length)return;
+   time=(steps[i+1]?.[0]??end)-.01;
+   if(i===steps.length-1)time=end;
+   manual=null;schedule(false);
+  };
+  previous.onclick=()=>stepTo(step-1);
+  next.onclick=()=>stepTo(step+1);
+  function adjust(v){
+   if(manual===null){time=end;clock=Math.max(clock,25.4)}
+   manual=v/50;
+   schedule(false);
+  }
+  slider.oninput=()=>adjust(+slider.value);
+  q('.rr-in').onclick=()=>adjust(50);
+  q('.rr-out').onclick=()=>adjust(0);
+  q('.rr-opt-close').onclick=()=>elm.close();
+  elm.onkeydown=e=>{
+   e.stopPropagation();
+   if(e.target===slider||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();stepTo(step+(e.key==='ArrowRight'?1:-1));
+   }
+  };
+  elm.onwheel=e=>e.stopPropagation();
+  elm.onclick=e=>{
+   const r=elm.getBoundingClientRect();
+   if(e.target===elm&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))elm.close();
+   e.stopPropagation();
+  };
+  elm.onclose=()=>{cancelAnimationFrame(raf);run=false;};
+  document.addEventListener('visibilitychange',()=>{if(elm.open)schedule(run)},{signal});
+  window.addEventListener('hashchange',()=>{if(elm.open)elm.close()},{signal});
+  signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);elm.close();elm.remove()},{once:true});
+  return ()=>{elm.showModal();elm.scrollTop=0;begin()};
+ }
+}
+if(platesOnly)fitOptics($('#a-cup-of-coffee'));
+
 
 const availablePanels = platesOnly ? ['gallery'] : ['gallery', 'screenplay'];
 const last = leaves.length - 1;
