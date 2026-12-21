@@ -240,6 +240,10 @@
   if timed
     assign hd = small
   endif
+  assign inline_controls = false
+  if autoplay and muted and carousel != true and timed != true
+    assign inline_controls = true
+  endif
   case aspect
     when 'vertical'
       assign ratio = '9 / 16'
@@ -260,7 +264,7 @@
       {% unless carousel %}poster="{{ poster | escape }}"{% endunless %}
       {% if muted %}muted{% endif %}
       {% if repeat or autoplay %}loop{% endif %}
-      {% unless timed %}controls{% endunless %}>
+      {% unless timed or inline_controls %}controls{% endunless %}>
       {% unless timed %}
         <source src="{{ stream }}" type="application/vnd.apple.mpegurl">
         {% if small != hd %}<source src="{{ small }}" media="(max-width: 749px)" type="video/mp4">{% endif %}
@@ -272,9 +276,38 @@
       {% endif %}
     </video>
     {% unless timed %}
-      <button class="cbi-play" type="button" hidden aria-label="{{ 'accessibility.play_video' | t | escape }} · {{ name | escape }}">
-        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>
-      </button>
+      {% if inline_controls %}
+        <div class="cbi-bar" role="group" aria-label="{{ name | escape }}" hidden>
+          <button type="button" data-play aria-label="{{ 'accessibility.play_video' | t | escape }}"
+            data-play-label="{{ 'accessibility.play_video' | t | escape }}" data-pause-label="{{ 'accessibility.pause_video' | t | escape }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path class="cbi-show-play" d="M6 3v18l15-9z"/><path class="cbi-show-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            </svg>
+          </button>
+          <input type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+          <span class="cbi-clock" aria-hidden="true"></span>
+          <button type="button" data-audio aria-label="Unmute">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2z"/>
+              <path class="cbi-show-muted" d="M16 9l6 6m0-6l-6 6"/>
+              <path class="cbi-show-sound" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+            </svg>
+          </button>
+          {% if captions %}
+            <button type="button" data-cc aria-label="English captions" aria-pressed="false"><span>CC</span></button>
+          {% endif %}
+          <button type="button" data-expand aria-label="Full screen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+            </svg>
+          </button>
+        </div>
+        <noscript><a class="cbi-video-link" href="{{ hd }}">{{ 'accessibility.play_video' | t | escape }}</a></noscript>
+      {% else %}
+        <button class="cbi-play" type="button" hidden aria-label="{{ 'accessibility.play_video' | t | escape }} · {{ name | escape }}">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>
+        </button>
+      {% endif %}
       <a hidden class="cbi-video-link" href="{{ hd }}">{{ 'accessibility.play_video' | t | escape }} · {{ name | escape }} (MP4)</a>
     {% endunless %}
   </cbi-movie>
