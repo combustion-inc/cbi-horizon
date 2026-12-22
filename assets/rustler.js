@@ -2636,10 +2636,15 @@ signal.addEventListener('abort',disposeGallery,{once:true});
 portrait.addEventListener('change',showNeighbors,{signal});
 function warmAlbum(){
  if(compactNetwork()||!photos.hidden)return;
- proofOf(0);proofOf(1);
+ proofOf(photoIndex);proofOf(wrapPhoto(photoIndex+1));
 }
 for(const source of [pile,$('.print-stack')].filter(Boolean)){
-  source.addEventListener('pointerdown',warmAlbum,{signal,passive:true});
+  source.addEventListener('pointerdown',()=>{
+    if(!compactNetwork()&&photos.hidden){
+      fullOf(photoIndex,'high');
+      warmAlbum();
+    }
+  },{signal,passive:true});
   source.addEventListener('focus',warmAlbum,{signal});
   source.addEventListener('pointerenter',warmAlbum,{signal,passive:true});
 }
@@ -2715,6 +2720,7 @@ function inspectPhoto(i){
   print.focus({preventScroll:true});
 }
 function showPrint(n){
+  const opening=!print.firstElementChild?.dataset.frame;
   const previous=photoIndex,wasGrid=!printGrid.hidden,pressed=print.hasAttribute('aria-busy');
   stopPrint();
   toggleSheet(false);
@@ -2728,7 +2734,13 @@ function showPrint(n){
   print.setAttribute('aria-busy','true');
   print.dataset.frame=String(i);
   photoAddress();
-  let sharp=false;
+  let sharp=false,peeked=false;
+  const direction=photoDirection;
+  const peek=()=>{
+    if(peeked||!activePrint(request)||document.hidden||compactNetwork())return;
+    peeked=true;
+    fullOf(wrapPhoto(i+direction));
+  };
   const placePhoto=(img,final)=>{
     if(!activePrint(request)||sharp)return;
     img.alt=name+', behind the scenes, photograph '+(i+1);
@@ -2739,6 +2751,7 @@ function showPrint(n){
     if(print.firstElementChild!==img)print.replaceChildren(img);
     if(final){
       sharp=true;
+      if(opening)peek();
       print.removeAttribute('aria-busy');
       fault.hidden=true;
     }
@@ -2773,14 +2786,12 @@ function showPrint(n){
     if(pressed&&!cached&&!wasGrid)refineTimer=setTimeout(refine,95);
     else refine();
   }
-  const direction=photoDirection;
   if(!compactNetwork()){
     proofOf(wrapPhoto(i+direction),'auto');
     proofOf(wrapPhoto(i+direction*2));
     proofOf(wrapPhoto(i-direction));
-    peekTimer=setTimeout(()=>{
-      if(activePrint(request)&&!document.hidden)fullOf(wrapPhoto(i+direction));
-    },175);
+    // Protect the first detail image while storefront scripts are still arriving.
+    if(!peeked)peekTimer=setTimeout(peek,opening?1100:175);
   }
   showNeighbors();
 }

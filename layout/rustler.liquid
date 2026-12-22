@@ -33,6 +33,7 @@
       imagesizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)"
       imagesrcset="{{ 'rr-lp-cover-480.webp' | asset_url }} 480w, {{ 'rr-lp-cover-600.webp' | asset_url }} 600w, {{ 'rr-lp-cover-768.webp' | asset_url }} 768w, {{ 'rr-lp-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-lp-cover-1350.webp' | asset_url }} 1350w">
     <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-lp-engine-736.webp' | asset_url }}">
+    <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-lp-pair-824.webp' | asset_url }}">
     <style>
       /* Keep the global newsletter lightbox out of the reader. This layout
          is used only on the Rustler page. Leave consent dialogs alone. */
@@ -53,7 +54,7 @@
         .rr{--rustler-wood:url("{{ 'rr-lp-walnut-2200.webp' | asset_url }}")}
       }
     </style>
-    <script src="{{ 'rustler.js' | asset_url }}" defer></script>
+    <script src="{{ 'rustler.js' | asset_url }}" fetchpriority="high" defer></script>
     {{ content_for_header }}
   </head>
   <body>
