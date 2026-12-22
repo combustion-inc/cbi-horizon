@@ -5057,3 +5057,154 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-height:740px) and (min-width:681px) and (orientation:landscape){
  .rr .rr-opt-step p{font-size:clamp(16px,2.6dvh,19px)}
 }
+
+/* Diablo Canyon. The chapter opens in the film's type. The actual letters
+   remain in the reading order on both the printed and reflowed leaves. */
+.rr[data-openings].handset.single .transcript .stamp-n{--width:3lh;--engraving:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzggMTI4Ij4KIDx0aXRsZT5OPC90aXRsZT4KIDxkZWZzPjxwYXRoIGlkPSJmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00IDNoNDVsNDYgNjlWMjljMC0xMS0zLTE0LTE0LTE0VjNoNDZ2MTJjLTExIDAtMTQgMy0xNCAxNHY5MEg5NEwzNiAzNHY2MGMwIDEwIDMgMTMgMTQgMTN2MTJINHYtMTJjMTEgMCAxNC0zIDE0LTEzVjI5QzE4IDE4IDE1IDE1IDQgMTVaIi8+PHBhdGggaWQ9ImkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTAgOWgzNmw1NSA4M1YyOXEwLTE3LTE0LTIwaDM0cS0xNCAzLTE0IDIwdjg0SDk3TDMwIDE0djgwcTAgMTcgMTQgMTlIMTBxMTQtMiAxNC0xOVYyOVEyNCAxMiAxMCA5WiIvPjxjbGlwUGF0aCBpZD0iZmllbGQiPjx1c2UgaHJlZj0iI2kiLz48L2NsaXBQYXRoPjwvZGVmcz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI2MTcwZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8dXNlIGhyZWY9IiNmIiB4PSI1LjIiIHk9IjUuNSIgc3Ryb2tlLXdpZHRoPSIzLjQiLz4KIDx1c2UgaHJlZj0iI2YiIHg9IjQuMiIgeT0iNC41IiBzdHJva2Utd2lkdGg9IjYiLz4KIDx1c2UgaHJlZj0iI2YiIHg9IjEuMyIgeT0iMS4zIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogPHVzZSBocmVmPSIjZiIgc3Ryb2tlLXdpZHRoPSIzLjQiLz4KIDx1c2UgaHJlZj0iI2kiIHN0cm9rZS13aWR0aD0iMiIvPgogPGcgY2xpcC1wYXRoPSJ1cmwoI2ZpZWxkKSI+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAxMGgxMzgiLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDE2aDEzOCIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgMjJoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCAyOGgxMzgiLz48cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0wIDM0aDEzOCIvPjxwYXRoIHN0cm9rZS13aWR0aD0iNCIgZD0iTTAgNDBoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMCA0NmgxMzgiLz48cGF0aCBzdHJva2Utd2lkdGg9IjMuMiIgZD0iTTAgNTJoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIzLjIiIGQ9Ik0wIDU4aDEzOCIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMy4yIiBkPSJNMCA2NGgxMzgiLz48cGF0aCBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTAgNzBoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIyLjQiIGQ9Ik0wIDc2aDEzOCIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBkPSJNMCA4MmgxMzgiLz48cGF0aCBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTAgODhoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjciIGQ9Ik0wIDk0aDEzOCIvPjxwYXRoIHN0cm9rZS13aWR0aD0iMS43IiBkPSJNMCAxMDBoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjE1IiBkPSJNMCAxMDZoMTM4Ii8+PHBhdGggc3Ryb2tlLXdpZHRoPSIxLjE1IiBkPSJNMCAxMTJoMTM4Ii8+PC9nPjwvZz48L3N2Zz4K')}
+.rr[data-openings].handset.single #cowboy .story-name{margin-block:.15em .84em}
+.rr[data-openings].handset.single #cowboy .story-name span{
+  text-transform:uppercase;font:540 .45em/1.05 var(--type);letter-spacing:.12em;transform:scaleX(1.5625);margin-bottom:.4em
+}
+.rr[data-openings].handset.single #cowboy .lead{letter-spacing:.082em;white-space:nowrap}
+.rr[data-openings].handset.single #cowboy .lead:after{content:'\a';white-space:pre}
+.rr[data-openings].handset.single #cowboy .transcript em{font-size:1em}
+.rr[data-openings] .dc-cue{display:block;text-indent:0;text-align:center;margin-block:.52lh;text-wrap:balance}
+.rr[data-openings] .dc-slot>.dc-ref{
+  display:inline;font:inherit;line-height:inherit;padding:0;text-indent:0;letter-spacing:inherit;
+  white-space:nowrap;color:#713620;text-decoration:underline;text-underline-offset:.16em;
+  text-decoration-color:#78361d9e;text-decoration-thickness:1px
+}
+.rr[data-openings] .dc-slot>.dc-ref:is(:hover,:focus-visible){color:var(--wine);text-decoration-color:currentColor}
+.rr[data-openings] .leaf-content>.dc-ref{
+  display:block;position:absolute;z-index:4;cursor:pointer;font-size:0;color:transparent;background:none;
+  left:var(--hot-x);top:var(--hot-y);width:var(--hot-w);height:var(--hot-h)
+}
+.rr[data-openings] .leaf-content>.dc-ref:after{content:'';position:absolute;inset:-3px}
+.rr[data-openings] .leaf-content>.dc-ref:focus-visible{outline:2px solid #782f1b;outline-offset:1px}
+@media(hover:hover){
+ .rr[data-openings] .leaf-content>.dc-ref:hover{box-shadow:inset 0 -1px #7d321ace;background:#95521f0b}
+}
+.rr .dc-plate{display:contents}
+.rr[data-openings].handset.single .dc-plate{display:block;position:absolute;inset:0;clip-path:var(--dc-photo)}
+.rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen){
+  left:var(--workshop-x);top:var(--workshop-y);width:var(--workshop-w);height:var(--workshop-h)
+}
+.rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) video{clip-path:var(--workshop-edge)}
+.rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) .playline{white-space:normal;text-wrap:balance;text-align:center}
+.rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) :is(.playline,.controls){top:101%}
+.rr[data-openings].handset.single .dc-reading.dc-cinema .transcript{padding-top:6.65cqw;line-height:1.24;margin-inline:6.6% 10%}
+.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .transcript p:first-child{
+ margin:0;max-width:none;text-indent:0;font:inherit;color:inherit;text-align:left;text-wrap:pretty
+}
+.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .transcript p+p,
+.rr[data-openings].handset.single #in-the-saddle.dc-reading .transcript p+p+p{margin-top:.22lh;text-indent:1.18em}
+.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .plate-window{
+ aspect-ratio:1024/var(--dc-height);margin-top:.55lh;width:100%;overflow:clip;
+ mask-image:linear-gradient(transparent,#000 5%,#000 99%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent);
+ mask-composite:intersect
+}
+.rr[data-openings].handset.single .dc-cinema .plate-window .surface{transform:translateY(calc(0% - var(--dc-start)))}
+.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .printed-leaf.plate-only{
+ position:absolute;left:0;top:var(--dc-start);width:100%;height:auto;
+ mask-image:none
+}
+.rr[data-openings].handset.single .dc-cinema .reshoot-film:not(:fullscreen) .playline{font-size:clamp(13px,3.9cqw,19px)}
+.rr[data-openings].handset.single .dc-cinema .reshoot-film:not(:fullscreen) :is(.controls,.playline){height:10.4cqw}
+@media(max-width:360px){
+ .rr[data-openings].handset.single .dc-cinema .reshoot-film:not(:fullscreen) .controls{gap:.25cqw;font-size:11.5px}
+ .rr[data-openings].handset.single .dc-cinema .reshoot-film:not(:fullscreen) .controls button{min-width:2.14em}
+ .rr[data-openings].handset.single #cowboy .transcript em{font-size:.94em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rr[data-openings] .dc-cinema:not(.turn-face) .print-varnish.halftone{transition:opacity .24s ease-out}
+}
+/* The tucked details are small paper enclosures. The light stays on the image. */
+.rr dialog.dc-dialog{
+ --dc-rule:#74472368;position:fixed;inset:0;margin:auto;padding:0;border:1px solid #75532e99;
+ width:min(94vw,33em);max-width:94vw;max-height:94vh;max-height:94dvh;overflow:auto;
+ background:#f1e5cd url('./rr-fibre-840.webp') center/100% auto;background-blend-mode:multiply;
+ font:460 clamp(17.5px,1.63vw,23px)/1.28 var(--type);color:#271b11;box-shadow:0 14px 55px #1208019c;
+ overscroll-behavior:contain;touch-action:pan-y pinch-zoom
+}
+.rr dialog.dc-dialog::backdrop{background:#100a05ad}
+.rr .dc-paper{padding:.65em 1.1em .9em;background:linear-gradient(104deg,#ece0c648,#fff5de9c 38%,#f1e6cd80)}
+.rr .dc-top{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;margin-bottom:.6em}
+.rr .dc-top h3{font:560 1.22em/1.12 var(--type);padding-inline:1.3em;text-align:center;text-wrap:balance}
+.rr .dc-top form{position:absolute;right:-.45em;top:50%;transform:translateY(-50%);margin:0}
+.rr .dc-dialog .dc-close{font:400 1.6em/1 var(--type);width:44px;height:44px;color:var(--wine)}
+.rr .dc-dialog :is(button,input):focus-visible{outline:2px solid var(--wine);outline-offset:-3px}
+.rr .dc-dialog figure{display:block;width:auto;margin:0}
+.rr .dc-dialog figcaption{font:italic 470 .96em/1.29 var(--type);margin:.65em auto .15em;text-align:center;text-wrap:balance;color:inherit}
+.rr #dc-dolly figcaption{font:460 1em/1.28 var(--type);text-align:left;text-wrap:pretty}
+.rr .dc-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#302418;isolation:isolate}
+.rr .dc-frame img,.rr .dc-frame video{display:block;width:100%;height:auto;max-width:none}
+.rr .dc-frame::after{content:'';inset:0;position:absolute;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 5% 91% at 1% 49%,#fff2d661,transparent),radial-gradient(ellipse 16% 88% at 0 46%,#fedda749,transparent)}
+.rr .dc-frame:has(video)::after{opacity:.45}
+.rr .dc-ballstudy{aspect-ratio:1.9}
+.rr .dc-ballstudy img{position:absolute;left:-98%;top:-131%;width:268%;height:auto;max-width:none}
+.rr #dc-exit video[aria-busy]{visibility:hidden}
+.rr #dc-exit .dc-again{display:block;min-height:44px;min-width:5em;font:500 max(.9em,17px)/1 var(--type);margin:.55em auto 0;border-block:1px solid var(--dc-rule);color:var(--wine)}
+.rr #dc-shadow{width:min(94vw,26em,calc(100dvh - 10em));min-width:min(94vw,17em)}
+.rr #dc-shadow .dc-top{margin-bottom:.15em}
+.rr .dc-switch,.rr .dc-transport{display:flex;align-items:center;justify-content:space-between;gap:.75em}
+.rr .dc-switch{margin:0 0 .42em;border-top:1px solid var(--dc-rule)}
+.rr :is(.dc-switch,.dc-transport) button{
+ font:italic 475 max(.9em,17px)/1.1 var(--type);min-height:44px;color:#513622;padding:.3em 0
+}
+.rr .dc-dialog :is(.dc-switch button,.dc-close,.dc-again){text-align:center}
+.rr .dc-switch button{flex:1;border-bottom:2px solid transparent}
+.rr .dc-switch button[aria-pressed=true]{font-weight:575;color:var(--wine);border-color:currentColor}
+.rr .dc-switch button:hover,.rr .dc-transport button:hover{color:var(--wine)}
+.rr .dc-turn-window{width:100%;aspect-ratio:32/27}
+.rr .dc-turn-window video{position:absolute;inset:0 auto auto 0;width:200%;height:auto;max-width:none;pointer-events:none}
+.rr .dc-relit .dc-turn-window video{left:-100%}
+.rr .dc-transport{margin-top:.16em;border-bottom:1px solid var(--dc-rule)}
+.rr .dc-transport button{width:3.25em;color:var(--wine)}
+.rr .dc-transport input{margin:0 .3em 0 0;display:block;cursor:pointer;min-width:0;flex:1;height:44px;background:none;accent-color:var(--wine);touch-action:none}
+@media(max-width:650px){
+ .rr .dc-paper{padding:.46em .76em .8em}
+ .rr .dc-top{margin-bottom:.48em}
+ .rr .dc-top h3{font-size:1.125em}
+ .rr .dc-top form{right:-.53em}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .rr #dc-shadow{width:93vw;max-width:35em;max-height:95svh}
+ .rr #dc-shadow .dc-paper{padding-block:.12em .45em}
+ .rr #dc-shadow .dc-top{margin:0}
+ .rr #dc-shadow .dc-top h3{font-size:1.05em}
+ .rr #dc-shadow .dc-turn{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;column-gap:.8em}
+ .rr #dc-shadow .dc-turn-window{grid-column:1;grid-row:1/4}
+ .rr #dc-shadow :is(.dc-switch,.dc-transport,figcaption){grid-column:2;margin:.05em 0}
+ .rr #dc-shadow .dc-switch{gap:.3em}
+ .rr #dc-shadow :is(.dc-switch button,.dc-transport button,figcaption){font-size:16px}
+ .rr #dc-exit,.rr #dc-dolly,.rr #dc-balls{width:min(83vw,26em,122dvh)}
+}
+/* Size to the visible part of a printed film, independent of the full-height
+   surface inside it. Use the extra headroom in a tall single-leaf reader. */
+.rr[data-openings].handset.single .dc-reading.dc-cinema .plate-window{min-height:0;contain:size}
+@media(orientation:portrait){
+ .rr[data-openings].handset.single .dc-reading .transcript,
+ .rr[data-openings].handset.single #cowboy .transcript{
+   font-size:clamp(16px,min(5.07cqw,2.32svh),22px);line-height:1.28
+ }
+ .rr[data-openings].handset.single #cowboy .transcript{padding-top:8.4cqw}
+ .rr[data-openings].handset.single #cowboy .transcript p+p{margin-top:.22lh}
+ .rr[data-openings].handset.single #in-the-saddle .transcript{margin-inline:7.3% 10.4%}
+ .rr[data-openings].handset.single #the-walk .transcript{padding-top:8.4cqw;margin-inline:11% 8%}
+ .rr[data-openings].handset.single #smoke-drawing .transcript{
+    font-size:clamp(16px,min(4.7cqw,2.11svh),21px);line-height:1.26
+ }
+ .rr[data-openings].handset.single #two-takes.dc-cinema .transcript{
+    font-size:clamp(15.75px,min(4.64cqw,2.08svh),20px);line-height:1.23
+ }
+}
+@media(orientation:portrait) and (min-width:510px){
+ .rr[data-openings].handset.single .dc-reading .transcript,
+ .rr[data-openings].handset.single #cowboy .transcript{
+   font-size:clamp(18px,min(4.36cqw,2.63svh),27px)
+ }
+ .rr[data-openings].handset.single #the-walk .transcript{font-size:clamp(18px,min(4.38cqw,2.7svh),27.5px)}
+ .rr[data-openings].handset.single #smoke-drawing .transcript{font-size:clamp(18px,min(4cqw,2.42svh),25px)}
+ .rr[data-openings].handset.single #two-takes.dc-cinema .transcript{font-size:clamp(17px,min(3.57cqw,2.15svh),22.5px)}
+}
