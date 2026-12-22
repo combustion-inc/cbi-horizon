@@ -1949,6 +1949,7 @@ for(const frame of all('.alternatives')){
  }
  fold.onclick=()=>showMap(true);
  // A word in the phone text and its impression on paper share one native button.
+ if($('#dc-turn')&&$('#dc-departure')){
  const notes=all('.dc-slot .dc-ref').map(button=>{
     const slot=button.parentElement, leaf=slot.closest('section'), body=leaf.firstElementChild;
     const [x,y,w,h]=button.dataset.box.split(',').map(Number);
@@ -2063,6 +2064,7 @@ for(const frame of all('.alternatives')){
    };
  }
 
+ }
  put.onclick=()=>showMap(false);
  sheet.onclick=()=>{if(!single)showMap(false)};
  window.addEventListener('keydown',e=>{
@@ -2455,7 +2457,16 @@ async function approach(inward){
   for(const job of jobs)job.cancel();
   root.classList.remove('handling-book');
 }
+function loadCover(){
+  const img=board.querySelector('img');
+  if(!img||navigator.connection?.saveData)return;
+  const pixels=Math.ceil(Math.min(single?innerWidth*.96:innerWidth*.48,innerHeight*.69));
+  if(pixels<=0||img.sizes===pixels+'px')return;
+  img.fetchPriority='low';
+  img.sizes=pixels+'px';
+}
 function primeOpening() {
+  loadCover();
   still(binding.dataset.front,'high');
   if(single)return;
   const portrait = leaves[1].querySelector('.title-plate img');
@@ -2525,43 +2536,114 @@ const negatives=[];
 for(const [name,items] of JSON.parse($('#stills').textContent)){
   const start=negatives.length;
   selectSet.add(new Option(name,String(start)));
-  for(const [src,by,thumb,w,h] of items)negatives.push({src,by,thumb,w,h,name,start});
+  for(const [src,by,thumb,w,h,mobile] of items)negatives.push({src,by,thumb,w,h,mobile,name,start});
 }
 const countPhotos=negatives.length;
 const wrapPhoto=i=>(i%countPhotos+countPhotos)%countPhotos;
-let photoIndex=0,photoRequest=0;
-const printCache=new Map();
-function readyPrint(index){
-  if(!printCache.has(index)){
-    if(printCache.size>=6)printCache.delete(printCache.keys().next().value);
-    const image=new Image();
-    image.draggable=false;
-    image.alt=negatives[index].name+', behind the scenes, photograph '+(index+1);
-    image.src=negatives[index].src;
-    printCache.set(index,image);
+let photoIndex=0,photoRequest=0,refineTimer=0,peekTimer=0,photoDirection=1;
+const compactNetwork=()=>navigator.connection?.saveData||/^(?:slow-)?2g$/.test(navigator.connection?.effectiveType);
+const photoCopies=new Map(),smallPrints=new Map(),cardLinks=new Map();
+const fault=$('.photo-error'),retryPrint=$('.rr-photo-retry');
+function photoSource(i){
+  const t=negatives[i],box=print.getBoundingClientRect();
+  const scale=Math.min(box.width/t.w,box.height/t.h,1);
+  const density=box.width>=680?Math.min(1.6,devicePixelRatio||1):1;
+  const needOriginal=scale*density*Math.max(t.w/896,t.h/1080)>1.04;
+  const zoom=window.visualViewport?.scale||1;
+  return !t.mobile||zoom>1.15||(!compactNetwork()&&needOriginal)?t.src:t.mobile;
+}
+function surface(cache,url,priority,limit){
+  let node=cache.get(url);
+  if(node&&node.complete&&!node.naturalWidth){cache.delete(url);node=null}
+  if(node){
+    if(priority==='high')node.fetchPriority=priority;
+    cache.delete(url);
+  }else{
+    node=new Image();
+    node.decoding='async';
+    node.draggable=false;
+    node.fetchPriority=priority;
+    node.src=url;
   }
-  return printCache.get(index);
+  cache.set(url,node);
+  while(cache.size>limit){
+    const key=cache.keys().next().value,old=cache.get(key);
+    cache.delete(key);
+    if(!old.isConnected&&!old.complete)old.removeAttribute('src');
+  }
+  return node;
+}
+function proofOf(i,priority='low'){
+  return surface(smallPrints,negatives[i].thumb,priority,12);
+}
+function fullOf(i,priority='low',url=photoSource(i)){
+  return surface(photoCopies,url,priority,5);
+}
+function decoded(node){
+  if(node.complete&&node.naturalWidth)return Promise.resolve(node);
+  return node.decode().catch(e=>{
+    if(!node.complete||!node.naturalWidth)throw e;
+  }).then(()=>node);
 }
 function showNeighbors(){
-  if(photos.hidden||!printGrid.hidden||!portrait.matches){nearby.replaceChildren();return}
-  const buttons=[];
-  const first=Math.min(Math.max(photoIndex-2,0),countPhotos-5);
-  for(let i=first;i<first+5;i++){
-    const b=document.createElement('button');
-    b.type='button';
-    b.setAttribute('aria-label','View photograph '+(i+1)+' · '+negatives[i].name);
+  if(photos.hidden||!printGrid.hidden||!portrait.matches){nearby.replaceChildren();cardLinks.clear();return}
+  const first=Math.max(0,Math.min(photoIndex-2,countPhotos-5));
+  for(const [n,button] of cardLinks)if(n<first||n>=first+5){button.remove();cardLinks.delete(n)}
+  for(let i=first;i<Math.min(first+5,countPhotos);i++){
+    let b=cardLinks.get(i);
+    if(!b){
+      b=document.createElement('button');b.type='button';
+      b.setAttribute('aria-label','View photograph '+(i+1)+' · '+negatives[i].name);
+      b.onclick=()=>inspectPhoto(i);
+      b.append(chip(i));
+      cardLinks.set(i,b);
+      nearby.insertBefore(b,nearby.children[i-first]||null);
+    }
     b.setAttribute('aria-current',String(i===photoIndex));
-    const image=new Image();
-    image.alt='';image.draggable=false;image.src=negatives[i].thumb;
-    b.append(image);
-    b.onclick=()=>{showPrint(i);print.focus({preventScroll:true})};
-    buttons.push(b);
   }
-  nearby.replaceChildren(...buttons);
 }
+function chip(i){
+  const {w,h,thumb}=negatives[i],node=new Image(w,h);
+  node.alt='';node.draggable=false;node.decoding='async';node.fetchPriority='low';
+  node.onerror=()=>{node.onerror=null;node.classList.add('lost-print');node.alt=String(i+1)};
+  node.src=thumb;
+  return node;
+}
+const observePrints=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+   const b=entry.target;
+   if(!entry.isIntersecting||photos.hidden||printGrid.hidden||b.childElementCount)continue;
+   observePrints.unobserve(b);
+   b.append(chip(Number(b.dataset.frame)));
+ }
+},{root:printGrid,rootMargin:'215px 0px'});
+function stopPrint(){
+ photoRequest++;
+ clearTimeout(refineTimer);clearTimeout(peekTimer);
+ print.removeAttribute('aria-busy');
+}
+function activePrint(request){
+ return request===photoRequest&&!photos.hidden&&printGrid.hidden&&!signal.aborted;
+}
+function disposeGallery(){
+ clearTimeout(addressTimer);clearTimeout(photoResize);
+ stopPrint();observePrints.disconnect();
+ for(const node of [...photoCopies.values(),...smallPrints.values()])if(!node.complete)node.removeAttribute('src');
+ photoCopies.clear();smallPrints.clear();cardLinks.clear();
+ nearby.replaceChildren();print.replaceChildren();
+}
+signal.addEventListener('abort',disposeGallery,{once:true});
 portrait.addEventListener('change',showNeighbors,{signal});
-// Build the contact sheet only on demand. Its scroll position belongs to
-// the reader, even when they inspect a picture from halfway down the sheet.
+function warmAlbum(){
+ if(compactNetwork()||!photos.hidden)return;
+ proofOf(0);proofOf(1);
+}
+for(const source of [pile,$('.print-stack')].filter(Boolean)){
+  source.addEventListener('pointerdown',warmAlbum,{signal,passive:true});
+  source.addEventListener('focus',warmAlbum,{signal});
+  source.addEventListener('pointerenter',warmAlbum,{signal,passive:true});
+}
+
 let gridScroll=0;
 const thumbnails=[];
 function buildPrintGrid(){
@@ -2579,9 +2661,8 @@ function buildPrintGrid(){
     button.type='button';
     button.setAttribute('aria-label',name+', photograph '+(i+1));
     button.style.setProperty('--ratio',w/h);
-    const small=new Image(w,h);
-    small.alt='';small.loading='lazy';small.decoding='async';small.src=thumb;
-    button.append(small);
+    button.dataset.frame=String(i);
+    observePrints.observe(button);
     button.onclick=()=>inspectPhoto(i);
     thumbnails.push(button);
     row.append(button);
@@ -2593,14 +2674,29 @@ function toggleSheet(open){
   printGrid.hidden=$('.album-total').hidden=!open;
   for(const el of all('.print-stage,.print-controls,.nearby-prints,.choose-set'))el.hidden=open;
   gridButton.setAttribute('aria-expanded',String(open));
-  gridButton.querySelector('span').textContent=open?'Single photo':'All photos';
+  gridButton.querySelector('span').textContent=open?(photos.dataset.single||'Single photo'):(photos.dataset.all||'All photos');
 }
+// WebKit throttles history updates. Let the photograph change on every input,
+// but group URL updates during rapid swipes so Back and share links keep working.
+let addressTimer=0,addressAt=-Infinity;
 function photoAddress(){
-  const route=printGrid.hidden?photoIndex+1:'all';
-  try{history.replaceState({...history.state,rrPrint:photoIndex},'','#photos/'+route)}catch{}
+  clearTimeout(addressTimer);
+  if(photos.hidden||signal.aborted)return;
+  const hash='#photos/'+(printGrid.hidden?photoIndex+1:'all');
+  if(location.hash===hash&&history.state?.rrPrint===photoIndex)return;
+  const wait=420-(performance.now()-addressAt);
+  if(wait>0){
+    addressTimer=setTimeout(photoAddress,Math.ceil(wait)+1);
+    return;
+  }
+  try{
+    history.replaceState({...history.state,rrPrint:photoIndex},'',hash);
+    addressAt=performance.now();
+  }catch{}
 }
+
 function showAllPhotos(){
-  photoRequest++;
+  stopPrint();
   buildPrintGrid();
   $('.album-total').textContent=countPhotos+' photos';
   printGrid.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -2618,32 +2714,89 @@ function inspectPhoto(i){
   showPrint(i);
   print.focus({preventScroll:true});
 }
-async function showPrint(n){
+function showPrint(n){
+  const previous=photoIndex,wasGrid=!printGrid.hidden,pressed=print.hasAttribute('aria-busy');
+  stopPrint();
   toggleSheet(false);
-  const i=photoIndex=wrapPhoto(n), request=++photoRequest;
-  const {start}=negatives[i];
+  const i=photoIndex=wrapPhoto(n),request=photoRequest;
+  if(previous!==i)photoDirection=wrapPhoto(previous-1)===i||i<previous&&wrapPhoto(previous+1)!==i?-1:1;
+  const {start,name,w,h,src,thumb,mobile}=negatives[i];
+  const url=photoSource(i),cached=photoCopies.get(url);
   selectSet.value=String(start);
   $('.print-count').textContent=(i+1)+' / '+countPhotos;
-  $('.photo-error').hidden=true;
+  fault.hidden=true;
   print.setAttribute('aria-busy','true');
+  print.dataset.frame=String(i);
   photoAddress();
-  const img=readyPrint(i);
-  showNeighbors();
-  try{
-    await img.decode();
-    if(photoRequest!==request)return;
-    print.replaceChildren(img);
-  }catch{
-    if(photoRequest!==request)return;
-    printCache.delete(i);
-    print.replaceChildren();
-    $('.photo-error').hidden=false;
+  let sharp=false;
+  const placePhoto=(img,final)=>{
+    if(!activePrint(request)||sharp)return;
+    img.alt=name+', behind the scenes, photograph '+(i+1);
+    img.dataset.frame=String(i);
+    img.classList.toggle('proof',!final);
+    print.style.setProperty('--ratio',String(w/h));
+    print.style.setProperty('--max-print',w+'px');
+    if(print.firstElementChild!==img)print.replaceChildren(img);
+    if(final){
+      sharp=true;
+      print.removeAttribute('aria-busy');
+      fault.hidden=true;
+    }
+  };
+  const low=proofOf(i,'high');
+  if(cached?.complete&&cached.naturalWidth)placePhoto(cached,true);
+  else if(low.complete&&low.naturalWidth)placePhoto(low,false);
+  else{
+    if(print.firstElementChild?.dataset.frame!==String(i))print.replaceChildren();
+    decoded(low).then(img=>placePhoto(img,false)).catch(()=>{});
   }
-  print.removeAttribute('aria-busy');
-  const prev=wrapPhoto(i-1),next=wrapPhoto(i+1);
-  readyPrint(next);readyPrint(prev);
-  for(const k of printCache.keys())if(k!==i&&k!==prev&&k!==next)printCache.delete(k);
+  async function refine(){
+    if(!activePrint(request))return;
+    const candidates=[...new Set([url,url===src?mobile:src].filter(Boolean))];
+    for(const path of candidates){
+      const full=fullOf(i,'high',path);
+      try{
+        await decoded(full);
+        if(!activePrint(request))return;
+        placePhoto(full,true);
+        return;
+      }catch{
+        if(!activePrint(request))return;
+        if(photoCopies.get(path)===full)photoCopies.delete(path);
+      }
+    }
+    if(!activePrint(request))return;
+    fault.hidden=false;
+    print.removeAttribute('aria-busy');
+  }
+  if(!sharp){
+    if(pressed&&!cached&&!wasGrid)refineTimer=setTimeout(refine,95);
+    else refine();
+  }
+  const direction=photoDirection;
+  if(!compactNetwork()){
+    proofOf(wrapPhoto(i+direction),'auto');
+    proofOf(wrapPhoto(i+direction*2));
+    proofOf(wrapPhoto(i-direction));
+    peekTimer=setTimeout(()=>{
+      if(activePrint(request)&&!document.hidden)fullOf(wrapPhoto(i+direction));
+    },175);
+  }
+  showNeighbors();
 }
+if(retryPrint)retryPrint.onclick=()=>{showPrint(photoIndex);print.focus({preventScroll:true})};
+let photoResize;
+function sizePrint(){
+ clearTimeout(photoResize);
+ if(photos.hidden||!printGrid.hidden)return;
+ photoResize=setTimeout(()=>{
+   if(!photos.hidden&&printGrid.hidden&&!print.hasAttribute('aria-busy')&&
+      print.firstElementChild?.getAttribute('src')!==photoSource(photoIndex))showPrint(photoIndex);
+ },220);
+}
+window.addEventListener('resize',sizePrint,{signal,passive:true});
+window.visualViewport?.addEventListener('resize',sizePrint,{signal,passive:true});
+
 function openPhotos(startVisit=true){
   if(zoomingTable)return;
   const fromBook=!atTable && (startVisit||history.state?.rrBook);
@@ -2660,7 +2813,7 @@ function openPhotos(startVisit=true){
   }
   const label=fromBook?'Back to the book':'Back to the table';
   exitPhotos.setAttribute('aria-label',label);
-  exitPhotos.querySelector('.back-text').textContent=label;
+  exitPhotos.querySelector('.back-text').textContent=photos.dataset.back||'Back';
   photos.toggleAttribute('data-from-book',!!fromBook);
   root.classList.add('viewing-prints');
   photos.hidden=false;
@@ -2673,8 +2826,9 @@ function openPhotos(startVisit=true){
 function closePhotos(fromButton=true){
   if(photos.hidden)return;
   if(fromButton&&history.state?.rrPhotos){history.back();return}
-  photoRequest++;
+  disposeGallery();
   toggleSheet(false);
+  printGrid.replaceChildren();thumbnails.length=0;
   photos.hidden=true;
   root.classList.remove('viewing-prints');
   if(photos.hasAttribute('data-from-book')){
@@ -2791,7 +2945,7 @@ const {syncCounter} = (() => {
       ]
     },
     bundle:{
-      title:'Barbecue Rustler Bundle',
+      title:$('.set-name').textContent.trim()||'The Pitmaster Bundle',
       pitch:'I’ve no objection to spendin’ a fine Saturday afternoon beside the smoker. I do, however, like to be at liberty to leave.',
       facts:[
         ['Engine','Controls the fire for 24+ hours on a charge. Big Green Egg mount sold separately.','engine'],
@@ -2897,7 +3051,6 @@ const {syncCounter} = (() => {
       hints.push(picks.gauge?'Heat Shield for a hot top mount, as on a kettle grill.':'Heat Deflector for a cooler front or side mount, as on a kamado.');
     }
     if(active==='probe')hints.push(picks.probe?'The Booster charges your second-generation probe and adds WiFi.':'Includes a second-generation probe that connects to your phone over Bluetooth.');
-    if(active==='bundle')hints.push('Listed as The Pitmaster Bundle at checkout.');
     $('.fit-note').textContent=hints.join(' ');
     $('.fit-note').hidden=!hints.length;
     order.disabled=!ready;
@@ -3018,7 +3171,7 @@ const {syncCounter} = (() => {
     const motion=(el,frames)=>animation.push(el.animate(frames,opt));
     motion(table,[{opacity:1},{opacity:0,offset:.28},{opacity:0}]);
     motion($('.broadside'),[{opacity:0,transform:'translateX(18%) rotate(2deg)'},{opacity:1,transform:'none'}]);
-    motion($('.counter-head'),[{opacity:0},{opacity:1}]);
+    motion(counter.querySelector('.counter-head'),[{opacity:0},{opacity:1}]);
     for(const model of ware.children){
       const key=keys.find(k=>model.classList.contains(k+'-art'));
       const source=table.querySelector('.'+key+' .instrument>svg');
@@ -3091,6 +3244,15 @@ const {syncCounter} = (() => {
     try{history.replaceState({rrPage:0},'',location.pathname+location.search)}catch{}
     putDown(true);
   }
+  for(const tag of table.querySelectorAll('a[data-ticket]')){
+    tag.addEventListener('click',event=>{
+      if(!event.detail||event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      const bounds=tag.getBoundingClientRect();
+      if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom){
+        event.preventDefault();visit(tag.dataset.ticket);
+      }
+    },{signal});
+  }
   $('.counter-back').onclick=leave;
   for(const link of all('a[href^="#shop/"]')){
     link.onclick=e=>{
@@ -3119,6 +3281,52 @@ const {showCookbook,closeCookbook}=(()=>{
   const scroll=$('.cookbook-scroll'),spread=$('.cookbook-spread'),board=$('.turn-recipe'),
     chart=$('.hold-chart'),movie=$('.oven-motion'),zoom=$('.read-larger');
   const single=matchMedia('(max-width:750px), (orientation:portrait) and (max-width:940px), (max-height:500px)');
+  const desk=$('.cookbook-desk'),copy=$('.cook-copy'),toggle=$('.view-text'),share=$('.share-recipe');
+  const message=$('.share-status'),address=$('.recipe-address'),bookLabel=scroll.getAttribute('aria-label');
+  const recipeURL=new URL(location.pathname+'#recipe',location.origin).href;
+  let messageTimer;
+  function resetSharing(){
+    clearTimeout(messageTimer);message.hidden=address.hidden=true;
+  }
+  function setReading(on){
+    if(!copy||!toggle)return;
+    finishMotion();resetSharing();
+    if(on){
+      observer.disconnect();movie.pause();cookbook.classList.remove('holding');
+      scroll.classList.remove('enlarged');
+    }
+    desk.hidden=zoom.hidden=on;
+    copy.hidden=!on;
+    toggle.textContent=on?toggle.dataset.pages:toggle.dataset.copy;
+    scroll.setAttribute('aria-label',on?toggle.dataset.label:bookLabel);
+    if(!on&&!cookbook.hidden){layout();observer.observe(chart)}
+    scroll.scrollTop=scroll.scrollLeft=0;
+  }
+  if(toggle&&copy&&share){
+  toggle.onclick=()=>{setReading(copy.hidden);scroll.focus({preventScroll:true})};
+  $('.print-recipe').onclick=()=>{resetSharing();window.print()};
+  if(!navigator.share)share.textContent=share.dataset.copy;
+  share.onclick=async()=>{
+    resetSharing();
+    if(navigator.share){
+      try{await navigator.share({title:$('#cook-heading').textContent,url:recipeURL});return}
+      catch(err){if(err.name==='AbortError'||cookbook.hidden)return}
+    }
+    try{
+      await navigator.clipboard.writeText(recipeURL);
+      if(cookbook.hidden)return;
+      message.hidden=false;message.textContent=share.dataset.success;
+      messageTimer=setTimeout(resetSharing,2500);
+    }catch{
+      if(cookbook.hidden)return;
+      address.hidden=false;
+      const field=address.querySelector('input');
+      field.value=recipeURL;field.focus();field.select();field.onfocus=()=>field.select();
+    }
+  };
+  signal.addEventListener('abort',resetSharing,{once:true});
+  }
+
   let motion=[],played=false;
   function finishMotion(){
     for(const job of motion)job.cancel();
@@ -3126,7 +3334,7 @@ const {showCookbook,closeCookbook}=(()=>{
     cookbook.classList.remove('unfolding');
   }
   function playOnce(){
-    if(played||reduce.matches||cookbook.hidden)return;
+    if(played||reduce.matches||cookbook.hidden||compactNetwork()||(copy&&!copy.hidden))return;
     played=true;
     movie.muted=true;
     movie.play().catch(()=>cookbook.classList.remove('holding'));
@@ -3141,6 +3349,7 @@ const {showCookbook,closeCookbook}=(()=>{
     const before=spread.getBoundingClientRect();
     const px=((x??innerWidth/2)-before.x)/before.width,py=((y??innerHeight/2)-before.y)/before.height;
     scroll.classList.toggle('enlarged',on);
+    if(on)for(const ink of spread.querySelectorAll('.oven-ink'))ink.sizes=Math.ceil(ink.clientWidth)+'px';
     zoom.setAttribute('aria-pressed',String(on));
     zoom.textContent=on?'Fit pages':'Enlarge';
     if(x===undefined&&!single.matches){scroll.scrollLeft=scroll.scrollTop=0;return}
@@ -3150,6 +3359,7 @@ const {showCookbook,closeCookbook}=(()=>{
   function layout(){
     finishMotion();
     cookbook.classList.toggle('scroll-mode',single.matches);
+    if(copy&&!copy.hidden)return;
     magnify(false);
     scroll.scrollTop=scroll.scrollLeft=0;
   }
@@ -3177,7 +3387,7 @@ const {showCookbook,closeCookbook}=(()=>{
     if(!atTable)showTable(false);
     if(fromTable)try{history.pushState({rrCookbook:true,rrPage:0},'','#recipe')}catch{}
     table.inert=true;
-    for(const image of all('.oven-ink'))image.loading='eager';
+    for(const image of spread.querySelectorAll('.oven-ink'))if(!single.matches||image.closest('.recipe-method'))image.loading='eager';
     cookbook.hidden=false;
     root.classList.add('reading-recipe');
     layout();
@@ -3196,6 +3406,8 @@ const {showCookbook,closeCookbook}=(()=>{
     played=false;
     cookbook.classList.remove('holding');
     cookbook.hidden=true;
+    resetSharing();
+    setReading(false);
     root.classList.remove('reading-recipe');
     table.inert=false;
     recipeLink.focus({preventScroll:true});

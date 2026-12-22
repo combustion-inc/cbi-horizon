@@ -28,11 +28,11 @@
     <meta name="twitter:image" content="{{ card_url | escape }}">
     <meta name="twitter:image:alt" content="{{ card_alt | escape }}">
     <link rel="icon" type="image/svg+xml" href="{{ 'rr-vignette.svg' | asset_url }}">
+    {{ 'rustler.css' | asset_url | stylesheet_tag }}
     <link rel="preload" as="image" fetchpriority="high"
       imagesizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)"
-      imagesrcset="{{ 'rr-cover-480.webp' | asset_url }} 480w, {{ 'rr-small-cover.webp' | asset_url }} 600w, {{ 'rr-cover-768.webp' | asset_url }} 768w, {{ 'rr-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-cover.webp' | asset_url }} 1350w">
-    <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-engine-table-lit.webp' | asset_url }}">
-    <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-pair-table-lit.webp' | asset_url }}">
+      imagesrcset="{{ 'rr-lp-cover-480.webp' | asset_url }} 480w, {{ 'rr-lp-cover-600.webp' | asset_url }} 600w, {{ 'rr-lp-cover-768.webp' | asset_url }} 768w, {{ 'rr-lp-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-lp-cover-1350.webp' | asset_url }} 1350w">
+    <link rel="preload" as="image" fetchpriority="high" href="{{ 'rr-lp-engine-736.webp' | asset_url }}">
     <style>
       /* Keep the global newsletter lightbox out of the reader. This layout
          is used only on the Rustler page. Leave consent dialogs alone. */
@@ -40,20 +40,19 @@
         display:none!important
       }
       .rr{
-        --rustler-wood:url("{{ 'rr-wood-1200.webp' | asset_url }}");
+        --rustler-wood:url("{{ 'rr-lp-walnut-912.webp' | asset_url }}");
         --rr-back:url("{{ 'rr-behind-1680.webp' | asset_url }}");
         --rr-paper:url("{{ 'rr-volume-1872.webp' | asset_url }}");
         --rr-stock:url("{{ 'rr-volume-small.webp' | asset_url }}");
         --rr-leaf:url("{{ 'rr-leaf-1536.webp' | asset_url }}");
       }
       @media(min-width:1100px),(min-width:650px) and (min-resolution:1.5dppx) and (min-height:500px){
-        .rr{--rustler-wood:url("{{ 'rr-wood-1776.webp' | asset_url }}")}
+        .rr{--rustler-wood:url("{{ 'rr-lp-walnut-1504.webp' | asset_url }}")}
       }
       @media(min-width:1920px),(min-width:1280px) and (min-resolution:1.5dppx){
-        .rr{--rustler-wood:url("{{ 'rr-desk.webp' | asset_url }}")}
+        .rr{--rustler-wood:url("{{ 'rr-lp-walnut-2200.webp' | asset_url }}")}
       }
     </style>
-    {{ 'rustler.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'rustler.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
