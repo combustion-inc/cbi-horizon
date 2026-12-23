@@ -2137,20 +2137,6 @@ body{margin:0}html{background:#19140e}@font-face {
   font-size: 0.84em;
   letter-spacing: 0.05em;
 }
-.rr .ink .print a,
-.rr .credits .ink a {
-  text-decoration-thickness: 1px;
-  text-decoration-color: #834d3370;
-  text-underline-offset: 0.13em;
-}
-.rr .credits .ink a {
-  color: inherit;
-}
-.rr .ink .print a:hover,
-.rr .credits .ink a:hover {
-  color: var(--wine);
-  text-decoration-color: currentColor;
-}
 .rr.single .tall-print .ink .print img,
 .rr.single .portrait-credit .ink .print img {
   max-height: min(124cqw, 67dvh);
@@ -2221,9 +2207,6 @@ body{margin:0}html{background:#19140e}@font-face {
 }
 .rr .gallery-grid figcaption {
   text-shadow: 0 2px 4px #0c0808;
-}
-.rr .credits .ink a {
-  white-space: nowrap;
 }
 .rr .endplate .ink .print img {
   width: auto;
@@ -4281,30 +4264,14 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
  float:left;font-size:4.1em;font-weight:560;line-height:.78;margin:.045em .08em 0 0
 }
 
-/* Keep the interactivity registered to the ink on a printed credit leaf.
-   On the handset the actual type and links flow together. */
 .rr.handset.single :is(#a-saturday-off,#in-the-garden) .transcript p:first-child::first-letter{
  float:left;font-size:4.1em;font-weight:560;line-height:.78;margin:.045em .08em 0 0
-}
-.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .transcript{
- width:100%;height:100%;overflow:visible;clip-path:none;pointer-events:none;
- color:transparent;opacity:1;position:absolute;inset:0
-}
-.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .register *{
- font-size:0;color:transparent;margin:0;padding:0;line-height:0;border:0
-}
-.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .register a{
- position:absolute;display:block;pointer-events:auto;cursor:pointer;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)
-}
-.rr[data-openings]:not(.handset.single) .credits:not(.without-print) .register a:is(:hover,:focus-visible){
- box-shadow:0 1px 0 #713220;outline-color:#713220
 }
 .rr.handset.single .register{text-align:center;margin:.55em auto 0;font:inherit}
 .rr.handset.single .register h3{font:600 1.23em/1.2 var(--type);font-variant:small-caps;letter-spacing:.06em;color:#54271b;margin:0 auto 1.1em}
 .rr.handset.single .register dl,.rr.handset.single .register div{margin:0;padding:0}
 .rr.handset.single .register dt{font:italic 430 .9em/1.12 var(--type);margin:.83em 0 .19em;color:#603723;text-wrap:balance}
 .rr.handset.single .register dd{font:465 1.08em/1.38 var(--type);margin:0 auto;text-wrap:balance}
-.rr.handset.single .register a{color:inherit;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:#61301766}
 .rr[data-openings].handset.single.bound #a-detour .leaf-content{justify-content:safe center}
 .rr.handset.single #a-detour .transcript{margin-block:auto;padding-block:8cqw;line-height:1.32}
 .rr.handset.single #a-detour .transcript p:nth-last-child(2){text-indent:0;margin-top:1.55em}
@@ -5069,21 +5036,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr[data-openings].handset.single #cowboy .lead:after{content:'\a';white-space:pre}
 .rr[data-openings].handset.single #cowboy .transcript em{font-size:1em}
 .rr[data-openings] .dc-cue{display:block;text-indent:0;text-align:center;margin-block:.52lh;text-wrap:balance}
-.rr[data-openings] .dc-slot>.dc-ref{
-  display:inline;font:inherit;line-height:inherit;padding:0;text-indent:0;letter-spacing:inherit;
-  white-space:nowrap;color:#713620;text-decoration:underline;text-underline-offset:.16em;
-  text-decoration-color:#78361d9e;text-decoration-thickness:1px
+.rr[data-openings] .dc-caption{
+ position:absolute;top:var(--dc-bottom);left:7%;width:86%;display:flex;align-items:center;justify-content:center;
+ height:8.15cqw;font:italic 455 3.09cqw/1.12 var(--type);color:#3e2919;text-align:center;text-wrap:balance
 }
-.rr[data-openings] .dc-slot>.dc-ref:is(:hover,:focus-visible){color:var(--wine);text-decoration-color:currentColor}
-.rr[data-openings] .leaf-content>.dc-ref{
-  display:block;position:absolute;z-index:4;cursor:pointer;font-size:0;color:transparent;background:none;
-  left:var(--hot-x);top:var(--hot-y);width:var(--hot-w);height:var(--hot-h)
-}
-.rr[data-openings] .leaf-content>.dc-ref:after{content:'';position:absolute;inset:-3px}
-.rr[data-openings] .leaf-content>.dc-ref:focus-visible{outline:2px solid #782f1b;outline-offset:1px}
-@media(hover:hover){
- .rr[data-openings] .leaf-content>.dc-ref:hover{box-shadow:inset 0 -1px #7d321ace;background:#95521f0b}
-}
+.rr[data-openings].handset.single .dc-caption{height:10.4cqw;font-size:clamp(13px,3.9cqw,19px)}
 .rr .dc-plate{display:contents}
 .rr[data-openings].handset.single .dc-plate{display:block;position:absolute;inset:0;clip-path:var(--dc-photo)}
 .rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen){
@@ -5117,68 +5074,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 @media(prefers-reduced-motion:no-preference){
  .rr[data-openings] .dc-cinema:not(.turn-face) .print-varnish.halftone{transition:opacity .24s ease-out}
-}
-/* The tucked details are small paper enclosures. The light stays on the image. */
-.rr dialog.dc-dialog{
- --dc-rule:#74472368;position:fixed;inset:0;margin:auto;padding:0;border:1px solid #75532e99;
- width:min(94vw,33em);max-width:94vw;max-height:94vh;max-height:94dvh;overflow:auto;
- background:#f1e5cd url('./rr-fibre-840.webp') center/100% auto;background-blend-mode:multiply;
- font:460 clamp(17.5px,1.63vw,23px)/1.28 var(--type);color:#271b11;box-shadow:0 14px 55px #1208019c;
- overscroll-behavior:contain;touch-action:pan-y pinch-zoom
-}
-.rr dialog.dc-dialog::backdrop{background:#100a05ad}
-.rr .dc-paper{padding:.65em 1.1em .9em;background:linear-gradient(104deg,#ece0c648,#fff5de9c 38%,#f1e6cd80)}
-.rr .dc-top{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;margin-bottom:.6em}
-.rr .dc-top h3{font:560 1.22em/1.12 var(--type);padding-inline:1.3em;text-align:center;text-wrap:balance}
-.rr .dc-top form{position:absolute;right:-.45em;top:50%;transform:translateY(-50%);margin:0}
-.rr .dc-dialog .dc-close{font:400 1.6em/1 var(--type);width:44px;height:44px;color:var(--wine)}
-.rr .dc-dialog :is(button,input):focus-visible{outline:2px solid var(--wine);outline-offset:-3px}
-.rr .dc-dialog figure{display:block;width:auto;margin:0}
-.rr .dc-dialog figcaption{font:italic 470 .96em/1.29 var(--type);margin:.65em auto .15em;text-align:center;text-wrap:balance;color:inherit}
-.rr #dc-dolly figcaption{font:460 1em/1.28 var(--type);text-align:left;text-wrap:pretty}
-.rr .dc-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#302418;isolation:isolate}
-.rr .dc-frame img,.rr .dc-frame video{display:block;width:100%;height:auto;max-width:none}
-.rr .dc-frame::after{content:'';inset:0;position:absolute;pointer-events:none;mix-blend-mode:screen;
- background:radial-gradient(ellipse 5% 91% at 1% 49%,#fff2d661,transparent),radial-gradient(ellipse 16% 88% at 0 46%,#fedda749,transparent)}
-.rr .dc-frame:has(video)::after{opacity:.45}
-.rr .dc-ballstudy{aspect-ratio:1.9}
-.rr .dc-ballstudy img{position:absolute;left:-98%;top:-131%;width:268%;height:auto;max-width:none}
-.rr #dc-exit video[aria-busy]{visibility:hidden}
-.rr #dc-exit .dc-again{display:block;min-height:44px;min-width:5em;font:500 max(.9em,17px)/1 var(--type);margin:.55em auto 0;border-block:1px solid var(--dc-rule);color:var(--wine)}
-.rr #dc-shadow{width:min(94vw,26em,calc(100dvh - 10em));min-width:min(94vw,17em)}
-.rr #dc-shadow .dc-top{margin-bottom:.15em}
-.rr .dc-switch,.rr .dc-transport{display:flex;align-items:center;justify-content:space-between;gap:.75em}
-.rr .dc-switch{margin:0 0 .42em;border-top:1px solid var(--dc-rule)}
-.rr :is(.dc-switch,.dc-transport) button{
- font:italic 475 max(.9em,17px)/1.1 var(--type);min-height:44px;color:#513622;padding:.3em 0
-}
-.rr .dc-dialog :is(.dc-switch button,.dc-close,.dc-again){text-align:center}
-.rr .dc-switch button{flex:1;border-bottom:2px solid transparent}
-.rr .dc-switch button[aria-pressed=true]{font-weight:575;color:var(--wine);border-color:currentColor}
-.rr .dc-switch button:hover,.rr .dc-transport button:hover{color:var(--wine)}
-.rr .dc-turn-window{width:100%;aspect-ratio:32/27}
-.rr .dc-turn-window video{position:absolute;inset:0 auto auto 0;width:200%;height:auto;max-width:none;pointer-events:none}
-.rr .dc-relit .dc-turn-window video{left:-100%}
-.rr .dc-transport{margin-top:.16em;border-bottom:1px solid var(--dc-rule)}
-.rr .dc-transport button{width:3.25em;color:var(--wine)}
-.rr .dc-transport input{margin:0 .3em 0 0;display:block;cursor:pointer;min-width:0;flex:1;height:44px;background:none;accent-color:var(--wine);touch-action:none}
-@media(max-width:650px){
- .rr .dc-paper{padding:.46em .76em .8em}
- .rr .dc-top{margin-bottom:.48em}
- .rr .dc-top h3{font-size:1.125em}
- .rr .dc-top form{right:-.53em}
-}
-@media(orientation:landscape) and (max-height:540px){
- .rr #dc-shadow{width:93vw;max-width:35em;max-height:95svh}
- .rr #dc-shadow .dc-paper{padding-block:.12em .45em}
- .rr #dc-shadow .dc-top{margin:0}
- .rr #dc-shadow .dc-top h3{font-size:1.05em}
- .rr #dc-shadow .dc-turn{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;column-gap:.8em}
- .rr #dc-shadow .dc-turn-window{grid-column:1;grid-row:1/4}
- .rr #dc-shadow :is(.dc-switch,.dc-transport,figcaption){grid-column:2;margin:.05em 0}
- .rr #dc-shadow .dc-switch{gap:.3em}
- .rr #dc-shadow :is(.dc-switch button,.dc-transport button,figcaption){font-size:16px}
- .rr #dc-exit,.rr #dc-dolly,.rr #dc-balls{width:min(83vw,26em,122dvh)}
 }
 /* Size to the visible part of a printed film, independent of the full-height
    surface inside it. Use the extra headroom in a tall single-leaf reader. */

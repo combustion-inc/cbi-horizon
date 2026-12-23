@@ -258,6 +258,7 @@ function varnish(host,leaf,kind){
     leaf.style.setProperty('--dc-photo',plateShape([x,y,w,h],verso));
     leaf.style.setProperty('--dc-start',((y-23)*100/1410)+'%');
     leaf.style.setProperty('--dc-height',h+136);
+    leaf.style.setProperty('--dc-bottom',((y+h+6)*100/1410)+'%');
    }
    if(film)for(const [name,v] of Object.entries(plateShape([x,y,w,h],verso,true)))
     film.style.setProperty('--workshop-'+name,v);
@@ -1720,7 +1721,7 @@ position.onclick = (event) => {
   }
   else flip(index,true);
 };
-const idle = () => !root.querySelector(".dc-dialog[open]") && !document.fullscreenElement && !atTable && !zoomingTable && !root.matches('.map-open,.insert-open,.viewing-prints') && !panel && !article && !nav.classList.contains('open') && root.isConnected;
+const idle = () => !document.fullscreenElement && !atTable && !zoomingTable && !root.matches('.map-open,.insert-open,.viewing-prints') && !panel && !article && !nav.classList.contains('open') && root.isConnected;
 window.addEventListener(
   'keydown',
   (e) => {
@@ -1902,7 +1903,6 @@ for(const frame of all('.alternatives')){
  const stack=$('.print-stack');
  for(const [i,image] of all('.print-stack .snapshot').entries())image.dataset.order=String(i);
  stack.onclick=()=>{if(!motion)openPhotos(true)};
- let routeLink;
  const sheet=$('#map'),insert=$('.survey-insert'),flap=$('.flap'),put=$('#putaway'),fold=$('#mapbtn');
  const survey=insert.querySelector('img');
  let jobs=[], token=0;
@@ -1946,126 +1946,9 @@ for(const frame of all('.alternatives')){
       jobs.forEach(job=>job.cancel());jobs=[];
     }
     insert.classList.remove('unfolding');
-    if(!open){setOpen(false);if(!instant)(routeLink?.isConnected&&routeLink.getClientRects().length?routeLink:fold).focus({preventScroll:true});routeLink=null}
+    if(!open){setOpen(false);if(!instant)fold.focus({preventScroll:true})}
  }
  fold.onclick=()=>showMap(true);
- // A word in the phone text and its impression on paper share one native button.
- if($('#dc-turn')&&$('#dc-departure')){
- const notes=all('.dc-slot .dc-ref').map(button=>{
-    const slot=button.parentElement, leaf=slot.closest('section'), body=leaf.firstElementChild;
-    const [x,y,w,h]=button.dataset.box.split(',').map(Number);
-    const verso=leaf.dataset.side==='verso';
-    const area=plateShape([verso?1024-x-w:x,y,w,h],verso,true);
-    for(const [prop,val] of Object.entries(area))if(prop!=='edge')button.style.setProperty('--hot-'+prop,val);
-    button.addEventListener('click',e=>{
-      e.stopPropagation();
-      if(motion)return;
-      if(button.dataset.note==='route'){routeLink=button;showMap(true);return}
-      const dialog=$('#'+button.getAttribute('aria-controls'));
-      if(!dialog || dialog.open)return;
-      pauseFilms();
-      dialog.returnTo=button;
-      dialog.showModal();dialog.scrollTop=0;
-      const img=dialog.querySelector('img[data-src]');
-      if(img&&!img.hasAttribute('src'))img.src=img.dataset.src;
-      if(dialog===exit)lastLines();
-      if(dialog===shadow)compareTurn();
-    },{signal});
-    return ()=>{
-      const live=root.classList.contains('handset')||leaf.classList.contains('without-print');
-      if(live && button.parentElement!==slot)slot.replaceChildren(button);
-      if(!live && button.parentElement===slot){
-        slot.textContent=button.textContent;
-        body.append(button);
-      }
-    };
- });
- const placeNotes=()=>notes.forEach(place=>place());
- const noteLayout=new MutationObserver(placeNotes);
- for(const el of [root,...all('.dc-reading')])noteLayout.observe(el,{attributes:true,attributeFilter:['class']});
- signal.addEventListener('abort',()=>noteLayout.disconnect(),{once:true});
- placeNotes();
- for(const dialog of all('.dc-dialog')){
-   for(const event of ['keydown','wheel','touchstart'])dialog.addEventListener(event,e=>e.stopPropagation(),{signal});
-   dialog.addEventListener('click',e=>{
-     e.stopPropagation();
-     if(e.target===dialog)dialog.close();
-   },{signal});
-   dialog.addEventListener('close',()=>{
-     dialog.querySelector('video')?.pause();
-     dialog.returnTo?.focus({preventScroll:true});
-   },{signal});
-   window.addEventListener('popstate',()=>{if(dialog.open)dialog.close()},{signal});
- }
- const mount=v=>{if(!v.hasAttribute('src'))v.src=v.dataset.src};
- const shadow=$('#dc-shadow'), film=$('#dc-turn'), motionButton=$('#dc-motion'), sliderTime=$('#dc-moment');
- const options=all('#dc-shadow .dc-choice'), fps=24000/1001;
- const relight=button=>{
-   shadow.classList.toggle('dc-relit',button.dataset.mode==='relit');
-   options.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- };
- options.forEach((button,i)=>{
-   button.onclick=()=>relight(button);
-   button.onkeydown=e=>{
-     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-     e.preventDefault();
-     const next=options[1-i];relight(next);next.focus();
-   };
- });
- function positionTurn(){
-    const f=Math.min(110,Math.floor(film.currentTime*fps+.001));
-    sliderTime.value=String(f);
-    sliderTime.setAttribute('aria-valuetext',(f/fps).toFixed(1)+' seconds');
- }
- let frameJob=0;
- function clockTurn(){
-   positionTurn();
-   if(!film.paused && shadow.open)frameJob=requestAnimationFrame(clockTurn);
- }
- const playTurn=()=>film.play().catch(()=>{if(film.paused)motionButton.textContent='Play'});
- film.onplay=()=>{motionButton.textContent='Pause';cancelAnimationFrame(frameJob);clockTurn()};
- film.onpause=()=>{motionButton.textContent='Play';cancelAnimationFrame(frameJob);positionTurn()};
- film.onseeked=positionTurn;
- motionButton.onclick=()=>{if(film.paused)playTurn();else film.pause()};
- sliderTime.oninput=()=>{
-    const value=sliderTime.valueAsNumber;film.pause();
-    film.currentTime=(value+.2)/fps;
-    sliderTime.setAttribute('aria-valuetext',(value/fps).toFixed(1)+' seconds');
- };
- function compareTurn(){
-   relight(options[0]);mount(film);film.muted=true;
-   if(reduce.matches){film.preload='auto';film.currentTime=2.94}
-   else{film.currentTime=0;playTurn()}
- }
- // The last three seconds of the same take hold on the uncovered background.
- const exit=$('#dc-exit'), departure=$('#dc-departure');
- function lastLines(){
-   mount(departure);
-   departure.setAttribute('aria-busy','true');
-   departure.currentTime=42.1;
-   departure.play().catch(()=>{
-     if(exit.open && departure.paused){
-       departure.removeAttribute('aria-busy');departure.controls=true;
-     }
-   });
- }
- const revealDeparture=()=>{
-   if(departure.currentTime>=42 && !departure.seeking)departure.removeAttribute('aria-busy');
- };
- departure.ontimeupdate=departure.onseeked=revealDeparture;
- departure.onended=()=>{departure.controls=false;departure.removeAttribute('aria-busy')};
- $('#dc-exit .dc-again').onclick=lastLines;
- for(const v of [departure,film]){
-   v.onerror=()=>{
-     v.removeAttribute('aria-busy');
-     const retry=v===film?motionButton:$('#dc-exit .dc-again');
-     retry.textContent='Retry';
-     v.removeAttribute('src');
-     if(v===film)motionButton.onclick=()=>{mount(film);playTurn();motionButton.onclick=()=>film.paused?playTurn():film.pause()};
-   };
- }
-
- }
  put.onclick=()=>showMap(false);
  sheet.onclick=()=>{if(!single)showMap(false)};
  window.addEventListener('keydown',e=>{
