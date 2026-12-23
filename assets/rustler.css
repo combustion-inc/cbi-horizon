@@ -5033,7 +5033,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   text-transform:uppercase;font:540 .45em/1.05 var(--type);letter-spacing:.12em;transform:scaleX(1.5625);margin-bottom:.4em
 }
 .rr[data-openings].handset.single #cowboy .lead{letter-spacing:.082em;white-space:nowrap}
-.rr[data-openings].handset.single #cowboy .lead:after{content:'\a';white-space:pre}
+.rr[data-openings].handset.single #cowboy .lead:after{content:none}
 .rr[data-openings].handset.single #cowboy .transcript em{font-size:1em}
 .rr[data-openings] .dc-cue{display:block;text-indent:0;text-align:center;margin-block:.52lh;text-wrap:balance}
 .rr[data-openings] .dc-caption{
@@ -5047,6 +5047,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   left:var(--workshop-x);top:var(--workshop-y);width:var(--workshop-w);height:var(--workshop-h)
 }
 .rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) video{clip-path:var(--workshop-edge)}
+/* Keep the reflection in the mirror ball visible on the still. */
+.rr[data-openings] #two-takes .reshoot-film .play-mark{left:54%}
 .rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) .playline{white-space:normal;text-wrap:balance;text-align:center}
 .rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) :is(.playline,.controls){top:101%}
 .rr[data-openings].handset.single .dc-reading.dc-cinema .transcript{padding-top:6.65cqw;line-height:1.24;margin-inline:6.6% 10%}
@@ -5086,12 +5088,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .rr[data-openings].handset.single #cowboy .transcript{padding-top:8.4cqw}
  .rr[data-openings].handset.single #cowboy .transcript p+p{margin-top:.22lh}
  .rr[data-openings].handset.single #in-the-saddle .transcript{margin-inline:7.3% 10.4%}
- .rr[data-openings].handset.single #the-walk .transcript{padding-top:8.4cqw;margin-inline:11% 8%}
+ .rr[data-openings].handset.single #the-walk .transcript{padding-top:7.5cqw;margin-inline:9% 7.5%;font-size:clamp(16px,min(4.8cqw,2.2svh),22px);line-height:1.26}
  .rr[data-openings].handset.single #smoke-drawing .transcript{
     font-size:clamp(16px,min(4.7cqw,2.11svh),21px);line-height:1.26
  }
  .rr[data-openings].handset.single #two-takes.dc-cinema .transcript{
-    font-size:clamp(15.75px,min(4.64cqw,2.08svh),20px);line-height:1.23
+    margin-inline:6.2% 7.9%;padding-top:5.5cqw;
+    font-size:clamp(15.75px,min(4.6cqw,2.06svh),20px);line-height:1.23
  }
 }
 @media(orientation:portrait) and (min-width:510px){
@@ -5099,9 +5102,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .rr[data-openings].handset.single #cowboy .transcript{
    font-size:clamp(18px,min(4.36cqw,2.63svh),27px)
  }
- .rr[data-openings].handset.single #the-walk .transcript{font-size:clamp(18px,min(4.38cqw,2.7svh),27.5px)}
+ .rr[data-openings].handset.single #the-walk .transcript{font-size:clamp(18px,min(4.26cqw,2.63svh),27px)}
  .rr[data-openings].handset.single #smoke-drawing .transcript{font-size:clamp(18px,min(4cqw,2.42svh),25px)}
- .rr[data-openings].handset.single #two-takes.dc-cinema .transcript{font-size:clamp(17px,min(3.57cqw,2.15svh),22.5px)}
+ .rr[data-openings].handset.single #two-takes.dc-cinema .transcript{font-size:clamp(16.5px,min(3.57cqw,2.15svh),22.5px)}
 }
 
 .rr .advance-print{container-type:size;position:relative}
