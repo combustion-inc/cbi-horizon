@@ -3264,7 +3264,7 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
 }
 .rr.handset.single #riding .plate-window{aspect-ratio:2048/1166}
 .rr.handset.single .plate-window .surface{display:block;position:relative;width:100%;aspect-ratio:2048/2820}
-.rr.handset.single :is(#riding,#in-the-saddle) .transcript p:first-child{
+.rr.handset.single #in-the-saddle .transcript .legend{
  margin:.26em auto 0;max-width:96%;font-size:.89em;line-height:1.13;
  font-style:italic;color:#3a291b;text-align:center;text-wrap:balance;
 }
@@ -4761,7 +4761,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .rr[data-openings].bound .sheets .without-print .surface{height:auto}
 .rr .without-print .transcript p:first-child{margin-top:0}
-.rr #in-the-saddle:is(.without-print,.without-wipe) .transcript p:first-child{display:none}
+.rr #in-the-saddle:is(.without-print,.without-wipe) .dc-hint{display:none}
 .rr .without-print .art-retry{margin:1em auto 2em}
 .rr .without-print .transcript{flex:none}
 .rr.at-table:not(.handling-book) .library{visibility:hidden}
@@ -4895,8 +4895,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr[data-openings].handset.single .canyon-leaf.text-page .transcript p+p,
 .rr[data-openings].handset.single #cowboy .transcript p+p{margin-top:.16lh;text-indent:1.22em}
 .rr[data-openings].handset.single .canyon-leaf:not(.text-page) .transcript p+p+p{margin-top:.30lh}
-.rr[data-openings].handset.single #in-the-saddle .transcript p:first-child{text-wrap:balance;font-weight:445}
-.rr[data-openings].handset.single #cowboy .transcript em,
+.rr[data-openings].handset.single #in-the-saddle .legend{text-wrap:balance;font-weight:445}
+.rr[data-openings].handset.single #cowboy .transcript em{white-space:normal}
 .rr[data-openings].handset.single #cowboy .transcript .together{white-space:nowrap}
 .rr[data-openings].handset.single .kitchen-title .print-varnish{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(100cqw,72.62cqh);height:auto;aspect-ratio:2048/2820}
 @media(orientation:landscape){
@@ -5052,18 +5052,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) .playline{white-space:normal;text-wrap:balance;text-align:center}
 .rr[data-openings] .dc-cinema .reshoot-film:not(:fullscreen) :is(.playline,.controls){top:101%}
 .rr[data-openings].handset.single .dc-reading.dc-cinema .transcript{padding-top:6.65cqw;line-height:1.24;margin-inline:6.6% 10%}
-.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .transcript p:first-child{
+.rr[data-openings].handset.single :is(#riding,#two-takes,#in-the-saddle).dc-reading .transcript:not(.dc-hint) p:first-child{
  margin:0;max-width:none;text-indent:0;font:inherit;color:inherit;text-align:left;text-wrap:pretty
 }
-.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .transcript p+p,
+.rr[data-openings].handset.single :is(#riding,#two-takes,#in-the-saddle).dc-reading .transcript:not(.dc-hint) p+p,
 .rr[data-openings].handset.single #in-the-saddle.dc-reading .transcript p+p+p{margin-top:.22lh;text-indent:1.18em}
-.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .plate-window{
+.rr[data-openings].handset.single :is(#in-the-saddle,#two-takes).dc-reading .plate-window{
  aspect-ratio:1024/var(--dc-height);margin-top:.55lh;width:100%;overflow:clip;
  mask-image:linear-gradient(transparent,#000 5%,#000 99%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent);
  mask-composite:intersect
 }
-.rr[data-openings].handset.single .dc-cinema .plate-window .surface{transform:translateY(calc(0% - var(--dc-start)))}
-.rr[data-openings].handset.single :is(#riding,#two-takes).dc-cinema .printed-leaf.plate-only{
+.rr[data-openings].handset.single :is(.dc-cinema,.dc-compare) .plate-window .surface,
+.rr[data-openings] #in-the-saddle.without-print .plate-window .surface{transform:translateY(calc(0% - var(--dc-start)))}
+.rr[data-openings].handset.single :is(#in-the-saddle,#two-takes).dc-reading .printed-leaf.plate-only{
  position:absolute;left:0;top:var(--dc-start);width:100%;height:auto;
  mask-image:none
 }
@@ -5269,4 +5270,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .rr.reading-recipe .cook-copy li,.rr.reading-recipe .cook-copy table{break-inside:avoid}
  .rr.reading-recipe .cook-copy table{margin-top:1em}
  .rr.reading-recipe .cook-copy th,.rr.reading-recipe .cook-copy td{padding:.24em .25em}
+}
+
+/* Chapter I. Handsets read in the same order as the printed leaves. */
+.rr[data-openings].handset.single #riding.dc-prose .plate-window{display:none}
+.rr[data-openings].handset.single #riding.dc-prose .transcript,
+.rr[data-openings].handset.single #in-the-saddle.dc-compare .transcript:not(.dc-hint){padding-top:6.7cqw;margin-inline:6.6% 9%}
+.rr[data-openings].handset.single #in-the-saddle.dc-compare .plate-window{margin-top:.38lh}
+.rr[data-openings].handset.single #in-the-saddle .dc-hint{padding-top:0;margin-inline:5% 7%}
+.rr[data-openings].handset.single #in-the-saddle .dc-hint .legend{margin-top:.15em}
+.rr[data-openings].handset.single #two-takes.dc-reading .dc-last{padding-top:.45lh}
+.rr[data-openings].handset.single :is(#in-the-saddle,#riding,#two-takes).dc-reading .transcript:not(.dc-hint) p+p{margin-top:.22lh;text-indent:1.18em}
+.rr[data-openings] #two-takes.without-print .dc-last{margin-top:.5lh}
+.rr[data-openings].bound .sheets #in-the-saddle.without-print .plate-window{aspect-ratio:1024/var(--dc-height)}
+
+@media(orientation:portrait){
+ .rr[data-openings].handset.single #cowboy.dc-reading .transcript{
+  font-size:clamp(16px,min(4.54cqw,2.07svh),24px);line-height:1.26;padding-top:6.9cqw
+ }
+ .rr[data-openings].handset.single #cowboy.dc-reading .story-name{margin-bottom:.72em}
+ .rr[data-openings].handset.single #in-the-saddle.dc-reading .transcript{
+  font-size:clamp(16px,min(4.54cqw,2.06svh),23px);line-height:1.245
+ }
+ .rr[data-openings].handset.single #the-walk.dc-reading .transcript{
+  font-size:clamp(16px,min(4.74cqw,2.145svh),24px);line-height:1.26
+ }
+ .rr[data-openings].handset.single #two-takes.dc-reading .transcript{
+  font-size:clamp(16px,min(4.95cqw,2.29svh),24px);line-height:1.28
+ }
 }

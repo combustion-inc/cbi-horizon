@@ -209,9 +209,8 @@ const platesOnly = root.hasAttribute('data-openings');
 const plateOutlines=new Map();
 const halfTone=[87,80,850,464];
 const pictureTrims={
- 'in-the-saddle':[87,88,850,447],
- riding:[98,705,828,466],
- 'two-takes':[121,796,782,413],
+ 'in-the-saddle':[87,777,850,447],
+ 'two-takes':[104,556,816,431],
  'in-the-workshop':[199.5,80,625,1111],
  'a-fire-in-the-egg':[87,80,850,1100],
  'two-sunrises':[87,80,850,840]
@@ -252,12 +251,12 @@ function varnish(host,leaf,kind){
   gloss.style.clipPath=plateShape([x+1,y+1,w-2,h-2],verso);
   // The workshop print moved to the left leaf. Its tall film, unlike
   // the other windows, inherited the old right-hand rectangle.
-  if(leaf.id==='in-the-workshop'||leaf.classList.contains('dc-cinema')){
+  if(leaf.id==='in-the-workshop'||leaf.matches('.dc-cinema,.dc-compare')){
    const film=host.querySelector('.reshoot-film');
-   if(leaf.classList.contains('dc-cinema')){
+   if(leaf.matches('.dc-cinema,.dc-compare')){
     leaf.style.setProperty('--dc-photo',plateShape([x,y,w,h],verso));
     leaf.style.setProperty('--dc-start',((y-23)*100/1410)+'%');
-    leaf.style.setProperty('--dc-height',h+136);
+    leaf.style.setProperty('--dc-height',h+(leaf.classList.contains('dc-compare')?48:136));
     leaf.style.setProperty('--dc-bottom',((y+h+6)*100/1410)+'%');
    }
    if(film)for(const [name,v] of Object.entries(plateShape([x,y,w,h],verso,true)))
@@ -844,7 +843,7 @@ function still(src,priority) {
 // visible nor required to finish a turn. The facing plate retains its origin.
 function wantedArt(image){
   if(!root.classList.contains('handset'))return true;
-  return !image.matches('.title-plate img,.canyon-leaf:not(.kitchen-copy)[data-side="verso"] .printed-leaf,.kitchen-copy.text-page .printed-leaf');
+  return !image.matches('.title-plate img,.dc-prose .printed-leaf,.canyon-leaf:not(.kitchen-copy)[data-side="verso"] .printed-leaf,.kitchen-copy.text-page .printed-leaf');
 }
 function loadPlate(image) {
   const leaf=image.closest('.canyon-leaf');
@@ -997,7 +996,7 @@ function visible(n, announce = true, preserve = false) {
   if (!preserve) for (const idx of list) {
     const el = leaves[idx];
     el.querySelectorAll('.wipe input').forEach((input) => {
-      input.value = '50';
+      input.value = input.closest('#canyon-compare') ? input.defaultValue : '50';
       input.oninput?.();
     });
   }
@@ -1329,7 +1328,7 @@ function animateTurn(before,n,focus) {
     prepareArt(to);
     readingSurface(front).scrollTop=0;
     for (const slider of front.querySelectorAll('.wipe input')) {
-      slider.value='50'; slider.oninput?.();
+      slider.value=slider.closest('#canyon-compare') ? slider.defaultValue : '50'; slider.oninput?.();
     }
     fitPage(front);
   } else visible(n,false);
