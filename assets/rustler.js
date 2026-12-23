@@ -1367,8 +1367,10 @@ function resize() {
   const room = root.getBoundingClientRect();
   const width = room.width || innerWidth;
   const height = Math.min(window.innerHeight, room.height || innerHeight);
-  const leafWidth = Math.min(width * .965, Math.max(0, height - 129) * 1.5521) * .452;
-  const phone = platesOnly && (leafWidth < (width >= 980 && height >= 714 ? 410 : 426) || (height > width && matchMedia('(pointer: coarse)').matches));
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const portraitTablet = touch && width <= 1024 && height > width;
+  const landscapePhone = touch && width <= 1024 && height < 500;
+  const phone = platesOnly && (width < 900 || portraitTablet || landscapePhone);
   root.classList.toggle('handset',phone);
   single = phone;
   for (const i of openings) {
