@@ -209,8 +209,9 @@ const platesOnly = root.hasAttribute('data-openings');
 const plateOutlines=new Map();
 const halfTone=[87,80,850,464];
 const pictureTrims={
+ "a-cup-of-coffee": [96, 78, 832, 468], "two-cooks": [111, 66, 802, 423], "workshop-cut": [188, 73, 648, 1152], "the-missing-pages": [100, 67, 824, 464], "charcoal": [104, 64, 816, 459], "finish-your-chew": [100, 65, 824, 464],
  'in-the-saddle':[87,86,850,447],
- 'two-takes':[104,499,816,431],
+ 'two-takes':[104,542,816,431],
  'in-the-workshop':[199.5,80,625,1111],
  'a-fire-in-the-egg':[87,80,850,1100],
  'two-sunrises':[87,80,850,840]
@@ -726,6 +727,53 @@ function fitOptics(leaf){
  }
 }
 if(platesOnly)fitOptics($('#a-cup-of-coffee'));
+// Each alternate view plays in the same element. Closing the comparison
+// restores the plate, its captions and its original play button.
+const compare=$('#charcoal .other-sun');
+if(compare){
+ const film=compare.closest('.reshoot-film'),movie=film.querySelector('video'),cc=movie.querySelector('track');
+ const panel=document.createElement('dialog');
+ panel.className='suns-view';
+ panel.setAttribute('aria-label','The two match cuts');
+ const line=document.createElement('div');
+ line.innerHTML='<span><i>Barbecue Rustler</i> above <i>Lawrence of Arabia</i></span><button type="button" autofocus>Back to the book</button>';
+ panel.append(line);root.append(panel);
+ const backToPlate=line.querySelector('button'),previous=movie.getAttribute('aria-label'),tracks=cc.getAttribute('src');
+ const ended=movie.onended,fail=movie.onerror;
+ function dismiss(){
+   if(movie.parentElement!==panel)return;
+   movie.pause();
+   movie.controls=false;
+   movie.onended=ended;movie.onerror=fail;
+   cc.src=tracks;
+   movie.setAttribute('aria-label',previous);
+   film.prepend(movie);
+   film.resetFilm();
+   movie.textTracks[0].mode=film.querySelector('.cc').getAttribute('aria-pressed')==='true'?'showing':'disabled';
+   if(panel.open)panel.close();
+   compare.focus({preventScroll:true});
+ }
+ compare.addEventListener('click',ev=>{
+   ev.preventDefault();ev.stopPropagation();
+   quiet();
+   line.querySelector('span').innerHTML='<i>Barbecue Rustler</i> above <i>Lawrence of Arabia</i>';
+   movie.onended=null;movie.onerror=()=>{line.querySelector('span').textContent='The comparison could not load. Close and try again.'};
+   movie.controls=true;
+   cc.src=compare.dataset.cc;
+   movie.src=(navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType)) && compare.dataset.otherCompact ? compare.dataset.otherCompact : compare.dataset.other;
+   movie.setAttribute('aria-label',compare.dataset.label);
+   movie.textTracks[0].mode=film.querySelector('.cc').getAttribute('aria-pressed')==='true'?'showing':'disabled';
+   panel.prepend(movie);panel.showModal();movie.play().catch(()=>{});
+ },{signal});
+ panel.addEventListener('close',dismiss,{signal});
+ panel.addEventListener('click',e=>{if(e.target===panel)dismiss()},{signal});
+ panel.addEventListener('keydown',e=>e.stopPropagation(),{signal});
+ backToPlate.onclick=dismiss;
+ window.addEventListener('hashchange',dismiss,{signal});
+}
+const unfold=$('.unfold-pages');
+if(unfold)unfold.onclick=e=>{e.preventDefault();e.stopPropagation();$('#egg-tab').click()};
+
 
 
 const availablePanels = platesOnly ? ['gallery'] : ['gallery', 'screenplay'];
@@ -771,9 +819,7 @@ const fromHash = () => {
   if (live >= 0) return live;
   if (platesOnly) {
     // Keep bookmarks from the longer Diablo Canyon proof working.
-    const aliases = {'the-walk-to-the-kitchen':'a-jury-of-my-own-choosing', 'two-dollies':'between-takes', 'the-reception':'finish-your-chew',
-      'diablo-canyon':'cowboy', 'diablo-canyon-plate':'in-the-saddle',
-      exteriors:'cowboy', freight:'my-direction', alone:'my-direction', 'on-location':'my-direction'};
+    const aliases = {"a-considerable-apparatus": "a-cup-of-coffee", "a-saturday-afternoon": "meet-mr-stall", "the-optical-bench": "a-cup-of-coffee", "riding-the-light": "a-cup-of-coffee", "in-the-reflection": "a-cup-of-coffee", "under-wraps": "two-cooks", "a-few-more-pages": "cracking-the-egg", "an-hour-of-smoke": "cracking-the-egg", "under-the-hamburgers": "workshop-cut", "in-the-workshop": "workshop-cut", "the-last-take": "workshop-cut", "the-underside": "fitting-the-egg", "a-fire-in-the-egg": "fitting-the-egg", "a-poor-use-of-daylight": "big-green-egg-of-arabia", "how-long-to-hold-it": "big-green-egg-of-arabia", "a-match-in-the-desert": "big-green-egg-of-arabia", "two-sunrises": "charcoal", "a-lone-harmonica": "charcoal", "kitchen-plate": "a-jury-of-my-own-choosing", "three-men": "a-jury-of-my-own-choosing", "between-takes": "finish-your-chew", "the-verdict": "finish-your-chew", "ill-call-it": "a-jury-of-my-own-choosing", "the-gallows": "first-time", "a-saturday-off": "saturday", "the-countdown": "first-time", "over-black": "first-time", "in-the-street": "first-time", "in-good-company": "cast-and-crew", "behind-the-camera": "cast-and-crew", "in-the-garden": "cast-and-crew", "the-afternoon-sun": "cast-and-crew", "three-chairs": "cast-and-crew", "one-more-day": "a-detour", "diablo-canyon": "cowboy", "diablo-canyon-plate": "in-the-saddle", "two-dollies": "finish-your-chew", "the-reception": "finish-your-chew", "freight": "the-walk", "the-walk-to-the-kitchen": "a-jury-of-my-own-choosing", "alone": "the-walk", "exteriors": "cowboy", "my-direction": "the-walk"};
     if (Object.hasOwn(aliases,name)) return Math.max(0,leaves.findIndex(l=>l.id===aliases[name]));
   }
   const id = Object.hasOwn(previousIds,name) ? previousIds[name] : name;
@@ -818,7 +864,7 @@ function pageLabel(n) {
   const list = spreadAt(n),
     first = list[0];
   const label =
-    first === 0 ? (platesOnly ? 'Chapter I' : 'Turn the page') : platesOnly ? 'Chapter ' + leaves[n].dataset.numeral :
+    first === 0 ? (platesOnly ? 'Chapter I' : 'Turn the page') : platesOnly ? (leaves[n].dataset.numeral ? 'Chapter ' + leaves[n].dataset.numeral : leaves[n].dataset.section) :
       single && !joined(n) ? 'Page ' + n : 'Pages ' + first + '–' + (first + 1);
   position.textContent = label;
   position.setAttribute('aria-label', label + (first ? '. Go to contents' : '. Turn the page'));
@@ -2027,6 +2073,7 @@ for(const frame of all('.alternatives')){
  let fromTable=false;
  const close=$('.fold-away'), enlarge=$('.enlarge'), other=$('.other-half');
  const page=$('#the-missing-pages'),stack=tab.querySelector('.slip-stack');
+ const keepOnLeaf=page.classList.contains('five-leaf');
  // Only the exposed strip is a button once the sheet is stowed.
  const under=stack.cloneNode(true);
  under.querySelector('img').remove();
@@ -2236,7 +2283,7 @@ for(const frame of all('.alternatives')){
      zoom=false;render();
      await unfold(true);
      if(id!==action)return;
-     if(!fromTable)await tuck();
+     if(!fromTable && !keepOnLeaf)await tuck();
      if(id!==action)return;
    }
    folder.hidden=true;
@@ -2251,11 +2298,11 @@ for(const frame of all('.alternatives')){
      table.inert=false;
    }else{
      volume.inert=false;
-     if(focus)root.classList.add('stowed');
+     if(focus && !keepOnLeaf)root.classList.add('stowed');
    }
    root.classList.remove('insert-open');
    closing=false;
-   if(focus)(fromTable?deskCopy:pocket).focus({preventScroll:true});
+   if(focus)(fromTable?deskCopy:keepOnLeaf?tab:pocket).focus({preventScroll:true});
    fromTable=false;
  }
  const dismiss=()=>{
@@ -2311,7 +2358,7 @@ for(const frame of all('.alternatives')){
    if(!folder.hidden){
      const changing=!!flight;
      if(changing){++action;clearFlight()}
-     if(closing){if(!fromTable)root.classList.add('stowed');hide(false);return}
+     if(closing){if(!fromTable && !keepOnLeaf)root.classList.add('stowed');hide(false);return}
      zoom=false;render();
      if(changing)close.focus({preventScroll:true});
    }
