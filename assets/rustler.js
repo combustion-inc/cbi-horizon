@@ -209,8 +209,8 @@ const platesOnly = root.hasAttribute('data-openings');
 const plateOutlines=new Map();
 const halfTone=[87,80,850,464];
 const pictureTrims={
- 'in-the-saddle':[87,777,850,447],
- 'two-takes':[104,556,816,431],
+ 'in-the-saddle':[87,86,850,447],
+ 'two-takes':[104,499,816,431],
  'in-the-workshop':[199.5,80,625,1111],
  'a-fire-in-the-egg':[87,80,850,1100],
  'two-sunrises':[87,80,850,840]
@@ -1547,6 +1547,33 @@ function fitLeaf(page,view){
  const set=n=>view.style.setProperty('--leaf-scale',n);
  const fits=()=>view.scrollHeight<=view.clientHeight && view.scrollWidth<=view.clientWidth;
  view.style.removeProperty('--leaf-scale');
+ if(page.classList.contains('dc-reading')){
+   const measure=(size,leading)=>{
+     view.style.setProperty('--dc-type',size.toFixed(2)+'px');
+     view.style.setProperty('--dc-line',leading.toFixed(3));
+     return fits()
+   };
+   const width=page.clientWidth, height=page.clientHeight;
+   const regular=Math.min(width*.05,Math.sqrt(width*height)*.0355);
+   let lo=regular*.83,hi=regular*(page.id==='in-the-saddle'?(height>1.7*width?1.09:1.075):1.05);
+   let type=hi;
+   if(!measure(hi,1.245)){
+     for(let i=0;i<6;i++){
+       const trial=(lo+hi)*.5;
+       if(measure(trial,1.245))lo=trial;else hi=trial;
+     }
+     type=lo;
+     measure(type,1.245);
+   }
+   const main=view.querySelector('.transcript:not(.dc-hint)');
+   const last=view.querySelector('.dc-last')||main;
+   const folio=view.querySelector('.phone-number');
+   if(main&&folio){
+     const spare=folio.getBoundingClientRect().top-last.getBoundingClientRect().bottom;
+     const base=main.offsetHeight+(last===main?0:last.offsetHeight);
+     if(base>1&&spare>2&&!measure(type,Math.min(height>1.7*width?1.38:1.325,1.245+1.18*(spare-1)/base)))measure(type,1.245);
+   }
+ }
  if(fits())return;
  let low=32,high=100;
  while(high-low>1){
@@ -1575,7 +1602,7 @@ function watchPages(list) {
     const el = leaves[n];
     fitPage(el);
     fitObserver.observe(el.firstElementChild);
-    const prose=el.querySelector('.transcript');
+    const prose=el.querySelector('.transcript:not(.dc-hint)');
     if(prose)fitObserver.observe(prose);
   }
 }

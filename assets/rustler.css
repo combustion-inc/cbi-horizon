@@ -5467,3 +5467,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --leaf-image-height:min(137.695cqw,99cqh,128cqh - 73px)
  }
 }
+
+.rr[data-openings].handset.single.bound .sheets > #in-the-saddle.dc-compare .plate-window{
+  width:100%;flex:none;min-height:0;aspect-ratio:1024/var(--dc-height);margin:4.4cqw auto 0
+}
+.rr[data-openings].handset.single.bound .sheets > #in-the-saddle.dc-compare .plate-window .surface{
+  width:100%;height:auto;aspect-ratio:1024/1410
+}
+.rr[data-openings].handset.single.bound .sheets > #in-the-saddle.dc-compare .dc-hint{
+  padding:0;margin:0 6.2% 0 5.8%
+}
+.rr[data-openings].handset.single.bound .sheets > #in-the-saddle.dc-compare .dc-hint p.legend{
+  font-size:clamp(12px,3.6cqw,21px);font-style:italic;margin:0 auto;max-width:100%;line-height:1.15;text-align:center;text-wrap:balance
+}
+.rr[data-openings].handset.single.bound .sheets > #in-the-saddle.dc-compare .transcript:not(.dc-hint){
+  padding-top:3.2cqw;margin-inline:6.3% 8.1%
+}
+.rr[data-openings].handset.single.bound .sheets > :is(#cowboy,#in-the-saddle,#the-walk,#riding,#smoke-drawing,#two-takes).dc-reading .transcript:not(.dc-hint){
+  font-size:var(--dc-type,4.3cqw);line-height:var(--dc-line,1.245)
+}
+.rr[data-openings].handset.single.bound .sheets > :is(#cowboy,#in-the-saddle,#the-walk,#riding,#smoke-drawing,#two-takes).dc-reading .transcript p[data-copy]{
+  text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;margin:0;text-indent:0
+}
+.rr[data-openings].handset.single.bound .sheets > :is(#cowboy,#in-the-saddle,#the-walk,#riding,#smoke-drawing,#two-takes).dc-reading .transcript p[data-copy]+p[data-copy]{
+  text-indent:1.18em;margin-top:.215lh
+}
+.rr[data-openings] #in-the-saddle #canyon-compare input{height:calc(100% + 1px)}
+.rr[data-openings].handset.single.bound .sheets > #in-the-saddle.dc-compare .dc-hint p.legend{padding-top:.28em}
