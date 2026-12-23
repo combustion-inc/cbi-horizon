@@ -5299,3 +5299,171 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font-size:clamp(16px,min(4.95cqw,2.29svh),24px);line-height:1.28
  }
 }
+
+/* One printed impression inside the moving wipe, one live caption below it.
+   The same curved trim that holds the varnish now clips the small print. */
+.rr[data-openings].handset.single #in-the-saddle.dc-compare .dc-hint .legend{
+ margin:.12em auto 0;text-indent:0;line-height:1.14
+}
+.rr[data-openings].handset.single #the-missing-pages #egg-tab{
+ align-self:center;width:min(55%,225px);margin:1.15em auto .65em;--lean:-5deg
+}
+.rr[data-openings].handset.single .rr-follow.on-paper svg{width:100%;margin-inline:auto}
+/* Allow for the visible address and tool bars on a phone. Keep page turning,
+   the gallery and the map within reach, and keep scrolling on very short screens. */
+@media (orientation:portrait) and (max-width:509px), (orientation:landscape) and (max-height:820px){
+ .rr[data-openings].handset.single.bound{
+  --top:calc(44px + env(safe-area-inset-top,0px));
+  --bottom:calc(53px + env(safe-area-inset-bottom,0px))
+ }
+ .rr[data-openings].handset.single.bound .camera .keepsake{--pull:44px}
+ .rr[data-openings].handset.single.bound .sheets > .canyon-leaf .leaf-content{
+  --fore:4%;--inside:6%;
+  mask-image:linear-gradient(transparent 1.5%,black 3.25%,black 97.25%,transparent 98.7%);
+  font-size:clamp(15.5px,min(4.17vw,2.31svh),20px)
+ }
+ .rr[data-openings].handset.single.bound .sheets .canyon-leaf .phone-number{
+  font-size:clamp(13.5px,3.55cqw,16px);line-height:1.04;
+  padding-block:.31em max(2.86dvh,4.3cqw)
+ }
+ .rr[data-openings].handset.single.bound .canyon-leaf .transcript p:not([class]){
+  text-wrap:wrap;text-align:justify;text-align-last:left;
+  -webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 3 3
+ }
+ .rr[data-openings].handset.single.bound .sheets .canyon-leaf.dc-reading .transcript:not(.dc-hint) p:not([class]){
+  text-wrap:wrap;text-align:justify;text-align-last:left
+ }
+ .rr[data-openings].handset.single #cowboy.dc-reading .transcript{
+  padding-top:5.7cqw;margin-inline:7.4% 5.8%;
+  font-size:clamp(15.5px,min(4.44cqw,2.24svh),21px);line-height:1.24
+ }
+ .rr[data-openings].handset.single #cowboy.dc-reading .story-name{margin-block:.06em .52em}
+ .rr[data-openings].handset.single #cowboy.dc-reading .transcript em{white-space:normal}
+ .rr[data-openings].handset.single #in-the-saddle.dc-reading .transcript:not(.dc-hint){
+  padding-top:6.1cqw;margin-inline:6.3% 8.1%;
+  font-size:clamp(15.5px,min(4.4cqw,2.27svh),20px);line-height:1.225
+ }
+ .rr[data-openings].handset.single #in-the-saddle.dc-reading .plate-window{
+  flex-shrink:1;min-height:clamp(35cqw,28%,47cqw);width:100%;margin:.38lh auto 0;contain:size
+ }
+ .rr[data-openings].handset.single #the-walk.dc-reading .transcript{
+  padding-top:6.25cqw;margin-inline:8.5% 6.35%;
+  font-size:clamp(15.5px,min(4.5cqw,2.29svh),22px);line-height:1.24
+ }
+ .rr[data-openings].handset.single .kitchen-copy.text-page .transcript{padding-top:6cqw}
+ .rr[data-openings].handset.single .kitchen-copy .transcript p+p:not(.legend){margin-top:.22lh}
+/* Fit the photograph into the space between the last line and the caption.
+   Size the whole surface, so the image, wipe handle and gloss stay registered. */
+ .rr[data-openings].handset.single.bound :is(#in-the-saddle,#riding,#two-takes).dc-reading .transcript:not(.dc-hint) p:first-child{
+  text-wrap:wrap;text-align:justify
+ }
+ .rr[data-openings].handset.single #in-the-saddle.dc-reading .plate-window .surface{
+   width:auto;height:calc(141000% / var(--dc-height));margin-inline:auto
+ }
+ .rr[data-openings].handset.single .kitchen-copy:is(.film-page,.multi-page,.single-photo):not(:where(#in-the-workshop,#a-fire-in-the-egg)) .plate-window{
+   flex-shrink:1;min-height:clamp(45cqw,34%,54cqw);contain:size
+ }
+ .rr[data-openings].handset.single .kitchen-copy.single-photo .plate-window{--window-depth:1144}
+ .rr[data-openings].handset.single #two-sunrises .plate-window{--window-depth:2064;min-height:clamp(56cqw,46%,93cqw)}
+ .rr[data-openings].handset.single .kitchen-copy:is(.film-page,.multi-page,.single-photo):not(:where(#in-the-workshop,#a-fire-in-the-egg)) .plate-window .surface{
+  width:auto;height:calc(282000% / var(--window-depth,1320));margin-inline:auto
+ }
+ .rr[data-openings].handset.single.bound #in-the-saddle .dc-hint p.legend{
+  font-size:clamp(13px,3.56cqw,16px);max-width:100%
+ }
+ .rr[data-openings].handset.single #one-more-day .transcript{
+  line-height:1.19;padding-top:5.6cqw;margin-inline:5.9% 7.9%
+ }
+ .rr[data-openings].handset.single #one-more-day .transcript p+p{margin-top:.12lh}
+ .rr[data-openings].handset.single #a-cup-of-coffee .rr-follow.on-paper{
+   width:clamp(74%,calc(100svh - 100cqw),100%);padding:0;margin-top:.32em
+ }
+ .rr[data-openings].handset.single.bound .kitchen-copy:is(.film-page,.multi-page,.single-photo) .plate-window .surface{
+  mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent)
+ }
+ /* Give the folded insert its own space at the right of the invitation. */
+ .rr[data-openings].handset.bound.single .sheets > #the-missing-pages .leaf-content{
+  display:grid;grid-template-columns:60% 40%;grid-template-rows:minmax(45cqw,57cqw) repeat(4,auto) minmax(min-content,1fr);
+  align-content:start;align-items:start
+ }
+ .rr[data-openings].handset.single #the-missing-pages .plate-window{
+  grid-column:1/-1;grid-row:1;margin:0 auto;height:100%;width:min(95%,88.44cqw);min-height:0;aspect-ratio:auto
+ }
+ .rr[data-openings].handset.single #the-missing-pages .transcript{display:contents}
+ .rr[data-openings].handset.single #the-missing-pages .transcript p{grid-column:1/-1;margin-inline:6% 8.5%;line-height:1.21}
+ .rr[data-openings].handset.single.bound #the-missing-pages .transcript p:last-child{
+  grid-column:1;grid-row:5;margin-inline:10% 2%;text-align:left;text-indent:0;margin-top:.5lh
+ }
+ .rr[data-openings].handset.single #the-missing-pages #egg-tab{
+  grid-column:2;grid-row:5;align-self:center;width:74%;margin:.55lh 0 0 6%
+ }
+ .rr[data-openings].handset.single #the-missing-pages .phone-number{grid-column:1/-1;grid-row:6;align-self:end}
+}
+@media (orientation:portrait) and (max-width:384px){
+ .rr[data-openings].handset.single.bound .sheets > .canyon-leaf .leaf-content{
+  font-size:clamp(15px,min(4.32vw,2.30svh),16.5px)
+ }
+ .rr[data-openings].handset.single.bound :is(#cowboy,#in-the-saddle,#the-walk).dc-reading .transcript:not(.dc-hint){
+  font-size:clamp(15px,min(4.45cqw,2.29svh),16.5px);line-height:1.215
+ }
+}
+
+/* The leaf can be smaller than the device screen when browser bars are up.
+   Keep the paper's proportions even when the phone is turned sideways. */
+.rr[data-openings].handset.single.bound .camera{
+ width:min(98vw,640px,calc((100dvh - var(--top) - var(--bottom) - 6px) * .835))
+}
+.rr[data-openings].handset.single.bound .sheets > .canyon-leaf:not(.without-print) .leaf-content{
+ zoom:var(--leaf-scale,1)
+}
+@media (orientation:landscape) and (max-height:550px){
+ .rr[data-openings].handset.single.bound .camera .keepsake{width:21%;left:-22%;--pull:12px}
+ .rr[data-openings].handset.single.bound .camera .print-stack{left:auto;right:-22%}
+}
+/* Size the two portrait plates against the height left for the illustration,
+   with the controls and caption still on the sheet. */
+.rr[data-openings].handset.single #a-jury-of-my-own-choosing .printed-leaf{
+ inset:0;transform:none;margin:auto;width:min(100cqw,72.42cqh)
+}
+.rr[data-openings].handset.single.bound .sheets > :is(#in-the-workshop,#a-fire-in-the-egg) .leaf-content{
+ container-type:size
+}
+.rr[data-openings].handset.single #in-the-workshop .plate-window{
+ width:min(95%,calc((100cqh - 3cqw - 3.1em) * .7613));margin-inline:auto
+}
+.rr[data-openings].handset.single #a-fire-in-the-egg .plate-window{
+ width:min(95%,calc((100cqh - 3cqw - 5.6em) * .8376));margin-inline:auto
+}
+
+/* In a shallow landscape window put the controls on the spare wood beside
+   the book so the page can use nearly the entire height. */
+@media (orientation:landscape) and (max-height:550px) and (min-aspect-ratio:17/10){
+ .rr[data-openings].handset.single.bound{
+   --top:0px;--bottom:0px;--edge:calc((100vw - (100dvh - 10px) * .80) / 2)
+ }
+ .rr[data-openings].handset.single.bound .camera{
+   height:calc(100dvh - 12px);width:calc((100dvh - 12px) * .8)
+ }
+ .rr[data-openings].handset.single.bound .rr-top{height:44px;gap:1.6vw;font-size:clamp(13px,2.14vw,17px);padding-inline:1.6vw}
+ .rr[data-openings].handset.single.bound .rr-top .rr-logo{display:none}
+ .rr[data-openings].handset.single.bound .stepper{
+  position:absolute;left:0;right:auto;transform:none;height:54px;width:100%;bottom:env(safe-area-inset-bottom,0px);padding:0 0 8px;justify-content:space-between;align-items:center
+ }
+ .rr[data-openings].handset.single.bound .stepper :is(button.back,button.forward){
+  width:var(--edge);min-height:44px;position:static;inset:auto
+ }
+ .rr[data-openings].handset.single.bound .stepper .position{
+   position:absolute;right:0;top:-35px;width:var(--edge)
+ }
+ .rr[data-openings].handset.single.bound .camera :is(#mapbtn,.print-stack){
+   width:clamp(78px,16vw,130px);bottom:42%;--pull:0px
+ }
+ .rr[data-openings].handset.single.bound .camera #mapbtn{left:calc(0px - var(--edge) * .5 - clamp(39px,8vw,65px))}
+ .rr[data-openings].handset.single.bound .camera .print-stack{left:auto;right:calc(0px - var(--edge) * .5 - clamp(39px,8vw,65px))}
+ .rr[data-openings].handset.single.bound .camera #egg-saved{left:calc(0px - var(--edge) * .5);top:auto;bottom:26%;width:min(145px,18vw)}
+}
+@media (orientation:landscape) and (max-height:525px){
+ .rr[data-openings].handset.single .kitchen-title[data-side=recto]:not(.coda,.without-print) .leaf-content{
+  --leaf-image-height:min(137.695cqw,99cqh,128cqh - 73px)
+ }
+}

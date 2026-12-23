@@ -1491,11 +1491,15 @@ if (sceneSelect) sceneSelect.onchange = () => {
 };
 const initialPanel = availablePanels.includes(query.get('rr_view')) ? query.get('rr_view') : '';
 const desk = $('.library');
-const fitObserver = new ResizeObserver(entries => {
-  for (const {target} of entries) {
-    const page = target.closest('section');
-    if (page?.classList.contains('show')) fitPage(page);
-  }
+// Scale changes affect the observed box. Coalesce them outside the
+// ResizeObserver delivery to avoid a second layout notification in WebKit.
+let pendingFit=0;
+const fitObserver=new ResizeObserver(()=>{
+ if(pendingFit)return;
+ pendingFit=requestAnimationFrame(()=>{
+   pendingFit=0;
+   if(!signal.aborted)for(const page of leaves)if(page.classList.contains('show'))fitPage(page);
+ });
 });
 function readingSurface(page) {
   return (root.classList.contains('handset') || page.classList.contains('without-print')) && page.classList.contains('canyon-leaf') ? page.firstElementChild : page;
@@ -1531,8 +1535,30 @@ more.onclick=()=>{
 for(const leaf of leaves.filter(el=>el.classList.contains('canyon-leaf'))){
   leaf.querySelector('.leaf-content').addEventListener('scroll',()=>fitPage(leaf),{passive:true,signal});
 }
+// Fit the whole leaf, including its folio, into the space the browser has left.
+// The photograph can yield a little room first. Only a still-crowded page
+// needs a smaller scale. Keep the controls outside this calculation.
+const fittedLeaves=new WeakMap();
+function fitLeaf(page,view){
+ if(view===page || !single || !root.classList.contains('handset') || !page.clientHeight || page.classList.contains('without-print'))return;
+ const key=[page.clientWidth,page.clientHeight,innerWidth,innerHeight,document.fonts.status].join('/');
+ if(fittedLeaves.get(page)===key && view.scrollHeight<=view.clientHeight)return;
+ fittedLeaves.set(page,key);
+ const set=n=>view.style.setProperty('--leaf-scale',n);
+ const fits=()=>view.scrollHeight<=view.clientHeight && view.scrollWidth<=view.clientWidth;
+ view.style.removeProperty('--leaf-scale');
+ if(fits())return;
+ let low=32,high=100;
+ while(high-low>1){
+   const mid=(low+high)>>1;
+   set(mid/100);
+   if(fits())low=mid;else high=mid;
+ }
+ set(low/100);
+}
 function fitPage(page) {
   const view=readingSurface(page);
+  fitLeaf(page,view);
   const overflow=(single||page.classList.contains('without-print')) && current>=2 && view.scrollHeight>view.clientHeight+3;
   page.classList.toggle('scrollable',overflow);
   const needsScroll=!!remainingView();
