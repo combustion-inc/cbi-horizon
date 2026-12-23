@@ -1601,7 +1601,10 @@ function fitLeaf(page,view){
    };
    const width=page.clientWidth, height=page.clientHeight;
    const regular=Math.min(width*.05,Math.sqrt(width*height)*.0355);
-   let lo=regular*.83,hi=regular*(page.id==='in-the-saddle'?(height>1.7*width?1.09:1.075):1.05);
+   // Let a short column use the space above the folio. Keep a common
+   // ceiling by width and leave standalone illustrations at their own scale.
+   const textPage=view.querySelector('.transcript p[data-copy]') && page.id!=='first-time';
+   let lo=regular*.83,hi=textPage?Math.min(width*.054,regular*1.15):regular*1.05;
    let type=hi;
    if(!measure(hi,1.245)){
      for(let i=0;i<6;i++){
@@ -1617,7 +1620,18 @@ function fitLeaf(page,view){
    if(main&&folio){
      const spare=folio.getBoundingClientRect().top-last.getBoundingClientRect().bottom;
      const base=main.offsetHeight+(last===main?0:last.offsetHeight);
-     if(base>1&&spare>2&&!measure(type,Math.min(height>1.7*width?1.38:1.325,1.245+1.18*(spare-1)/base)))measure(type,1.245);
+     if(base>1&&spare>2){
+       // A larger drop cap can change the wraps. If that happens, keep the
+       // best line height that still fits, including the page number.
+       let line=1.245, top=Math.min(height>1.7*width?1.38:1.34,line+1.18*(spare-1)/base);
+       if(!measure(type,top)){
+         for(let i=0;i<5 && top-line>.003;i++){
+           const mid=(line+top)/2;
+           if(measure(type,mid))line=mid;else top=mid;
+         }
+         measure(type,line);
+       }
+     }
    }
  }
  if(fits())return;

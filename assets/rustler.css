@@ -5605,3 +5605,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr .suns-view[open]{height:fit-content;max-height:97dvh;overflow:auto}
 .rr .suns-view>video{flex:none}
 .rr .suns-view[open]>div{flex:none}
+
+/* Keep the diagram and its explanation together as the page gets taller. */
+.rr[data-openings].handset.single.bound .sheets > #a-cup-of-coffee.five-leaf .transcript{
+ display:flex;flex-direction:column;flex:1 0 auto;justify-content:space-evenly
+}
+.rr[data-openings].handset.single.bound #a-cup-of-coffee.five-leaf .transcript > *{flex:none}
