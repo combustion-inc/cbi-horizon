@@ -28,6 +28,9 @@
     <meta name="twitter:image" content="{{ card_url | escape }}">
     <meta name="twitter:image:alt" content="{{ card_alt | escape }}">
     <link rel="icon" type="image/svg+xml" href="{{ 'rr-vignette.svg' | asset_url }}">
+    {% assign rr_assets = 'rustler.css' | asset_url | split: 'rustler.css' | first %}
+    <link rel="preload" href="{{ rr_assets }}rr-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ rr_assets }}rr-garamond-i.woff2" as="font" type="font/woff2" crossorigin>
     {{ 'rustler.css' | asset_url | stylesheet_tag }}
     <link rel="preload" as="image" fetchpriority="high"
       imagesizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)"

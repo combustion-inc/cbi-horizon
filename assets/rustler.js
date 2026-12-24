@@ -25,12 +25,6 @@ window.addEventListener('load', () => {
     root.addEventListener('click', (e) => {
       if (!e.target.closest('.rr-menu')) openMenu(false);
     });
-    root.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) {
-        openMenu(false);
-        menu.focus();
-      }
-    });
     root.addEventListener('focusout', (e) => {
       if (!e.relatedTarget?.closest?.('.rr-top')) openMenu(false);
     });
@@ -60,6 +54,14 @@ window.addEventListener('load', () => {
     }
 const handlers = new AbortController(),
   signal = handlers.signal;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        e.preventDefault();e.stopPropagation();
+        openMenu(false);
+        menu.focus({preventScroll:true});
+      }
+    },{capture:true,signal});
+
 
 // An unplayed film is the print on its leaf. Return to it before moving the binding.
 function pauseFilms(){
@@ -77,6 +79,7 @@ for (const film of all('.reshoot-film')) {
     seek.style.setProperty('--progress',100*v.currentTime/seek.max+'%');
     const seconds=Math.floor(v.currentTime);
     q('time').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    seek.setAttribute('aria-valuetext',q('time').textContent);
   };
   function ready(){
     film.classList.remove('waiting');film.removeAttribute('aria-busy');
@@ -84,9 +87,16 @@ for (const film of all('.reshoot-film')) {
   // The waiting state hides the video. A hidden WebKit element may
   // suppress frame callbacks, including after a pause and a seek.
   v.onplaying=ready;
+  v.addEventListener('loadeddata',()=>{if(v.paused)ready()},{signal});
+  function filmWarning(show){
+    const retry=q('.warning');
+    retry.hidden=!show;
+    q('.controls').inert=q('.pause').inert=show;
+    if(show && (film.contains(document.activeElement) || document.activeElement===document.body))retry.focus({preventScroll:true});
+  }
   const fail=e=>{
     if(e?.name==='AbortError'||!film.classList.contains('active'))return;
-    ready();q('.warning').hidden=false;
+    ready();filmWarning(true);
   };
   const play=async()=>{
     // Return any previous film to its print,
@@ -94,17 +104,20 @@ for (const film of all('.reshoot-film')) {
     for(const other of all('.reshoot-film.active,.reshoot-film[aria-busy]')){
       if(other!==film)other.resetFilm();
     }
-    q('.warning').hidden=true;
+    const fromRetry=document.activeElement===q('.warning');
+    filmWarning(false);
     if(!v.hasAttribute('src')) {
-      // Short, inline breakdowns start faster using a progressive Shopify MP4.
-      const lowData=navigator.connection?.saveData || ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
-      // One printed leaf at phone width. Shopify's 852px copy covers even
-      // a 3x screen here and keeps range requests small on long seeks.
-      const smallRide = film.closest('#riding-the-light') && v.getBoundingClientRect().width <= 284;
-      v.src = (lowData || smallRide) && v.dataset.compact ? v.dataset.compact : v.dataset.filmSrc;
+      const connection=navigator.connection;
+      const limited=connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType||'') ||
+        (connection?.downlink>0 && connection.downlink<3);
+      const small=film.getBoundingClientRect().width<=470;
+      const adaptive=v.dataset.hls && v.canPlayType('application/vnd.apple.mpegurl');
+      v.src=limited && v.dataset.compact ? v.dataset.compact :
+        (small && adaptive ? v.dataset.hls : small && v.dataset.compact ? v.dataset.compact : v.dataset.filmSrc);
     }
     film.classList.add('active','waiting');
     film.setAttribute('aria-busy','true');
+    if(fromRetry)q('.toggle').focus({preventScroll:true});
     try{await v.play()}catch(e){
       if(e.name==='NotAllowedError'){
         film.resetFilm();
@@ -116,7 +129,7 @@ for (const film of all('.reshoot-film')) {
     v.pause();
     if(document.fullscreenElement===film)document.exitFullscreen().catch(()=>{});
     if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen?.();
-    q('.warning').hidden=true;
+    filmWarning(false);
     film.classList.remove('active','playing');
     ready();
     if(v.hasAttribute('src')){v.removeAttribute('src');v.load();}
@@ -124,9 +137,8 @@ for (const film of all('.reshoot-film')) {
   };
   q('.warning').onclick=()=>{v.src=v.canPlayType('application/vnd.apple.mpegurl') && v.dataset.hls && v.src!==v.dataset.hls ? v.dataset.hls : v.dataset.filmSrc;v.load();play()};
   q('.start').onclick=e=>{
-    play().then(()=>{
-      if(e.detail===0&&film.classList.contains('active'))q('.toggle').focus({preventScroll:true});
-    });
+    play();
+    if(!e.detail && film.classList.contains('active') && q('.warning').hidden)q('.toggle').focus({preventScroll:true});
   };
   q('.toggle').onclick=q('.pause').onclick=()=>v.paused?play():v.pause();
   wide.hidden=!film.requestFullscreen&&!v.webkitEnterFullscreen;
@@ -137,10 +149,18 @@ for (const film of all('.reshoot-film')) {
   };
   document.addEventListener('fullscreenchange',()=>wide.setAttribute('aria-label',document.fullscreenElement===film?'Exit full screen':'Full screen'),{signal});
   seek.oninput=()=>{v.currentTime=Number(seek.value);sync()};
+  seek.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    if(v.readyState<1 || !isFinite(v.duration))return;
+    v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(e.key==='ArrowRight'?1:-1)));
+    sync();
+  },{signal});
   v.ontimeupdate=sync;
   v.onloadedmetadata=()=>{if(isFinite(v.duration))seek.max=v.duration;sync()};
   v.onerror=fail;
   v.onplay=v.onpause=()=>{
+    if(v.paused)ready();
     film.classList.toggle('playing',!v.paused);
     q('.toggle').setAttribute('aria-label',v.paused?'Play':'Pause');
     q('.pause').setAttribute('aria-label',v.paused?'Resume film':'Pause film');
@@ -211,11 +231,11 @@ const pictureTrims={
  'a-fire-in-the-egg':[87,80,850,1100],
  'two-sunrises':[87,80,850,840]
 };
-function plateShape([x,y,w,h],verso,film=false){
- const key=[x,y,w,h,verso,film].join('/');
+function plateShape([x,y,w,h],verso,film=false,zoom=1,bleed=film?-.0004:.0007){
+ const key=[x,y,w,h,verso,film,zoom,bleed].join('/');
  if(plateOutlines.has(key))return plateOutlines.get(key);
  const x0=x/1024,y0=y/1410,x1=(x+w)/1024,y1=(y+h)/1410;
- const edges=[[],[]],bleed=film?-.0004:.0007;
+ const edges=[[],[]];
  function sheetU(d){return d+.030*(1-Math.exp(-d/.074))*(1-d)**2-.006*Math.sin(2*Math.PI*d)}
  for(let i=0;i<=28;i++){
   const u=x0+bleed+(x1-x0-2*bleed)*i/28;let l=0,r=1;
@@ -232,7 +252,9 @@ function plateShape([x,y,w,h],verso,film=false){
  const values=i=>pts.map(q=>q[i]);
  const xMin=film?Math.min(...values(0)):0,yMin=film?Math.min(...values(1)):0;
  const width=film?Math.max(...values(0))-xMin:1,height=film?Math.max(...values(1))-yMin:1;
- const clip='polygon('+pts.map(([u,v])=>pc((u-xMin)/width)+' '+pc((v-yMin)/height)).join(',')+')';
+ // Undo the video zoom in the mask so the edges stay on the original print.
+ const within=q=>pc(.5+(q-.5)/zoom);
+ const clip='polygon('+pts.map(([u,v])=>within((u-xMin)/width)+' '+within((v-yMin)/height)).join(',')+')';
  const outline=film?{x:pc(xMin),y:pc(yMin),w:pc(width),h:pc(height),edge:clip}:clip;
  plateOutlines.set(key,outline);
  return outline;
@@ -244,19 +266,26 @@ function varnish(host,leaf,kind){
  let origin=kind==='painting'?11:kind==='endpainting'?9:3;
  if(photo){
   const [x,y,w,h]=pictureTrims[leaf.id]||halfTone;
-  gloss.style.clipPath=plateShape([x+1,y+1,w-2,h-2],verso);
+  // Stop the reflection at the actual trim. An inset leaves a dark hairline.
+  gloss.style.clipPath=plateShape([x,y,w,h],verso,false,1,-.0004);
   // The workshop print moved to the left leaf. Its tall film, unlike
   // the other windows, inherited the old right-hand rectangle.
   if(leaf.id==='in-the-workshop'||leaf.matches('.dc-cinema,.dc-compare')){
    const film=host.querySelector('.reshoot-film');
    if(leaf.matches('.dc-cinema,.dc-compare')){
-    leaf.style.setProperty('--dc-photo',plateShape([x,y,w,h],verso));
+    leaf.style.setProperty('--dc-photo',gloss.style.clipPath);
     leaf.style.setProperty('--dc-start',((y-23)*100/1410)+'%');
     leaf.style.setProperty('--dc-height',h+(leaf.classList.contains('dc-compare')?48:136));
     leaf.style.setProperty('--dc-bottom',((y+h+6)*100/1410)+'%');
    }
-   if(film)for(const [name,v] of Object.entries(plateShape([x,y,w,h],verso,true)))
-    film.style.setProperty('--workshop-'+name,v);
+   if(film){
+    // The scene, verdict and oven comparison include encoded letterbox or
+    // pillarbox bars, at most 3.13% per side. Hold the crop through every cut.
+    const zoom=leaf.matches('#charcoal,#finish-your-chew,#two-cooks')?1.074:1;
+    if(zoom!==1)film.style.setProperty('--rr-film-zoom',zoom);
+    for(const [name,v] of Object.entries(plateShape([x,y,w,h],verso,true,zoom)))
+     film.style.setProperty('--workshop-'+name,v);
+   }
   }
   origin=x/10.24+.9;
   gloss.style.setProperty('--rest-x',(verso?100-origin:origin).toFixed(2)+'%');
@@ -406,6 +435,80 @@ function opticalPlan(detail=false){
 
 // The miniature is printed into the leaf. The phone edition uses live type and
 // the same SVG. Nothing animates, requests video or paints a canvas off page.
+// These three tools share their book page's address. One history entry
+// closes the tool, and Forward reopens it on the same page.
+let bookLayer=null;
+function layerTrigger(key){
+  if(key==='map')return $('#mapbtn');
+  if(key==='optics')return all('.rr-follow').find(el=>el.getClientRects().length && getComputedStyle(el).visibility==='visible');
+  if(key==='suns')return $('#charcoal .other-sun');
+  if(key==='players')return $('#charcoal .players');
+}
+function beginLayer(key,hide){
+  if(bookLayer || atTable || panel || motion || waiting || !root.isConnected)return false;
+  const source=layerTrigger(key);
+  const reopening=key==='map' && root.classList.contains('map-open');
+  if(!source || !source.getClientRects().length || (source.closest('[inert]') && !reopening))return false;
+  const page=source.closest('.sheets>section') || leaves[current];
+  // A return visit can now be a single leaf of the original spread.
+  if(history.state?.rrLayer===key && single && history.state.rrPage!==current){
+    const url=new URL(location.href);
+    url.hash=leaves[current].id;
+    try{history.replaceState({...history.state,rrPage:current},'',url)}catch{}
+  }
+  bookLayer={key,hide,page,address:location.href};
+  if(history.state?.rrLayer!==key){
+    try{history.pushState({...history.state,rrLayer:key},'',location.href)}catch{}
+  }
+  return true;
+}
+function endLayer(restore,animate){
+  const layer=bookLayer;
+  if(!layer)return;
+  bookLayer=null;
+  layer.hide(restore,animate);
+  if(restore && layer.key!=='map')layerTrigger(layer.key)?.focus({preventScroll:true});
+  if(restore && single && current!==history.state?.rrPage)place(current);
+}
+function closeLayer(){
+  if(!bookLayer || bookLayer.closing)return;
+  if(history.state?.rrLayer===bookLayer.key){
+    bookLayer.closing=true;
+    history.back();
+  }else endLayer(true,true);
+}
+function restoreLayer(){
+  const key=history.state?.rrLayer;
+  if(!key || signal.aborted || bookLayer || atTable || panel)return;
+  const page=key==='optics'?$('#a-cup-of-coffee'):(key==='suns'||key==='players')?$('#charcoal'):null;
+  if(page && single && !page.matches('.show')){
+    const index=leaves.indexOf(page);
+    if(base(index-index%2)!==current-current%2)return;
+    flip(index,false,true);
+  }
+  layerTrigger(key)?.click();
+}
+function layerHistory(state){
+  const key=state?.rrLayer;
+  if(bookLayer){
+    if(bookLayer.key===key)return true;
+    const home=!key && location.href===bookLayer.address && state?.rrPage!=null;
+    endLayer(home,!!bookLayer.closing);
+    if(home)return true;
+  }
+  if(!key)return false;
+  queueMicrotask(restoreLayer);
+  return !atTable && !panel && (current===state.rrPage ||
+    ((key==='optics'||key==='suns'||key==='players') && Math.floor(current/2)===Math.floor(state.rrPage/2)));
+}
+// WebKit can clear the initial focus when restoring a page from history.
+window.addEventListener('pageshow',()=>{
+  requestAnimationFrame(()=>{
+    if(signal.aborted || !bookLayer || document.activeElement!==document.body)return;
+    const target=bookLayer.key==='map'?$('#putaway'):$('dialog[open] [autofocus]');
+    target?.focus({preventScroll:true});
+  });
+},{signal});
 function fitOptics(leaf){
  if(!leaf)return;
  const launch=document.createElement('button');
@@ -421,6 +524,7 @@ function fitOptics(leaf){
  let demo;
  launch.onclick=mobile.onclick=()=>{
   if(!demo)demo=makeExperiment();
+  if(!beginLayer('optics',()=>$('.rr-optics[open]')?.close()))return;
   pauseFilms();
   demo();
  };
@@ -700,7 +804,8 @@ function fitOptics(leaf){
   slider.oninput=()=>adjust(+slider.value);
   q('.rr-in').onclick=()=>adjust(50);
   q('.rr-out').onclick=()=>adjust(0);
-  q('.rr-opt-close').onclick=()=>elm.close();
+  q('.rr-opt-close').onclick=closeLayer;
+  elm.oncancel=e=>{e.preventDefault();closeLayer()};
   elm.onkeydown=e=>{
    e.stopPropagation();
    if(e.target===slider||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -711,62 +816,195 @@ function fitOptics(leaf){
   elm.onwheel=e=>e.stopPropagation();
   elm.onclick=e=>{
    const r=elm.getBoundingClientRect();
-   if(e.target===elm&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))elm.close();
+   if(e.target===elm&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))closeLayer();
    e.stopPropagation();
   };
-  elm.onclose=()=>{cancelAnimationFrame(raf);run=false;};
+  elm.onclose=()=>{if(elm.open)return;cancelAnimationFrame(raf);run=false;if(bookLayer?.key==='optics')closeLayer()};
   document.addEventListener('visibilitychange',()=>{if(elm.open)schedule(run)},{signal});
-  window.addEventListener('hashchange',()=>{if(elm.open)elm.close()},{signal});
+
   signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);elm.close();elm.remove()},{once:true});
   return ()=>{elm.showModal();elm.scrollTop=0;begin()};
  }
 }
 if(platesOnly)fitOptics($('#a-cup-of-coffee'));
-// Each alternate view plays in the same element. Closing the comparison
-// restores the plate and its original play button.
+// A single source carries the two complete frames and their common edit point.
+// Original Pendleton recording. No video element or media requests until the reader opens the session.
+const performanceButton=$('#charcoal .players');
+performanceButton?.addEventListener('click',ev=>{
+  ev.preventDefault();ev.stopPropagation();
+  if(!beginLayer('players',dismiss))return;
+  quiet();
+  const box=document.createElement('dialog');
+  box.className='players-view';
+  box.setAttribute('aria-label','Recording Big Green Egg of Arabia');
+  box.innerHTML='<video playsinline controls preload="none" aria-label="Five string players of the Oregon East Symphony in Pendleton"></video><button class="try-music" hidden type="button">Retry recording</button><div><i>Big Green Egg of Arabia</i><button type="button" class="players-back" autofocus>Back to the book</button></div>';
+  const clip=box.querySelector('video'),retry=box.querySelector('.try-music');
+  const lower=navigator.connection?.saveData||/^(slow-)?[23]g$/.test(navigator.connection?.effectiveType);
+  let closed=false,failed=false;
+  function dismiss(){
+    if(closed)return;
+    closed=true;
+    signal.removeEventListener('abort',dismiss);
+    clip.onerror=null;
+    clip.pause();
+    if(clip.webkitDisplayingFullscreen)clip.webkitExitFullscreen?.();
+    clip.removeAttribute('src');clip.load();
+    box.close();box.remove();
+  }
+  function issue(){
+    if(closed)return;
+    failed=true;retry.hidden=false;
+  }
+  function startSession(){
+    retry.hidden=true;
+    clip.src=(lower||failed)?performanceButton.dataset.smaller:performanceButton.dataset.session;
+    clip.play().catch(error=>{
+      if(error.name!=='NotAllowedError'&&error.name!=='AbortError')issue();
+    });
+  }
+  box.querySelector('.players-back').onclick=closeLayer;
+  box.oncancel=e=>{e.preventDefault();closeLayer()};
+  box.onclose=()=>{if(!closed&&bookLayer?.key==='players')closeLayer()};
+  box.onclick=e=>{if(e.target===box)closeLayer()};
+  box.onkeydown=e=>{if(e.key!=='Escape')e.stopPropagation()};
+  clip.onerror=issue;
+  retry.onclick=startSession;
+  root.append(box);signal.addEventListener('abort',dismiss,{once:true});
+  box.showModal();startSession();
+},{signal});
+
 const compare=$('#charcoal .other-sun');
-if(compare){
- const film=compare.closest('.reshoot-film'),movie=film.querySelector('video');
- const panel=document.createElement('dialog');
- panel.className='suns-view';
- panel.setAttribute('aria-label','The two match cuts');
- const line=document.createElement('div');
- line.innerHTML='<span><i>Barbecue Rustler</i> above <i>Lawrence of Arabia</i></span><button type="button" autofocus>Back to the book</button>';
- panel.append(line);root.append(panel);
- const backToPlate=line.querySelector('button'),previous=movie.getAttribute('aria-label');
- const ended=movie.onended,fail=movie.onerror;
- function dismiss(){
-   if(movie.parentElement!==panel)return;
-   movie.pause();
-   movie.controls=false;
-   movie.onended=ended;movie.onerror=fail;
-   movie.setAttribute('aria-label',previous);
-   film.prepend(movie);
-   film.resetFilm();
-   if(panel.open)panel.close();
-   compare.focus({preventScroll:true});
- }
- compare.addEventListener('click',ev=>{
-   ev.preventDefault();ev.stopPropagation();
-   quiet();
-   line.querySelector('span').innerHTML='<i>Barbecue Rustler</i> above <i>Lawrence of Arabia</i>';
-   movie.onended=null;movie.onerror=()=>{line.querySelector('span').textContent='The comparison could not load. Close and try again.'};
-   movie.controls=true;
-   movie.src=(navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType)) && compare.dataset.otherCompact ? compare.dataset.otherCompact : compare.dataset.other;
-   movie.setAttribute('aria-label',compare.dataset.label);
-   panel.prepend(movie);panel.showModal();movie.play().catch(()=>{});
- },{signal});
- panel.addEventListener('close',dismiss,{signal});
- panel.addEventListener('click',e=>{if(e.target===panel)dismiss()},{signal});
- panel.addEventListener('keydown',e=>e.stopPropagation(),{signal});
- backToPlate.onclick=dismiss;
- window.addEventListener('hashchange',dismiss,{signal});
+if(compare)compare.addEventListener('click',ev=>{
+  ev.preventDefault();ev.stopPropagation();
+  if(!beginLayer('suns',dismiss))return;
+  quiet();
+  const panel=document.createElement('dialog');
+  panel.className='suns-view';
+  panel.setAttribute('aria-label','The two match cuts');
+  panel.innerHTML=`
+    <header><i>Barbecue Rustler</i><span aria-hidden="true">above</span><i>Lawrence of Arabia</i></header>
+    <section class="sun-frame">
+      <video playsinline preload="none"></video>
+      <span class="sun-note" role="status">Loading…</span>
+    </section>
+    <footer>
+      <button type="button" class="sun-back" aria-label="Back to the book">‹ Book</button>
+      <button type="button" class="sun-play">Pause</button>
+      <input type="range" min="0" step=".01" value="0" disabled class="sun-seek" aria-label="Comparison time">
+      <span class="sun-clock" aria-hidden="true"></span>
+      <button type="button" class="sun-volume">Mute</button>
+    </footer>`;
+  const q=selector=>panel.querySelector(selector);
+  const movie=q('video');
+  movie.setAttribute('aria-label', compare.dataset.label);
+  const play=q('.sun-play'),seek=q('.sun-seek'),clock=q('.sun-clock'),note=q('.sun-note');
+  const low=navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType);
+  const src=low && compare.dataset.otherCompact ? compare.dataset.otherCompact : compare.dataset.other;
+  let failed=false,closed=false;
+  const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  function progress(){
+    if(!Number.isFinite(movie.duration))return;
+    seek.max=movie.duration;seek.value=movie.currentTime;
+    const now=time(movie.currentTime),end=time(movie.duration);
+    clock.textContent=now;
+    seek.setAttribute('aria-valuetext',now+' of '+end);
+  }
+  function issue(){
+    if(closed)return;
+    if(document.activeElement===seek)play.focus({preventScroll:true});
+    failed=true;seek.disabled=true;
+    note.hidden=false;note.textContent='The comparison could not load.';
+    play.textContent='Retry';
+  }
+  function resume(){
+    movie.play().catch(e=>{
+      if(closed || failed || e.name==='AbortError')return;
+      if(movie.error)issue();else play.textContent='Play';
+    });
+  }
+  function load(){
+    failed=false;
+    note.hidden=false;note.textContent='Loading…';play.textContent='Pause';
+    seek.disabled=true;
+    movie.src=src;resume();
+  }
+  function toggle(){
+    if(failed)load();
+    else if(movie.paused || movie.ended)resume();
+    else movie.pause();
+  }
+  function dismiss(){
+    if(closed)return;
+    closed=true;
+    signal.removeEventListener('abort',dismiss);
+    movie.onerror=movie.onloadedmetadata=movie.onloadeddata=movie.onplaying=movie.onpause=movie.onended=movie.onseeked=movie.ontimeupdate=null;
+    movie.pause();movie.removeAttribute('src');movie.load();
+    if(panel.open)panel.close();
+    panel.remove();
+  }
+  movie.onloadedmetadata=()=>{
+    if(closed)return;
+    if(movie.videoWidth && movie.videoHeight)panel.style.setProperty('--sun-ratio',String(movie.videoWidth/movie.videoHeight));
+    seek.disabled=false;progress();
+  };
+  movie.onloadeddata=movie.onseeked=()=>{if(!closed&&!failed){note.hidden=true;progress()}};
+  movie.onplaying=()=>{if(!failed){note.hidden=true;play.textContent='Pause'}};
+  movie.onpause=()=>{if(!failed){play.textContent='Play';progress()}};
+  movie.onended=()=>{play.textContent='Replay';progress()};
+  movie.onerror=issue;
+  movie.ontimeupdate=progress;
+  const level=q('.sun-volume');
+  const setMuteLabel=()=>{level.textContent=movie.muted?'Unmute':'Mute'};
+  movie.onvolumechange=setMuteLabel;
+  level.onclick=()=>{movie.muted=!movie.muted;setMuteLabel()};
+  movie.onclick=play.onclick=toggle;
+  seek.oninput=()=>{movie.currentTime=seek.valueAsNumber;progress()};
+  seek.onkeydown=e=>{
+    if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+    e.preventDefault();
+    seek.valueAsNumber=movie.currentTime+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1/24:1);
+    seek.oninput();
+  };
+  q('.sun-back').onclick=closeLayer;
+  panel.oncancel=e=>{e.preventDefault();closeLayer()};
+  panel.onclose=()=>{if(!closed&&bookLayer?.key==='suns')closeLayer()};
+  panel.onclick=e=>{if(e.target===panel)closeLayer()};
+  panel.onkeydown=e=>{
+    e.stopPropagation();
+    if(e.key===' ' && !e.target.closest('button')){e.preventDefault();if(!e.repeat)toggle()}
+  };
+  signal.addEventListener('abort',dismiss,{once:true});
+  root.append(panel);panel.showModal();load();
+},{signal});
+
+
+
+
+
+// Read the same marked-up page in larger type. The unselected book
+// follows its original fit and spread rules.
+let largerType = false;
+const largerPlaces = new WeakMap();
+if (platesOnly) {
+  const choice=document.createElement('button');
+  choice.type='button';
+  choice.className='rr-type-choice';
+  const letters=document.createElement('span'),label=document.createTextNode('Read larger');
+  letters.setAttribute('aria-hidden','true');
+  letters.textContent='Aa';
+  choice.append(letters,label);
+  nav.prepend(choice);
+  choice.addEventListener('click',()=>{
+    if (panel || article || atTable || motion || intro || rear) return;
+    largerType=!largerType;
+    root.classList.toggle('larger-type',largerType);
+    label.nodeValue=largerType?'Fit pages':'Read larger';
+    openMenu(false);
+    resize();
+    menu.focus({preventScroll:true});
+  },{signal});
+  signal.addEventListener('abort',()=>choice.remove(),{once:true});
 }
-const unfold=$('.unfold-pages');
-if(unfold)unfold.onclick=e=>{e.preventDefault();e.stopPropagation();$('#egg-tab').click()};
-
-
-
 const availablePanels = platesOnly ? ['gallery'] : ['gallery', 'screenplay'];
 const last = leaves.length - 1;
 let single = false,
@@ -831,8 +1069,9 @@ const normalize = (n) => (joined(n - 1) ? n - 1 : n);
 const base = (n) => (n < 2 ? 0 : single ? n : n - (n % 2));
 const spreadAt = (n) => (single && n >= 2 ? [n] : [base(n), base(n) + 1]);
 function place(n) {
+  if(bookLayer || history.state?.rrLayer)return;
   if(root.classList.contains('insert-open') || history.state?.rrInsert)return;
-  if(photoRoute() || recipeRoute() || (atTable && shopRoute()))return;
+  if(photoRoute() || recipeRoute() || (atTable && (shopRoute()||location.hash==='#film')))return;
   const url = new URL(location.href);
   url.hash = rear && !panel ? 'back-cover' : n < 2 ? (intro && !panel ? 'cover' : 'rustler') : leaves[n].id;
   if (atTable && !panel) url.hash='';
@@ -847,6 +1086,7 @@ function place(n) {
     const hasTable = prior > 0 || history.state?.rrTable;
     const depth = !atTable && hasTable ? prior + Number(entering) : 0;
     const state = { rrPage:n, rrArticle:panel ? returnToArticle : article, rrBookDepth:depth, rrTable:atTable };
+    if(panel==='gallery' && (entering || history.state?.rrGalleryVisit))state.rrGalleryVisit=true;
     if (recordPanel && !restoring) history.pushState(state, '', url);
     else history.replaceState(state, '', url);
     recordPanel = false;
@@ -974,7 +1214,8 @@ for(const leaf of leaves.filter(el=>el.matches('.canyon-leaf,.kitchen-title'))){
 // Release distant sheets once the turn has settled. Keep the reader's chosen
 // loose photograph and the preceding spread for a quick turn back.
 function releaseDistant(list){
- if(motion||intro||panel||article)return;
+ if(motion||(intro&&!atTable)||panel||article)return;
+ if(atTable)list=[];
  leaves.forEach((leaf,i)=>{
    if(i<2||list.some(n=>Math.abs(n-i)<=2))return;
    const art=leaf.querySelector('.printed-leaf');
@@ -1062,6 +1303,41 @@ function visible(n, announce = true, preserve = false) {
 }
 // The cover and title are opposite stops on one hinge. The cover stays closed until opened.
 const binding = $('.binding'), board = $('.front-board');
+// Only the warm metallic ink catches this reflection. Use the exact
+// responsive cover already on the board, including after a size change.
+let foil, foilInk, foilSource;
+const foilCover=board.querySelector('img');
+function lightFoil(f){
+  if(!platesOnly || f<=0 || f>=.41 || reduce.matches || !foilCover?.naturalWidth){
+    if(foil && !foil.hidden)foil.hidden=true;
+    return;
+  }
+  if(!foil){
+    if(!window.SVGFEColorMatrixElement || !window.CSS?.supports?.('filter','url("#gold")') ||
+        !(CSS.supports('mask-image','linear-gradient(black,transparent)') ||
+          CSS.supports('-webkit-mask-image','linear-gradient(black,transparent)')))return;
+    let index=1;
+    while(document.getElementById('rr-cover-gold-'+index))index++;
+    const id='rr-cover-gold-'+index;
+    foil=document.createElement('span');
+    foil.className='rr-cover-foil';
+    foil.setAttribute('aria-hidden','true');
+    foil.innerHTML='<svg width="0" height="0" focusable="false" aria-hidden="true"><defs>'+
+      '<filter id="'+id+'" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'+
+      '<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .986  0 0 0 0 .87  4 0 -1.4 0 -1.7"/>'+
+      '</filter></defs></svg><span></span>';
+    foilInk=foil.lastElementChild;
+    foilInk.style.filter='url("#'+id+'")';
+    board.append(foil);
+  }
+  const src=foilCover.currentSrc || foilCover.src;
+  if(foilSource!==src){
+    foilSource=src;
+    foilInk.style.backgroundImage='url('+JSON.stringify(src)+')';
+  }
+  foil.hidden=false;
+  foil.style.setProperty('--foil-x',(-230+1400*f).toFixed(2)+'%');
+}
 let intro = null;
 function finishCover() {
   if (!intro) return;
@@ -1087,6 +1363,7 @@ function poseCover() {
   camera.style.setProperty('--approach', (1-f)**2);
   camera.style.setProperty('--board', Math.min(1,(1-f)/.016));
   camera.style.setProperty('--yaw', -180*f+'deg');
+  lightFoil(f);
   camera.style.setProperty('--shade', .44*Math.sin(Math.PI*f));
   camera.style.setProperty('--light',.48+.52*Math.min(1,f*1.65));
 }
@@ -1164,6 +1441,12 @@ function closeBook(fromTitle=false) {
 const rearCase=$('.rear-case'),rearBoard=$('.rear-board'),endTurn=$('.last-turn');
 const rearStock=$('.rear-cloth'),rearArt=$('.rear-lining img');
 let rear=null;
+// Use the same clipped coating as the last illustration, including the
+// moving reflection. The cloth on the reverse is dry.
+const papers=all('.camera .keepsake');
+if(platesOnly && rearArt && leaves[last].querySelector('.print-varnish.endpainting'))
+  varnish(rearArt.parentElement,rearBoard,'endpainting');
+const rearGloss=$('.rear-lining .print-varnish');
 function primeRear(){
   if (!rearStock.hasAttribute('src')) rearStock.src=rearStock.dataset.cloth;
 }
@@ -1183,18 +1466,29 @@ function releaseRear(){
   position.parentElement.classList.remove('at-end');
   rearCase.hidden=true;
   camera.classList.remove('closing-rear','rear-shut','rear-facing');
+  camera.style.removeProperty('--rear-papers');
+  for(const paper of papers)paper.inert=false;
   volume.removeAttribute('inert');
   rearArt.removeAttribute('src');
   for (const name of ['--rear-turn','--rear-cast','--rear-angle','--rear-x','--rear-size']) camera.style.removeProperty(name);
 }
 function alignRear() {
   const im=leaves[last].querySelector('.printed-leaf');
+  // On the way back the volume is already translated, scaled and tilted.
+  // Measure its resting coordinates before the transform is applied again.
+  const prior=volume.style.transform;
+  volume.style.transform='none';
   const r=im.getBoundingClientRect(), c=camera.getBoundingClientRect();
+  volume.style.transform=prior;
   const width=single?c.width:c.width/2;
   if(!width || !c.height)return;
   const src=im.currentSrc||im.src;
   if(src && rearArt.src!==src)rearArt.src=src;
   rearArt.style.cssText='left:'+100*(r.x-c.right+width)/width+'%;top:'+100*(r.y-c.y)/c.height+'%;width:'+100*r.width/width+'%;height:'+100*r.height/c.height+'%';
+  if(rearGloss){
+    rearGloss.hidden=!src || leaves[last].classList.contains('without-print');
+    for(const k of ['left','top','width','height'])rearGloss.style[k]=rearArt.style[k];
+  }
 }
 function drawRear(t) {
   const v=t*t*(3-2*t);
@@ -1205,6 +1499,10 @@ function drawRear(t) {
   set('turn',((v>=.5?180:0)-180*v)+'deg');
   set('size',1-(single ? .115 : .075)*v);
   set('cast',.38*Math.sin(Math.PI*v));
+  // Follow the physical hinge in either direction, even mid-reversal.
+  rearBoard._varnish?.(Math.min(1,v*2));
+  const fade=Math.min(1,t*2);
+  set('papers',1-fade*fade*(3-2*fade));
   camera.classList.toggle('rear-shut',t===1);
 }
 function swingRear(dir,instant=false) {
@@ -1221,6 +1519,7 @@ function swingRear(dir,instant=false) {
     rearCase.hidden=false;
     volume.setAttribute('inert','');
     camera.classList.add('closing-rear');
+    for(const paper of papers)paper.inert=true;
     place(last);
   } else if(dir<0 && rear.t===1) {
     alignRear();
@@ -1326,7 +1625,12 @@ function flip(n, focus = false, instant = false, ready = false) {
 function closeNav() {
   openMenu(false);
 }
+function nextLeaf(n,dir) {
+  const target=n===0 ? 2 : n + dir * (single && !(dir>0 && joined(n)) ? 1 : 2);
+  return target===1 ? 0 : normalize(target);
+}
 function advance(dir) {
+  if(grip?.dir)return;
   if(rear) {
     if(dir>0 && rear.direction===0)return $('.return-table').click();
     return swingRear(dir);
@@ -1353,10 +1657,10 @@ function advance(dir) {
     if(!waiting && rearCase) swingRear(1);
     return;
   }
-  flip(n === 0 ? 2 : n + dir * (single && !(dir > 0 && joined(n)) ? 1 : 2));
+  flip(nextLeaf(n,dir));
 }
 // A leaf keeps its original layout and controls for the entire turn.
-let motion = null;
+let motion = null, grip = null;
 // Keep the title and portrait paired. On small screens either half can be
 // brought close enough to read without starting a turn or losing the angle.
 const inspectors = [$('.inspect-title'), $('.inspect-plate')];
@@ -1372,6 +1676,7 @@ for (const b of inspectors) b.onclick=()=> {
   if (!motion && !intro) inspectPage(b.getAttribute('aria-pressed')==='false'?b:null);
 };
 function settle() {
+  letGo();
   releaseRear();
   waiting=null;
   inspectPage(null);
@@ -1417,12 +1722,40 @@ function playTurn(state,duration,render) {
       if (state.next) advance(state.next);
     }
   }
-  paint(previous);
+  const hand=state.hand;
+  if(!hand)return paint(previous);
+  // A resize or navigation while held restores the outgoing leaf.
+  state.rewind=true;
+  hand.draw=()=>{
+    // Match the fore-edge's travel to the hand. Invert the projected
+    // rotation, then undo the normal turn's smoothstep easing.
+    const u=Math.max(0,Math.min(1,hand.dx*hand.dir/(hand.arm*(single?1:2))));
+    let angle=!single ? Math.acos(1-2*u)/Math.PI :
+      2*(hand.dir>0 ? Math.acos(1-u) : Math.asin(u))/Math.PI;
+    if(hand.depth){
+      // Project the grabbed spot onto the moving leaf. Blend in at the
+      // endpoints so brushing the page never makes it jump off the table.
+      const q=1-2*u, slope=q*hand.arm/hand.depth;
+      const projected=(Math.atan(slope)+Math.acos(q/Math.hypot(1,slope)))/Math.PI;
+      angle+=(projected-angle)*Math.min(1,(1-Math.abs(q))*hand.arm/28);
+    }
+    t=.5+Math.sin(Math.asin(2*angle-1)/3);
+    render(t);
+  };
+  hand.resume=commit=>{
+    if(motion!==state)return;
+    state.hand=null;
+    state.rewind=!commit;
+    if(commit){current=state.to;place(current)}
+    previous=performance.now();
+    paint(previous);
+  };
+  hand.draw();
 }
 // The entire first spread always fits on the desk. On a phone, follow the
 // new right-hand leaf as the portrait lifts, enlarging it only during this
 // turn. The reverse follows exactly the same path, with time running back.
-function turnFrontispiece(before,n,focus) {
+function turnFrontispiece(before,n,focus,hand) {
   const rev = n === 0;
   root.classList.add('turning');
   const sizes = () => {
@@ -1442,7 +1775,7 @@ function turnFrontispiece(before,n,focus) {
   varnish(leaf,leaf,'single-print');
   camera.append(bridge);
   camera.classList.add('crossing');
-  const state=motion={bridge, delay:rev, focus, from:before, to:n};
+  const state=motion={hand,bridge, delay:rev, focus, from:before, to:n};
   const smooth = x => x<=0 ? 0 : x>=1 ? 1 : x*x*(3-2*x);
   playTurn(state,865,elapsed=>{
     const progress = rev ? 1-elapsed : elapsed;
@@ -1460,7 +1793,7 @@ function turnFrontispiece(before,n,focus) {
     bridge.style.opacity = 1-smooth((progress-.61)/.35);
   });
 }
-function animateTurn(before,n,focus) {
+function animateTurn(before,n,focus,hand) {
   const forward=n>before, from=spreadAt(before), to=spreadAt(n);
   // The turning side and its reverse stay in .sheets. No copies, duplicate
   // controls, new line breaks or different paper coordinates on touchdown.
@@ -1469,7 +1802,7 @@ function animateTurn(before,n,focus) {
   const rest=single ? null : leaves[from[forward?0:1]];
   const faces=[front,reverse,rest].filter(Boolean);
   const delay=single && !forward;
-  const state=motion={faces,focus,delay,frame:0,from:before,to:n};
+  const state=motion={hand,faces,focus,delay,frame:0,from:before,to:n};
   root.classList.add('turning');
   for (const el of faces) {
     el.classList.add(el===rest?'resting':'turn-face');
@@ -1486,6 +1819,7 @@ function animateTurn(before,n,focus) {
   const sign=single || forward ? 1 : -1;
   const duration=single?540:!before||!n?995:735;
   const depth=front.offsetWidth*6.5;
+  if(hand && !single && before>=2 && n>=2)hand.depth=depth;
   playTurn(state,duration,t=>{
     const eased=t*t*(3-2*t);
     if(!single && (!before || !n)) {
@@ -1501,7 +1835,12 @@ function animateTurn(before,n,focus) {
     }
     const lift=Math.sin(Math.PI*phase);
     const angle=sign*(back?1-phase:-phase)*180;
-    active.style.transform=Math.abs(angle)<.03 ? 'translateZ(0)' : 'perspective('+depth+'px) rotateY('+angle+'deg) skewY('+(-1.8*sign*lift*lift)+'deg)';
+    let skew=-1.8*sign*lift*lift;
+    if(hand?.depth){
+      const rise=hand.dy*Math.min(1,3*lift)/hand.arm-(hand.heightAtGrab+hand.dy)*lift/depth;
+      skew=(back?-sign:sign)*Math.max(-5,Math.min(5,Math.atan(rise)*180/Math.PI));
+    }
+    active.style.transform=Math.abs(angle)<.03 ? 'translateZ(0)' : 'perspective('+depth+'px) rotateY('+angle+'deg) skewY('+skew+'deg)';
     if(active._varnish)active._varnish(Math.abs(angle)/90);
     active.style.setProperty('--fold',String(lift*.42));
     active.style.setProperty('--hollow',(24+phase*60)+'%');
@@ -1520,7 +1859,7 @@ function resize() {
   const touch = matchMedia('(pointer: coarse)').matches;
   const portraitTablet = touch && width <= 1024 && height > width;
   const landscapePhone = touch && width <= 1024 && height < 500;
-  const phone = platesOnly && (width < 900 || portraitTablet || landscapePhone);
+  const phone = platesOnly && (largerType || width < 900 || portraitTablet || landscapePhone);
   root.classList.toggle('handset',phone);
   single = phone;
   for (const i of openings) {
@@ -1534,7 +1873,7 @@ function resize() {
     leaves[i].querySelector('.folio').textContent = joined(i) ? i + '–' + (i + 1) : i;
   }
   // Keep the active film on screen when a spread becomes a single leaf.
-  const playingLeaf = root.classList.contains('insert-open') ? $('#the-missing-pages') : $('.reshoot-film.active')?.closest('.canyon-leaf');
+  const playingLeaf = bookLayer?.page || (root.classList.contains('insert-open') ? $('#the-missing-pages') : $('.reshoot-film.active')?.closest('.canyon-leaf'));
   if (single && playingLeaf && leaves[current]?.classList.contains('show') && playingLeaf.classList.contains('show')) {
     current = leaves.indexOf(playingLeaf);
     place(current);
@@ -1564,9 +1903,13 @@ function displayPanel(name) {
   if (script) script.hidden = name !== 'screenplay';
   $('.library').hidden = !!name;
   $('.stepper').hidden = !!name;
+  grid.inert=name!=='gallery'||atTable;
+  desk.inert=$('.stepper').inert=!!name||atTable;
   if (script) $('.rr-head .return-book').hidden = name !== 'screenplay';
-  galleryToggle.textContent = name === 'gallery' ? (returnToArticle ? 'Article' : 'Book') : 'Gallery';
+  galleryToggle.textContent = name === 'gallery' ? (returnToArticle ? 'Article' : 'Book') : 'Spreads';
   galleryToggle.setAttribute('aria-pressed', String(name === 'gallery'));
+  if(name==='gallery')galleryToggle.removeAttribute('aria-label');
+  else galleryToggle.setAttribute('aria-label','Spreads, index of all book pages');
   root.classList.toggle('browsing', !!name);
   root.classList.toggle('reading-script', name === 'screenplay');
   root.classList.toggle('bound', !article && !name);
@@ -1593,11 +1936,11 @@ function openPanel(name, key = '', onLoad = false) {
       window.scrollTo(0, savedGrid.y);
     else if (current < 2) window.scrollTo(0, 0);
     else selected.scrollIntoView({ block: 'center' });
-    if (!onLoad)
-      (selected.querySelectorAll('a')[current % 2] || selected.querySelector('a')).focus({
+    if ((!onLoad || restoring) && selected)
+      (selected.querySelectorAll('div>a')[current % 2] || selected.querySelector('a')).focus({
         preventScroll: true,
       });
-    $('.spoken').textContent = 'Gallery, ' + figures.length + ' spreads';
+    $('.spoken').textContent = 'Book index, ' + figures.length + ' spreads';
   } else {
     const target = key && document.getElementById('shot-' + key);
     if (target && script.contains(target)) target.scrollIntoView({ block: 'start' });
@@ -1623,8 +1966,64 @@ function openBook(n, continuous = false) {
   }
   articlePlace=null;
 }
+galleryToggle.setAttribute('aria-label','Spreads, index of all book pages');
+// Move to the closest block on the next visual row, including in the
+// photo album where portraits and landscapes have different widths.
+function nextRow(nodes,source,direction){
+  const here=source.getBoundingClientRect(),cx=here.x+here.width/2;
+  let best=source,closest=Infinity,across=Infinity;
+  for(const node of nodes){
+    const r=node.getBoundingClientRect(),row=direction*(r.y-here.y);
+    if(!r.width || row<3 || row>closest+2)continue;
+    const distance=Math.abs(r.x+r.width/2-cx);
+    if(row<closest-2 || distance<across){closest=row;across=distance;best=node}
+  }
+  return best;
+}
+function leaveGallery(){
+  if(history.state?.rrGalleryVisit){history.back();return}
+  const wasRestoring=restoring;
+  restoring=true;
+  try{openBook(current,returnToArticle)}finally{restoring=wasRestoring}
+  galleryToggle.focus({preventScroll:true});
+}
+function anchorGallery(){
+  if(panel!=='gallery')return;
+  const target=grid.contains(document.activeElement)?document.activeElement.closest('figure'):grid.querySelector('[data-current]');
+  if(!target)return;
+  const r=target.getBoundingClientRect(),top=$('.rr-head').getBoundingClientRect().bottom;
+  if(r.top<top || r.bottom>innerHeight)target.scrollIntoView({block:'center',behavior:'instant'});
+}
+grid.addEventListener('keydown',e=>{
+  if(panel!=='gallery'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const items=all('#gallery figure > div > a'),here=items.indexOf(e.target);
+  if(here<0)return;
+  let item;
+  if(e.key==='Home')item=items[0];
+  else if(e.key==='End')item=items.at(-1);
+  else if(e.key==='ArrowLeft')item=items[Math.max(0,here-1)];
+  else if(e.key==='ArrowRight')item=items[Math.min(items.length-1,here+1)];
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp')item=nextRow(items,e.target,e.key==='ArrowDown'?1:-1);
+  if(item){
+    e.preventDefault();
+    item.focus({preventScroll:true});
+    anchorGallery();
+  }
+},{signal});
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !e.defaultPrevented && panel==='gallery' && !nav.classList.contains('open')){
+    e.preventDefault();e.stopPropagation();leaveGallery();
+  }
+},{signal});
+let galleryFrame=0;
+window.addEventListener('resize',()=>{
+  if(panel!=='gallery')return;
+  cancelAnimationFrame(galleryFrame);
+  galleryFrame=requestAnimationFrame(anchorGallery);
+},{signal});
+signal.addEventListener('abort',()=>cancelAnimationFrame(galleryFrame),{once:true});
 galleryToggle.onclick = () =>
-  panel === 'gallery' ? openBook(current, returnToArticle) : openPanel('gallery');
+  panel === 'gallery' ? leaveGallery() : openPanel('gallery');
 for (const button of all('.return-book'))
   button.onclick = (e) => {
     e.preventDefault();
@@ -1689,13 +2088,24 @@ more.onclick=()=>{
   if(view)readOn(view);
 };
 for(const leaf of leaves.filter(el=>el.classList.contains('canyon-leaf'))){
-  leaf.querySelector('.leaf-content').addEventListener('scroll',()=>fitPage(leaf),{passive:true,signal});
+  leaf.querySelector('.leaf-content').addEventListener('scroll',e=>{
+    if (largerType && leaf.classList.contains('show')) {
+      const view=e.currentTarget,limit=view.scrollHeight-view.clientHeight;
+      if(limit>3)largerPlaces.set(view,Math.min(1,Math.max(0,view.scrollTop/limit)));
+    }
+    fitPage(leaf);
+  },{passive:true,signal});
 }
 // Fit the whole leaf, including its folio, into the space the browser has left.
 // The photograph can yield a little room first. Only a still-crowded page
 // needs a smaller scale. Keep the controls outside this calculation.
 const fittedLeaves=new WeakMap();
 function fitLeaf(page,view){
+ if(largerType && page.matches('.canyon-leaf') && page.querySelector('.transcript')){
+   fittedLeaves.delete(page);
+   for(const prop of ['--dc-type','--dc-line','--leaf-scale'])view.style.removeProperty(prop);
+   return;
+ }
  if(view===page || !single || !root.classList.contains('handset') || !page.clientHeight || page.classList.contains('without-print'))return;
  const key=[page.clientWidth,page.clientHeight,innerWidth,innerHeight,document.fonts.status].join('/');
  if(fittedLeaves.get(page)===key && view.scrollHeight<=view.clientHeight)return;
@@ -1771,6 +2181,11 @@ function watchPages(list) {
   for (const n of list) {
     const el = leaves[n];
     fitPage(el);
+    // Restore after fitPage clears any inline size left by the fitted leaf.
+    if(largerType && el.matches('.canyon-leaf')){
+      const view=el.firstElementChild,place=largerPlaces.get(view);
+      if(place!=null)view.scrollTop=place*(view.scrollHeight-view.clientHeight);
+    }
     fitObserver.observe(el.firstElementChild);
     const prose=el.querySelector('.transcript:not(.dc-hint)');
     if(prose)fitObserver.observe(prose);
@@ -1798,6 +2213,7 @@ window.addEventListener(
   (e) => {
     if(root.classList.contains('insert-open') || e.state?.rrInsert)return;
     if(e.state?.rrScreen && location.hash==='#film')return;
+    if(layerHistory(e.state))return;
     if(!recipeRoute()&&!cookbook.hidden)closeCookbook(false);
     if(syncCounter())return;
     if(recipeRoute()){showCookbook(false);return}
@@ -1818,6 +2234,7 @@ window.addEventListener(
     const params = new URL(location.href).searchParams,
       view = params.get('rr_view');
     const saved = e.state;
+    const leavingGallery=panel==='gallery'&&view!=='gallery';
     restoring = true;
     try {
       current = fromHash();
@@ -1832,6 +2249,7 @@ window.addEventListener(
         if (covered) closeBook();
         else if (atEnd && rearCase) swingRear(1,true);
       }
+      if(leavingGallery)galleryToggle.focus({preventScroll:true});
       if (saved.rrScroll !== undefined) {
         anchorController?.abort();
         const here = location.href;
@@ -1841,6 +2259,7 @@ window.addEventListener(
         });
       }
       history.replaceState(saved, '', location.href);
+      if(panel==='gallery')requestAnimationFrame(anchorGallery);
     } finally {
       restoring = false;
     }
@@ -1888,6 +2307,7 @@ window.addEventListener(
 window.addEventListener(
   'hashchange',
   () => {
+    if(bookLayer && location.href!==bookLayer.address)endLayer(false,false);
     if(!recipeRoute()&&!cookbook.hidden)closeCookbook(false);
     if(syncCounter())return;
     if(recipeRoute()){showCookbook(false);return}
@@ -1952,7 +2372,7 @@ position.onclick = (event) => {
   }
   else flip(index,true);
 };
-const idle = () => !document.fullscreenElement && !atTable && !zoomingTable && !root.matches('.map-open,.insert-open,.viewing-prints') && !panel && !article && !nav.classList.contains('open') && root.isConnected;
+const idle = () => !bookLayer && !root.querySelector('dialog[open]') && !document.fullscreenElement && !atTable && !zoomingTable && !root.matches('.map-open,.insert-open,.viewing-prints') && !panel && !article && !nav.classList.contains('open') && root.isConnected;
 window.addEventListener(
   'keydown',
   (e) => {
@@ -1989,6 +2409,10 @@ function canScroll(page,dy) {
     (dy>0 ? el.scrollTop+el.clientHeight<el.scrollHeight-2 : el.scrollTop>2);
 }
 root.addEventListener('wheel', e => {
+  if(root.querySelector('dialog[open],.reshoot-film.active,.reshoot-film[aria-busy]')){
+    wheelSum=previousDelta=0;latched=false;previousAt=-Infinity;
+    return;
+  }
   if (!idle() || magnified() || e.ctrlKey || e.metaKey || e.target.closest('select,iframe,video[controls]')) return;
   const horizontal = Math.abs(e.deltaX)>Math.abs(e.deltaY);
   if(horizontal && e.target.closest('.wipe')) return;
@@ -2024,6 +2448,15 @@ root.addEventListener('wheel', e => {
 // handle tall text and keep horizontal comparison drags completely independent.
 let down=null;
 const magnified=()=> (window.visualViewport?.scale || 1)>1.01;
+window.addEventListener('keydown',e=>{
+  if(e.key!=='Escape' || e.defaultPrevented || !idle())return;
+  const film=$('.reshoot-film.active');
+  if(!film || film.querySelector('video')?.webkitDisplayingFullscreen)return;
+  const refocus=film.contains(document.activeElement) || document.activeElement===document.body;
+  e.preventDefault();
+  film.resetFilm();
+  if(refocus)film.querySelector('.start').focus({preventScroll:true});
+},{signal});
 function magnification() {
   root.classList.toggle('magnified',magnified());
   if(magnified()) down=null;
@@ -2072,6 +2505,83 @@ desk.addEventListener('pointerdown',e=>{
     ? {x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'} : null;
 },{signal});
 desk.addEventListener('pointercancel',()=>{point=null},{signal});
+// A page follows a horizontal pull. Keep the same turn faces and lighting
+// as an ordinary click, and leave the bookmark alone until release.
+function letGo() {
+  const hand=grip;
+  grip=null;
+  if(hand?.dir){
+    desk.style.removeProperty('cursor');
+    if(desk.hasPointerCapture(hand.id))desk.releasePointerCapture(hand.id);
+  }
+}
+function dropPage(e, released=false) {
+  const hand=grip;
+  if(!hand || (e?.pointerId!=null && e.pointerId!==hand.id))return;
+  letGo();
+  if(!hand.dir)return;
+  const distance=performance.now()-hand.time<260 ? 30 : Math.min(64,hand.width*.14);
+  const commit=released && idle() && !magnified() && current===hand.page && hand.windowWidth===innerWidth && hand.windowHeight===innerHeight &&
+    (hand.x-e.clientX)*hand.dir >= Math.max(distance,1.5*Math.abs(e.clientY-hand.y));
+  if(hand.resume)hand.resume(commit);
+  else if(commit)advance(hand.dir); // Quick flick during decode, or reduced motion.
+}
+function trackPage(e) {
+  const hand=grip;
+  if(!hand || e.pointerId!==hand.id)return;
+  if(!(e.buttons&1) || !idle() || magnified() || current!==hand.page)return dropPage(e);
+  const dx=hand.x-e.clientX,dy=Math.abs(hand.y-e.clientY);
+  hand.dy=e.clientY-hand.y;
+  if(hand.dir){
+    hand.dx=dx;
+    hand.draw?.();
+    return;
+  }
+  if(Math.max(Math.abs(dx),dy)<=10)return;
+  point=null;
+  const dir=Math.sign(dx), n=base(current);
+  if(Math.abs(dx)<dy*1.5 || (!hand.touch && !single && hand.side!==dir) ||
+     (dir<0 && n===0) || (dir>0 && spreadAt(n).includes(last)))return letGo();
+  // Claim only this pointer. The existing touch handler owns ordinary taps,
+  // vertical reading, desk swipes and the front and back boards.
+  down=null;
+  hand.dir=dir;
+  hand.dx=dx;
+  // Pull the spot that was grabbed. Ease off right near the binding
+  // so a tiny movement there cannot flip the entire leaf.
+  const reach=dir>0 ? hand.offset : hand.width-hand.offset;
+  hand.arm=(!single && dir!==hand.side) ? hand.width : Math.max(.40*hand.width,reach);
+  desk.setPointerCapture(hand.id);
+  desk.style.cursor='grabbing';
+  if(reduce.matches)return;
+  const to=nextLeaf(n,dir), bridge=single && (!current || !to);
+  function lift() {
+    if(grip!==hand || !idle() || motion || waiting || current!==hand.page || reduce.matches)return;
+    (bridge ? turnFrontispiece : animateTurn)(current,to,false,hand);
+  }
+  const pending=readyForTurn(spreadAt(to),bridge);
+  if(pending)pending.then(lift);else lift();
+}
+desk.addEventListener('pointerdown',e=>{
+  if(grip)dropPage();
+  const leaf=e.target.closest('.sheets > section.show');
+  if(!point || !leaf || intro || rear || motion || waiting || !idle() || magnified() ||
+     e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+     e.target.closest('.wipe,.reshoot-film,.alternatives,textarea,iframe,[contenteditable]') ||
+     root.querySelector('dialog[open],.reshoot-film.active,.reshoot-film[aria-busy]'))return;
+  const rect=leaf.getBoundingClientRect();
+  grip={...point,id:e.pointerId,page:current,time:performance.now(),
+    windowWidth:innerWidth,windowHeight:innerHeight,side:leaf.dataset.side==='verso'?-1:1,
+    width:rect.width,offset:e.clientX-rect.left,heightAtGrab:e.clientY-rect.top-rect.height/2};
+},{signal});
+desk.addEventListener('dragstart',e=>{if(grip)e.preventDefault()},{signal});
+window.addEventListener('pointermove',trackPage,{signal,passive:true});
+window.addEventListener('pointerup',e=>dropPage(e,true),{signal});
+window.addEventListener('pointercancel',dropPage,{signal});
+desk.addEventListener('lostpointercapture',e=>{if(e.target===desk)dropPage(e)},{signal});
+window.addEventListener('blur',dropPage,{signal});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')dropPage()},{signal});
+window.visualViewport?.addEventListener('resize',()=>{if(magnified())dropPage()},{signal});
 desk.addEventListener('click',e=>{
   const press=point,leaf=e.target.closest('.sheets > section.show');
   point=null;
@@ -2142,6 +2652,8 @@ for(const frame of all('.alternatives')){
     fold.setAttribute('aria-expanded',String(open));
     sheet.setAttribute('aria-hidden',String(!open));
     volume.inert=open;
+    for(const el of [fold,stack,$('.rr-head'),$('.stepper')])el.inert=open||atTable;
+    put.setAttribute('aria-controls',sheet.id);
     if(open){
       pauseFilms();
       sheet.scrollLeft=sheet.scrollWidth;
@@ -2177,14 +2689,20 @@ for(const frame of all('.alternatives')){
       jobs.forEach(job=>job.cancel());jobs=[];
     }
     insert.classList.remove('unfolding');
-    if(!open){setOpen(false);if(!instant)fold.focus({preventScroll:true})}
+    if(!open)setOpen(false);
  }
- fold.onclick=()=>showMap(true);
- put.onclick=()=>showMap(false);
- sheet.onclick=()=>{if(!single)showMap(false)};
+ fold.onclick=()=>{
+   if(beginLayer('map',async(restore,animate)=>{
+     await showMap(false,!animate);
+     if(restore&&!bookLayer&&!atTable&&!panel)fold.focus({preventScroll:true});
+   }))showMap(true);
+ };
+ put.onclick=closeLayer;
+ sheet.onclick=()=>{if(!single)closeLayer()};
  window.addEventListener('keydown',e=>{
    if(!root.classList.contains('map-open'))return;
-   if(e.key==='Escape'){e.preventDefault();showMap(false)}
+   if(e.key==='Escape'){e.preventDefault();closeLayer()}
+   else if(e.key==='Tab'){e.preventDefault();put.focus({preventScroll:true})}
    else if(single&&['ArrowLeft','ArrowRight'].includes(e.key)){
      e.preventDefault();sheet.scrollBy({left:sheet.clientWidth*(e.key==='ArrowLeft'?-.65:.65),behavior:reduce.matches?'instant':'smooth'});
    }
@@ -2193,13 +2711,14 @@ for(const frame of all('.alternatives')){
  const pageChange=new MutationObserver(closeIfAway);
  pageChange.observe(camera,{attributes:true,attributeFilter:['class']});
  signal.addEventListener('abort',()=>pageChange.disconnect(),{once:true});
- window.addEventListener('popstate',()=>{if(root.classList.contains('map-open'))showMap(false,true)},{signal});
+
 })();
 
 // Both folded copies open the same spread. Measure all motion in the viewer’s local space.
 ;(()=>{
  const tab=$('#egg-tab'),pocket=$('#egg-saved'),folder=$('#egg-fold'),paper=$('.egg-paper'),img=paper.querySelector('img');
  const deskCopy=$('#desk-insert'),print=deskCopy.querySelector('.slip-stack');
+ const caption=$('.unfold-pages');
  const originalParent=folder.parentElement, originalNext=folder.nextElementSibling;
  let fromTable=false;
  const close=$('.fold-away'), enlarge=$('.enlarge'), other=$('.other-half');
@@ -2210,15 +2729,23 @@ for(const frame of all('.alternatives')){
  under.querySelector('img').remove();
  pocket.append(under);
  let right=false, zoom=false, portrait=false;
- const render=(x,y)=>{
+ let frame=null;
+ const keepCenter=()=>{
+   if(!zoom || !frame || paper.clientWidth!==frame.w || paper.clientHeight!==frame.h || !img.offsetWidth || !img.offsetHeight)return;
+   frame.x=(paper.scrollLeft+frame.w/2)/img.offsetWidth;
+   frame.y=(paper.scrollTop+frame.h/2)/img.offsetHeight;
+ };
+ const render=(x,y,scaleWidth)=>{
    portrait=folder.clientHeight>folder.clientWidth;
    folder.classList.toggle('upright',portrait);
    const w=paper.clientWidth,h=paper.clientHeight;
    const scale=portrait?2:1;
    const base=portrait?w*scale:Math.min(w,h*6189/3898);
-   img.parentElement.style.width=Math.round(zoom?Math.max(base*1.75,portrait?1690:2220):base)+'px';
+   img.parentElement.style.width=Math.round(zoom?(scaleWidth||Math.max(base*1.75,portrait?1690:2220)):base)+'px';
    paper.scrollLeft=zoom?x*img.offsetWidth-w/2:right?paper.scrollWidth:0;
    paper.scrollTop=zoom?y*img.offsetHeight-h/2:0;
+   frame=zoom?{x,y,w,h,width:img.offsetWidth}:null;
+   keepCenter();
    enlarge.setAttribute('aria-pressed',String(zoom));
    enlarge.textContent=zoom?'Reduce':'Enlarge';
    other.textContent=right?'Left page':'Right page';
@@ -2382,7 +2909,7 @@ for(const frame of all('.alternatives')){
      current=leaves.indexOf(page);
      place(current);
    }
-   if(remember)try{history.pushState({...history.state,rrInsert:fromTable?'table':'book'},'',location.href)}catch{}
+   if(remember)try{history.pushState({...history.state,rrInsert:fromTable?'table':'book',rrCaption:source===caption},'',location.href)}catch{}
    pauseFilms();
    if(fromTable){
      root.append(folder);
@@ -2433,7 +2960,7 @@ for(const frame of all('.alternatives')){
    }
    root.classList.remove('insert-open');
    closing=false;
-   if(focus)(fromTable?deskCopy:keepOnLeaf?tab:pocket).focus({preventScroll:true});
+   if(focus)(fromTable?deskCopy:keepOnLeaf?trigger:pocket).focus({preventScroll:true});
    fromTable=false;
  }
  const dismiss=()=>{
@@ -2442,16 +2969,19 @@ for(const frame of all('.alternatives')){
    if(history.state?.rrInsert){history.back();return}
    hide();
  };
- for(const src of [deskCopy,pocket,tab])src.onclick=()=>open(src);
+ for(const src of [deskCopy,pocket,tab,caption].filter(Boolean))src.onclick=e=>{
+   e.preventDefault();e.stopPropagation();open(src);
+ };
  close.onclick=dismiss;
- enlarge.onclick=()=>toggleZoom(portrait?(right ? .75 : .25):.5,.5);
+ enlarge.onclick=()=>toggleZoom(portrait && right ? .75 : .16,.16);
  other.onclick=()=>{right=!right;zoom=false;render()};
  img.onclick=e=>{
    const r=img.getBoundingClientRect();
    toggleZoom((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
  };
  paper.onscroll=()=>{
-   if(!portrait||zoom)return;
+   if(zoom){keepCenter();return}
+   if(!portrait)return;
    right=paper.scrollLeft>paper.clientWidth*.5;
    other.textContent=right?'Left page':'Right page';
  };
@@ -2475,7 +3005,7 @@ for(const frame of all('.alternatives')){
    if(!where)return;
    if(closing)hide(false);
    if(where==='table'&&atTable)open(deskCopy,false);
-   if(where==='book'&&page.classList.contains('show'))open(root.classList.contains('stowed')?pocket:tab,false);
+   if(where==='book'&&page.classList.contains('show'))open(root.classList.contains('stowed')?pocket:history.state?.rrCaption && caption?caption:tab,false);
  }
  window.addEventListener('popstate',e=>{
    if(e.state?.rrInsert)restoreInsert(e.state.rrInsert);
@@ -2490,8 +3020,8 @@ for(const frame of all('.alternatives')){
      const changing=!!flight;
      if(changing){++action;clearFlight()}
      if(closing){if(!fromTable && !keepOnLeaf)root.classList.add('stowed');hide(false);return}
-     zoom=false;render();
-     if(changing)close.focus({preventScroll:true});
+     if(zoom&&frame)render(frame.x,frame.y,frame.width);else render();
+     if(changing || (document.activeElement===other && !portrait))close.focus({preventScroll:true});
    }
  });
  sizePocket();resize.observe(camera);resize.observe(root);
@@ -2545,7 +3075,11 @@ function tableControls(on){
   atTable=on;
   table.hidden=!on;
   root.classList.toggle('at-table',on);
-  readingParts.forEach(el=>el.inert=on);
+  readingParts.forEach(el=>el.inert=on||el.hidden);
+  if(on){
+    clearTimeout(nextArt);clearTimeout(trimArt);
+    trimArt=setTimeout(()=>{if(!signal.aborted && atTable && !zoomingTable)releaseDistant([])},1450);
+  }
 }
 async function approach(inward){
   if(reduce.matches||!binding.animate)return;
@@ -2756,6 +3290,7 @@ const observePrints=new IntersectionObserver(entries=>{
 },{root:printGrid,rootMargin:'215px 0px'});
 let lookaheadId=0;
 function lookaheadCount(){
+  if((window.visualViewport?.scale||1)>1.15)return 0;
   if(document.hidden||compactNetwork()||navigator.onLine===false)return 0;
   return navigator.connection?.effectiveType==='3g'?2:maxAhead;
 }
@@ -2811,7 +3346,9 @@ function disposeGallery(){
 }
 signal.addEventListener('abort',disposeGallery,{once:true});
 portrait.addEventListener('change',showNeighbors,{signal});
+let primedPile=false;
 function primePile(){
+  if(primedPile)return;
   if(signal.aborted||document.hidden||!atTable||table.inert||zoomingTable||!photos.hidden||photoRequest)return;
   if(!countPhotos||compactNetwork()||navigator.onLine===false||root.querySelector('dialog[open]'))return;
   const cover=tableBook.querySelector('img');
@@ -2819,10 +3356,14 @@ function primePile(){
     cover.addEventListener('load',primePile,{once:true,signal});
     return;
   }
-  fullOf(0,'low').decode().catch(()=>{});
+  primedPile=true;
+  fullOf(0,'low').decode().catch(()=>{primedPile=false});
 }
+// Wait for the cover. The remaining instruments need not hold up photograph 1.
+if(startAtTable && !location.hash)requestAnimationFrame(primePile);
 function warmAlbum(){
  if(compactNetwork()||!photos.hidden)return;
+ fullOf(photoIndex,'high');
  proofOf(photoIndex);proofOf(wrapPhoto(photoIndex+1));
 }
 for(const source of [pile,$('.print-stack')].filter(Boolean)){
@@ -2847,7 +3388,10 @@ function buildPrintGrid(){
       heading.textContent=name;
       row=document.createElement('div');
       row.className='print-row';
-      printGrid.append(heading,row);
+      const shoot=document.createElement('div');
+      shoot.className='print-shoot';
+      shoot.append(heading,row);
+      printGrid.append(shoot);
     }
     const button=document.createElement('button');
     button.type='button';
@@ -2916,7 +3460,9 @@ function showPrint(n){
   if(opening||wasGrid)photoDirection=1;
   else if(previous!==i)photoDirection=i===wrapPhoto(previous-1)?-1:1;
   const {start,name,w,h,src,mobile}=negatives[i];
-  const url=photoSource(i),cached=photoCopies.get(url);
+  const shown=print.firstElementChild;
+  const same=shown?.dataset.frame===String(i) && shown.complete && shown.naturalWidth && !shown.classList.contains('proof');
+  const url=same && shown.getAttribute('src')===src ? src : photoSource(i),cached=photoCopies.get(url);
   cancelDistant([url,...upcoming().map(([,next])=>next)]);
   selectSet.value=String(start);
   $('.print-count').textContent=(i+1)+' / '+countPhotos;
@@ -2938,11 +3484,14 @@ function showPrint(n){
       sharp=true;
       print.removeAttribute('aria-busy');
       fault.hidden=true;
-      prepareNextPhotos(opening);
+      // A pinch or rotation can occur while the smaller image is decoding.
+      if(img.getAttribute('src')!==src && photoSource(i)===src && url!==src){
+        sizePrint();
+      }else prepareNextPhotos(opening);
     }
   };
   if(cached?.complete&&cached.naturalWidth)placePhoto(fullOf(i,'high',url),true);
-  else{
+  else if(!same){
     const low=proofOf(i,'high');
     if(low.complete&&low.naturalWidth)placePhoto(low,false);
     else{
@@ -2985,9 +3534,14 @@ let photoResize;
 function sizePrint(){
  clearTimeout(photoResize);
  if(photos.hidden||!printGrid.hidden)return;
+ if((window.visualViewport?.scale||1)>1.15){
+   ++lookaheadId;clearTimeout(peekTimer);
+   cancelDistant([photoSource(photoIndex),negatives[photoIndex].mobile,negatives[photoIndex].src]);
+ }
  photoResize=setTimeout(()=>{
    if(!activePrint(photoRequest)||print.hasAttribute('aria-busy'))return;
-   if(print.firstElementChild?.getAttribute('src')!==photoSource(photoIndex))showPrint(photoIndex);
+   const shown=print.firstElementChild?.getAttribute('src');
+   if(shown!==negatives[photoIndex].src && shown!==photoSource(photoIndex))showPrint(photoIndex);
    else prepareNextPhotos();
  },220);
 }
@@ -3029,7 +3583,7 @@ function closePhotos(fromButton=true){
   photos.hidden=true;
   root.classList.remove('viewing-prints');
   if(photos.hasAttribute('data-from-book')){
-    readingParts.forEach(el=>el.inert=false);
+    readingParts.forEach(el=>el.inert=el.hidden);
     if(fromButton)place(current);
     $('.print-stack').focus({preventScroll:true});
     return;
@@ -3045,6 +3599,13 @@ function closePhotos(fromButton=true){
 }
 pile.onclick=()=>openPhotos();
 exitPhotos.onclick=()=>closePhotos();
+window.addEventListener('resize',()=>{
+  if(!photos.hidden && !printGrid.hidden)requestAnimationFrame(()=>{
+    if(photos.hidden || printGrid.hidden)return;
+    const target=printGrid.contains(document.activeElement)?document.activeElement:thumbnails[photoIndex];
+    target?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  });
+},{signal});
 gridButton.onclick=()=>printGrid.hidden?showAllPhotos():inspectPhoto(photoIndex);
 $('.next-print').onclick=()=>showPrint(photoIndex+1);
 $('.prev-print').onclick=()=>showPrint(photoIndex-1);
@@ -3081,6 +3642,11 @@ window.addEventListener('keydown',e=>{
     if(e.key==='Escape')inspectPhoto(photoIndex);
     else if(i>=0&&e.key==='ArrowLeft')thumbnails[wrapPhoto(i-1)].focus();
     else if(i>=0&&e.key==='ArrowRight')thumbnails[wrapPhoto(i+1)].focus();
+    else if(i>=0&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
+      const target=nextRow(thumbnails,e.target,e.key==='ArrowDown'?1:-1);
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
     else if(i>=0&&e.key==='Home')thumbnails[0].focus();
     else if(i>=0&&e.key==='End')thumbnails[countPhotos-1].focus();
     else return;
@@ -3103,8 +3669,19 @@ if(photoRoute())openPhotos(false);
 const counter=$('.counter');
 const {syncCounter} = (() => {
   const products=JSON.parse($('#stock-list').textContent);
+  // The campaign offers only the confirmed Fahrenheit Engine and its four kits.
+  // Restrict even a cached catalog before restoring choices or computing savings.
+  const eligibleEngines={"engine":{"0":45932136464550},"bundle":{"000":56454398935206,"001":56821816656038,"010":56454398967974,"011":56821816688806}};
+  for(const [key,ids] of Object.entries(eligibleEngines)){
+    products[key].variants=products[key].variants.filter(v=>Object.hasOwn(ids,v.picks)&&ids[v.picks]===v.id);
+  }
+  for(const item of Object.values(products)){
+    for(const v of item.variants){
+      if(!v.id||!Number.isFinite(v.price)||v.price<0)v.available=false;
+    }
+  }
   const options={
-    engine:['Engine dial','Fahrenheit °F','Celsius °C'],
+    engine:['Engine dial','Fahrenheit °F'],
     gauge:['Gauge mount','Heat Deflector','Heat Shield'],
     probe:['Probe kit','With charging case','With WiFi Booster']
   };
@@ -3119,8 +3696,7 @@ const {syncCounter} = (() => {
       facts:[
         ['Heat control','Set the dial and the fan feeds the coals just enough air to hold the temperature.'],
         ['Runtime','24+ hours per charge.'],
-        ['Fit','Mounts available for most charcoal grills and smokers. Big Green Egg mount sold separately.','engine'],
-        ['Auto mode','Requires a Giant Grill Gauge or Predictive Thermometer, sold separately.']
+        ['Fit','Mounts available for most charcoal grills and smokers.']
       ]
     },
     gauge:{
@@ -3129,7 +3705,7 @@ const {syncCounter} = (() => {
       facts:[
         ['Display','The large dial measures temperatures up to 1,000°F and pops off its magnetic mount.'],
         ['WiFi','Check the smoker and up to four Predictive Thermometers on your phone from anywhere.'],
-        ['Fit','Mounts available for most grills and smokers.','gauge']
+        ['Fit','Mounts available for most grills and smokers.']
       ]
     },
     probe:{
@@ -3145,8 +3721,8 @@ const {syncCounter} = (() => {
       title:$('.set-name').textContent.trim()||'The Pitmaster Bundle',
       pitch:'I’ve no objection to spendin’ a fine Saturday afternoon beside the smoker. I do, however, like to be at liberty to leave.',
       facts:[
-        ['Engine','Controls the fire for 24+ hours on a charge. Big Green Egg mount sold separately.','engine'],
-        ['Grill Gauge','Measures the heat under the lid and sends readings over WiFi.','gauge'],
+        ['Engine','Controls the fire for 24+ hours on a charge.'],
+        ['Grill Gauge','Measures the heat under the lid and sends readings over WiFi.'],
         ['Thermometer','Eight sensors find the coolest spot in your meat and predict when supper’s ready.']
       ]
     }
@@ -3173,33 +3749,48 @@ const {syncCounter} = (() => {
   };
   const preference='bbq-rustler-choices-v2';
   const words=JSON.parse($('#tag-words').textContent);
+  const stale={};
+  const brief={engine:['Engine °F'],gauge:['Gauge','Gauge Shield'],probe:['Probe','Probe + WiFi']};
+  const full={engine:['Combustion\nEngine °F'],gauge:['Giant Grill\nGauge','Grill Gauge\nHeat Shield'],probe:['Predictive\nThermometer','Thermometer\nWiFi Booster']};
   function saveChoices(){
-    const ids=Object.fromEntries(keys.map(k=>[k,itemFor(k)?.id]));
+    const ids=Object.fromEntries(keys.map(k=>[k,stale[k]??itemFor(k)?.id??null]));
     try{sessionStorage.setItem(preference,JSON.stringify(ids))}catch{}
   }
-  try {
-    const saved=JSON.parse(sessionStorage.getItem(preference)||'{}');
+  let previous=null;
+  try{previous=sessionStorage.getItem(preference)}catch{}
+  if(previous!==null){
+    let saved;
+    try{saved=JSON.parse(previous)}catch{}
     for(const key of keys){
-      const old=products[key].variants.find(v=>v.id && v.id===saved[key] && v.available);
+      if(saved&&typeof saved==='object'&&!Array.isArray(saved)&&!Object.hasOwn(saved,key))continue;
+      const value=saved?.[key],id=typeof value==='string'||typeof value==='number'?Number(value):0;
+      const old=products[key].variants.find(v=>v.id&&Number(v.id)===id&&v.available);
       if(old)picks[key]=Number(old.picks);
+      else{stale[key]=id||-1;picks[key]=-1}
     }
-  } catch {}
+  }
   function updateLinks(){
     for(const key of keys){
-      const link=$('[data-ticket="'+key+'"]'),v=itemFor(key);
-      const amount=v?.available?dollars(v.price):'Sold out';
-      const desc=catalogue[key].title+', '+amount;
+      const link=$('[data-ticket="'+key+'"]'),v=itemFor(key),pick=picks[key];
+      const chooseAgain=!v?.available&&products[key].variants.some(row=>row.available);
+      const amount=v?.available?dollars(v.price):chooseAgain?'Choose':'Sold out';
+      const choice=stale[key]?'Previous choice unavailable':options[key][pick+1];
+      const desc=catalogue[key].title+', '+(key==='probe'&&!stale[key]?'Probe '+choice.replace(/^With /,'with '):choice);
+      const action=v?.available?words.buy+' '+desc+', '+amount+' '+currency:
+        desc+', '+(chooseAgain?'choose an available option':'sold out, view options');
       link.classList.toggle('sold',!v?.available);
-      link.title=v?.available?words.buy+' '+desc:desc;
-      link.setAttribute('aria-description',link.title+' '+currency);
       link.classList.toggle('compact',amount.length>5);
-      if(v?.available){
-        link.href=checkout(v);
-        link.removeAttribute('aria-disabled');
-      }else{
-        link.removeAttribute('href');
-        link.setAttribute('aria-disabled','true');
+      link.title=action;
+      link.removeAttribute('aria-disabled');
+      link.setAttribute('aria-label',action);
+      link.href=v?.available?checkout(v):'#shop/'+key;
+      link.querySelector('span').textContent=full[key][pick]||catalogue[key].title.replace(/ (\S+)$/,'\n$1');
+      let short=link.querySelector('.tag-brief');
+      if(!short){
+        short=make('span','tag-brief');
+        link.querySelector('b').before(short);
       }
+      short.textContent=brief[key][pick]||options[key][0].split(' ')[0];
       link.querySelector('b').textContent=amount;
     }
     // The table invites the reader to compare all in-stock configurations.
@@ -3242,50 +3833,79 @@ const {syncCounter} = (() => {
     value.textContent=saving?dollars(kit.price+saving)+' separately · You save '+dollars(saving):'';
   }
   function priceSelection(){
-    const choice=itemFor(active),ready=choice?.available;
-    const hints=[];
-    if(active==='gauge'||active==='bundle'){
-      hints.push(picks.gauge?'Heat Shield for a hot top mount, as on a kettle grill.':'Heat Deflector for a cooler front or side mount, as on a kamado.');
-    }
-    if(active==='probe')hints.push(picks.probe?'The Booster charges your second-generation probe and adds WiFi.':'Includes a second-generation probe that connects to your phone over Bluetooth.');
-    $('.fit-note').textContent=hints.join(' ');
-    $('.fit-note').hidden=!hints.length;
+    const fields=choicesFor(active),unresolved=fields.some(k=>stale[k]);
+    const choice=itemFor(active),ready=!unresolved&&choice?.available;
     order.disabled=!ready;
-    order.textContent=ready?'Check out  ·  '+dollars(choice.price)+(showCurrency?' '+currency:''):'Sold out';
+    // A mount or probe may only be available with a different companion.
+    const stock=products[active].variants.filter(v=>v.available);
+    const possible=(key,value)=>stock.some(v=>v.picks[fields.indexOf(key)]===value);
+    let prompt=unresolved?'Choose a replacement':'Choose another option';
+    if(active==='bundle'&&!ready&&!unresolved){
+      const mount=possible('gauge',String(picks.gauge)),probe=possible('probe',String(picks.probe));
+      prompt=mount&&probe?'Change mount or probe':!mount&&!probe?'Change mount and probe':
+        mount?'Choose another probe kit':'Choose another mount';
+    }
+    order.textContent=ready?'Check out  ·  '+dollars(choice.price)+(showCurrency?' '+currency:''):stock.length?prompt:'Sold out';
     for(const select of choices.querySelectorAll('select')){
       const key=select.name;
       for(const opt of select.options){
-        const match=products[active].variants.find(v=>v.picks===choicesFor(active).map(k=>k===key?opt.value:picks[k]).join(''));
-        const difference=(match?.price||0)-(choice?.price||0);
-        opt.textContent=options[key][1+Number(opt.value)]+(!match?.available?' (sold out)':difference?'  '+(difference>0?'+':'−')+dollars(Math.abs(difference)):'');
+        if(opt.value==='-1')continue;
+        const match=stock.find(v=>fields.every((k,i)=>
+          k===key?v.picks[i]===opt.value:stale[k]||v.picks[i]===String(picks[k])));
+        const difference=ready&&match?match.price-choice.price:0;
+        opt.disabled=!possible(key,opt.value);
+        const other=key==='gauge'?'probe kit':'mount';
+        const status=match||opt.selected?'':opt.disabled?' (sold out)':' (change '+other+')';
+        opt.textContent=options[key][1+Number(opt.value)]+(difference?'  '+(difference>0?'+':'−')+dollars(Math.abs(difference)):status);
       }
+      const note=select.closest('.choice-row').querySelector('.fit-note');
+      let hint='';
+      if(key==='engine')hint='Big Green Egg mount sold separately. '+(active==='bundle'?
+        'Auto mode uses the Gauge or probe.':'Auto mode requires a Giant Grill Gauge or Predictive Thermometer, sold separately.');
+      if(key==='gauge'&&!stale[key])hint=picks.gauge?'Heat Shield for a hot top mount, as on a kettle grill.':'Heat Deflector for a cooler front or side mount, as on a kamado.';
+      if(key==='probe'&&active==='probe'&&!stale[key])hint=picks.probe?'The Booster charges your second-generation probe and adds WiFi.':'Includes a second-generation probe that connects to your phone over Bluetooth.';
+      note.textContent=hint;note.hidden=!hint;
+      if(hint)select.setAttribute('aria-describedby',note.id);
+      else select.removeAttribute('aria-describedby');
     }
+    showSavings();
   }
   function printBill(key){
     const item=catalogue[key];
     title.textContent=item.title;
     $('.drawl').textContent='“'+item.pitch+'”';
     parts.replaceChildren();
-    for(const [label,value,guide] of item.facts){
-      const detail=make('dd','',value);
-      if(guide){
-        const link=make('a','fit-guide','Fit guide');
-        link.href=fitGuides[guide];
-        link.target='_blank';link.rel='noopener noreferrer';
-        link.setAttribute('aria-label',catalogue[guide].title+' fit guide (opens in a new tab)');
-        detail.append(' ',link);
-      }
-      parts.append(make('dt','',label),detail);
-    }
+    for(const [label,value] of item.facts)parts.append(make('dt','',label),make('dd','',value));
     choices.replaceChildren();
     for(const name of choicesFor(key)){
-      const [what,a,b]=options[name],label=make('label','',what);
-      const select=document.createElement('select');
-      select.name=name;
-      select.add(new Option(a,'0'));select.add(new Option(b,'1'));select.value=String(picks[name]);
-      select.onchange=()=>{picks[name]=Number(select.value);saveChoices();
-        priceSelection();updateLinks();showSavings()};
-      label.append(select);choices.append(label);
+      const [what,a,b]=options[name],row=make('div','choice-row'),caption=make('div','choice-name');
+      const select=document.createElement('select'),label=make('label','',what),note=make('p','fit-note');
+      select.name=name;select.id='rr-choice-'+name;label.htmlFor=select.id;
+      note.id=select.id+'-hint';
+      caption.append(label);
+      if(fitGuides[name]){
+        const link=make('a','fit-guide','Fit guide');
+        link.href=fitGuides[name];
+        link.target='_blank';link.rel='noopener noreferrer';
+        link.setAttribute('aria-label',catalogue[name].title+' fit guide (opens in a new tab)');
+        caption.append(link);
+      }
+      if(stale[name]){
+        const invalid=new Option('Unavailable · reselect','-1');
+        invalid.disabled=true;select.add(invalid);
+      }
+      select.add(new Option(a,'0'));
+      if(b)select.add(new Option(b,'1'));
+      select.value=String(picks[name]);
+      select.disabled=!b&&!stale[name];
+      select.onchange=()=>{
+        if(select.value!=='0'&&(!b||select.value!=='1'))return;
+        delete stale[name];picks[name]=Number(select.value);
+        select.querySelector('option[value="-1"]')?.remove();
+        if(!b)select.disabled=true;
+        saveChoices();priceSelection();updateLinks();
+      };
+      row.append(caption,select,note);choices.append(row);
     }
     offer.hidden=key==='bundle';
     priceSelection();
@@ -3446,7 +4066,11 @@ const {syncCounter} = (() => {
   }
   for(const tag of table.querySelectorAll('a[data-ticket]')){
     tag.addEventListener('click',event=>{
-      if(!event.detail||event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      if(event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      if(tag.hash==='#shop/'+tag.dataset.ticket){
+        event.preventDefault();visit(tag.dataset.ticket);return;
+      }
+      if(!event.detail)return;
       const bounds=tag.getBoundingClientRect();
       if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom){
         event.preventDefault();visit(tag.dataset.ticket);
@@ -3467,7 +4091,7 @@ const {syncCounter} = (() => {
     e.preventDefault();
     if(!catalogue[active])return;
     const v=itemFor(active);
-    if(!v?.available)return;
+    if(order.disabled||!v?.available)return;
     location.assign(checkout(v));
   };
   updateLinks();
@@ -3481,10 +4105,104 @@ const {showCookbook,closeCookbook}=(()=>{
   const scroll=$('.cookbook-scroll'),spread=$('.cookbook-spread'),board=$('.turn-recipe'),
     chart=$('.hold-chart'),movie=$('.oven-motion'),zoom=$('.read-larger');
   const single=matchMedia('(max-width:750px), (orientation:portrait) and (max-width:940px), (max-height:500px)');
-  const desk=$('.cookbook-desk'),copy=$('.cook-copy'),toggle=$('.view-text'),share=$('.share-recipe');
+  const desk=$('.cookbook-desk'),copy=$('#cook-copy'),toggle=$('.view-text'),share=$('.share-recipe');
   const message=$('.share-status'),address=$('.recipe-address'),bookLabel=scroll.getAttribute('aria-label');
   const recipeURL=new URL(location.pathname+'#recipe',location.origin).href;
   let messageTimer;
+  // The method and chart are already in the document. If the scans are slow,
+  // let the reader start, then leave the choice of format in their hands.
+  const plates=[...spread.querySelectorAll('.oven-ink')];
+  const method=spread.querySelector('.recipe-method');
+  let timer,saveFrame=0,restoreFrame=0,waiting=false,record=null;
+  const good=el=>el.complete&&el.naturalWidth>0;
+  const lost=()=>plates.some(el=>el.complete&&!el.naturalWidth);
+  const stamp=()=>{
+    if(cookbook.hidden)return null;
+    const box=scroll.getBoundingClientRect(),y=box.y+box.height*.4,x=box.x+box.width*.5;
+    const text=!copy.hidden;
+    let target=copy;
+    if(!text){
+      const other=chart.getBoundingClientRect();
+      target=(single.matches?y>=other.top-5:x>other.left+5)?chart:method;
+    }
+    const rect=target.getBoundingClientRect();
+    if(!rect.height||!rect.width)return null;
+    const part=v=>Math.max(0,Math.min(1,v));
+    return {text,zoom:scroll.classList.contains('enlarged'),chart:target===chart,
+      x:part((x-rect.x)/rect.width),y:part((y-rect.y)/rect.height),top:scroll.scrollTop<3};
+  };
+  const position=pose=>{
+    if(!pose||pose.text===copy.hidden||cookbook.hidden)return;
+    const box=scroll.getBoundingClientRect(),target=pose.text?copy:pose.chart?chart:method;
+    const r=target.getBoundingClientRect();
+    scroll.scrollBy({left:pose.text?0:r.x+pose.x*r.width-(box.x+box.width*.5),
+      top:pose.top&&!pose.chart?-scroll.scrollTop:r.y+pose.y*r.height-(box.y+box.height*.4),behavior:'instant'});
+  };
+  const remember=()=>{
+    if(restoreFrame||cookbook.hidden||cookbook.classList.contains('unfolding'))return;
+    cancelAnimationFrame(saveFrame);saveFrame=requestAnimationFrame(()=>{if(!restoreFrame&&!cookbook.hidden)record=stamp()});
+  };
+  const resized=()=>{
+    if(cookbook.hidden)return;
+    clearTimeout(timer);
+    cancelAnimationFrame(saveFrame);cancelAnimationFrame(restoreFrame);
+    const pose=record||stamp();
+    finishMotion();
+    cookbook.classList.toggle('scroll-mode',single.matches);
+    restoreFrame=requestAnimationFrame(()=>{
+      restoreFrame=0;position(pose);remember();
+      if(waiting)arm();
+    });
+  };
+  scroll.addEventListener('scroll',remember,{signal,passive:true});
+  window.addEventListener('resize',resized,{signal,passive:true});
+  const waitLabel=()=>{
+    if(!toggle)return;
+    toggle.textContent=copy.hidden?toggle.dataset.copy:lost()?'Retry pages':toggle.dataset.pages;
+  };
+  function readable(){
+    clearTimeout(timer);waiting=false;
+    if(!cookbook.hidden&&copy.hidden)setReading(true);
+    waitLabel();
+  }
+  function arm(){
+    clearTimeout(timer);
+    if(cookbook.hidden||!copy.hidden)return;
+    waiting=!plates.every(good);
+    if(waiting)timer=setTimeout(()=>{
+      if(!waiting||cookbook.hidden||!copy.hidden)return;
+      // Never move someone already studying a readable first sheet.
+      if(!good(plates[0])||(!single.matches&&!good(plates[1]))||lost())readable();
+    },650);
+  }
+  for(const image of plates){
+    image.addEventListener('error',()=>{if(!cookbook.hidden&&lost())readable()},{signal});
+    image.addEventListener('load',()=>{if(plates.every(good)){waiting=false;clearTimeout(timer)}waitLabel()},{signal});
+  }
+  function switchFormat(){
+    if(!copy.hidden&&lost()){
+      for(const el of plates.filter(e=>!good(e))){
+        // Re-select the same public asset after a failed request.
+        const src=el.getAttribute('src'),set=el.getAttribute('srcset');
+        el.removeAttribute('srcset');el.removeAttribute('src');
+        if(set)el.setAttribute('srcset',set);
+        el.setAttribute('src',src);
+      }
+    }
+    setReading(copy.hidden);
+    if(copy.hidden)arm();
+    remember();scroll.focus({preventScroll:true});
+  }
+  const saveVisit=()=>{
+    if(cookbook.hidden||!recipeRoute())return;
+    try{history.replaceState({...history.state,rrRecipeSpot:stamp()},'',location.href)}catch{}
+  };
+  $('.to-crouton')?.addEventListener('click',saveVisit,{signal});
+  window.addEventListener('pagehide',saveVisit,{signal});
+  signal.addEventListener('abort',()=>{
+    cancelAnimationFrame(saveFrame);cancelAnimationFrame(restoreFrame);clearTimeout(timer);
+  },{once:true});
+
   function resetSharing(){
     clearTimeout(messageTimer);message.hidden=address.hidden=true;
   }
@@ -3497,13 +4215,14 @@ const {showCookbook,closeCookbook}=(()=>{
     }
     desk.hidden=zoom.hidden=on;
     copy.hidden=!on;
-    toggle.textContent=on?toggle.dataset.pages:toggle.dataset.copy;
+    waitLabel();
+    if(on){waiting=false;clearTimeout(timer)}
     scroll.setAttribute('aria-label',on?toggle.dataset.label:bookLabel);
     if(!on&&!cookbook.hidden){layout();observer.observe(chart)}
     scroll.scrollTop=scroll.scrollLeft=0;
   }
   if(toggle&&copy&&share){
-  toggle.onclick=()=>{setReading(copy.hidden);scroll.focus({preventScroll:true})};
+  toggle.onclick=switchFormat;
   $('.print-recipe').onclick=()=>{resetSharing();window.print()};
   if(!navigator.share)share.textContent=share.dataset.copy;
   share.onclick=async()=>{
@@ -3549,9 +4268,10 @@ const {showCookbook,closeCookbook}=(()=>{
     const before=spread.getBoundingClientRect();
     const px=((x??innerWidth/2)-before.x)/before.width,py=((y??innerHeight/2)-before.y)/before.height;
     scroll.classList.toggle('enlarged',on);
-    if(on)for(const ink of spread.querySelectorAll('.oven-ink'))ink.sizes=Math.ceil(ink.clientWidth)+'px';
+    if(on)for(const ink of plates)ink.sizes=Math.ceil(ink.clientWidth)+'px';
     zoom.setAttribute('aria-pressed',String(on));
     zoom.textContent=on?'Fit pages':'Enlarge';
+    remember();
     if(x===undefined&&!single.matches){scroll.scrollLeft=scroll.scrollTop=0;return}
     const after=spread.getBoundingClientRect(),frame=scroll.getBoundingClientRect();
     scroll.scrollBy({left:after.x+px*after.width-(x??frame.width/2),top:after.y+py*after.height-(y??frame.y+frame.height/2),behavior:'instant'});
@@ -3563,7 +4283,7 @@ const {showCookbook,closeCookbook}=(()=>{
     magnify(false);
     scroll.scrollTop=scroll.scrollLeft=0;
   }
-  single.addEventListener('change',()=>{if(!cookbook.hidden)layout()},{signal});
+  single.addEventListener('change',resized,{signal});
   function pickup(){
     const src=recipeLink.getBoundingClientRect(),dest=spread.getBoundingClientRect();
     const flat=single.matches,style=getComputedStyle(recipeLink);
@@ -3587,13 +4307,22 @@ const {showCookbook,closeCookbook}=(()=>{
     if(!atTable)showTable(false);
     if(fromTable)try{history.pushState({rrCookbook:true,rrPage:0},'','#recipe')}catch{}
     table.inert=true;
-    for(const image of spread.querySelectorAll('.oven-ink'))if(!single.matches||image.closest('.recipe-method'))image.loading='eager';
+    for(const [i,image] of plates.entries()){
+      image.fetchPriority=i && single.matches?'low':'high';
+      image.loading='eager';
+    }
     cookbook.hidden=false;
     root.classList.add('reading-recipe');
     layout();
-    if(fromTable&&!reduce.matches&&spread.animate)pickup();
-    scroll.focus({preventScroll:true});
+    const point=fromTable?null:history.state?.rrRecipeSpot;
     observer.observe(chart);
+    if(point?.text)setReading(true);
+    else if(point?.zoom)magnify(true);
+    else if(fromTable&&!reduce.matches&&spread.animate)pickup();
+    scroll.focus({preventScroll:true});
+    if(point)position(point);
+    record=point||null;
+    remember();arm();
   }
   function closeCookbook(fromButton=true){
     if(cookbook.hidden)return;
@@ -3605,6 +4334,8 @@ const {showCookbook,closeCookbook}=(()=>{
     if(movie.readyState)movie.currentTime=0;
     played=false;
     cookbook.classList.remove('holding');
+    clearTimeout(timer);waiting=false;record=null;
+    cancelAnimationFrame(restoreFrame);restoreFrame=0;
     cookbook.hidden=true;
     resetSharing();
     setReading(false);
@@ -3658,7 +4389,10 @@ const {showCookbook,closeCookbook}=(()=>{
   }
   function leave(){
     if(history.state?.rrScreen)history.back();
-    else exit();
+    else {
+      if(location.hash==='#film')try{history.replaceState({...history.state,rrScreen:false},'',location.pathname+location.search)}catch{}
+      exit();
+    }
   }
   ticket.onclick=()=>enter(true);
   back.onclick=leave;
@@ -3666,14 +4400,25 @@ const {showCookbook,closeCookbook}=(()=>{
   room.onclick=e=>{if(e.target===room)leave()};
   room.onkeydown=e=>e.stopPropagation();
   window.addEventListener('popstate',e=>{
-    if(e.state?.rrScreen&&location.hash==='#film')enter(false);
+    if(location.hash==='#film')enter(false);
     else if(room.open)exit();
   },{signal});
+  const restoreScreen=()=>{
+    if(location.hash==='#film'){
+      if(!atTable&&!zoomingTable)showTable(false,false);
+      if(zoomingTable)requestAnimationFrame(()=>{if(location.hash==='#film' && !signal.aborted)enter(false)});
+      else enter(false);
+    }else if(room.open)exit();
+  };
+  if(location.hash==='#film')restoreScreen();
+  window.addEventListener('hashchange',restoreScreen,{signal});
+  window.addEventListener('pageshow',restoreScreen,{signal});
   window.addEventListener('pagehide',()=>{if(room.open)exit()},{signal});
   signal.addEventListener('abort',()=>{if(room.open)exit()},{once:true});
 }
 
     root.classList.remove('bootstrap');
+    if(history.state?.rrLayer)queueMicrotask(restoreLayer);
   }
   document.querySelectorAll('.rr').forEach(setup);
   document.addEventListener('shopify:section:load', (e) => setup(e.target.querySelector('.rr')));
