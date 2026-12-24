@@ -6181,3 +6181,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  background:transparent;transform-origin:50% 50%;
  transform:scale(calc(var(--rr-film-zoom,1) * 1.004))
 }
+
+/* Spread the tabletop across spare phone width while keeping its height fixed.
+   The cords are measured from these item and tag positions. */
+@media (max-aspect-ratio:4/5) and (max-width:700px) {
+ .rr .still-life{--room:clamp(0px,50vw - 50cqw,40cqw);--scale:41cqw;--cover-size:50cqw}
+ .rr .table-book{left:calc(30.5% - .42 * var(--room));top:34.3%}
+ .rr .contact-prints{left:34%;top:5.4%;--angle:-9deg;width:29.5cqw}
+ .rr .table-scene .gear.gauge{left:calc(77.5% + .40 * var(--room));top:12%;--tag-x:-7;--tag-y:83}
+ .rr .little-book{left:calc(78% + .25 * var(--room));top:49%;--lean:7deg;width:clamp(29cqw,24vw,32cqw)}
+ .rr .admission{left:calc(31% - .12 * var(--room));top:60.9%;transform:translate(-50%,-50%) rotate(-3deg)}
+ .rr .table-scene .gear.engine{left:calc(28% - .39 * var(--room));top:81.1%;--angle:62deg;--tag-x:43;--tag-y:92}
+ .rr .table-scene .gear.probe{left:calc(75.2% + .32 * var(--room));top:76.6%;--angle:231deg;--tag-x:5;--tag-y:82}
+ .rr .table-scene .buy-set{left:calc(50% - min(45vw,78cqw));top:104.5%}
+ .rr #desk-insert{left:calc(50% + min(44vw,76cqw) - var(--sheet-w));--sheet-w:min(34.3vw,43cqw);top:98.3%}
+}
+@media (max-aspect-ratio:4/5) and (max-width:700px) and (max-height:555px) {
+ .rr .table-scene .buy-set{top:106%}
+ .rr #desk-insert{top:103%;--sheet-w:min(35.5vw,47cqw)}
+}
