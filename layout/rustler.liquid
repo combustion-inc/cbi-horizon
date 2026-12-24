@@ -32,6 +32,7 @@
     <link rel="preload" href="{{ rr_assets }}rr-garamond.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ rr_assets }}rr-garamond-i.woff2" as="font" type="font/woff2" crossorigin>
     {{ 'rustler.css' | asset_url | stylesheet_tag }}
+    {{ 'rustler.js' | asset_url | preload_tag: as: 'script' }}
     <link rel="preload" as="image" fetchpriority="high"
       imagesizes="(max-aspect-ratio:4/5) min(51.45vw, calc(27.3vh - 34px)), min(35.8vw, 44.3vh)"
       imagesrcset="{{ 'rr-lp-cover-480.webp' | asset_url }} 480w, {{ 'rr-lp-cover-600.webp' | asset_url }} 600w, {{ 'rr-lp-cover-768.webp' | asset_url }} 768w, {{ 'rr-lp-cover-1080.webp' | asset_url }} 1080w, {{ 'rr-lp-cover-1350.webp' | asset_url }} 1350w">
@@ -59,6 +60,14 @@
     </style>
     <script src="{{ 'rustler.js' | asset_url }}" fetchpriority="high" defer></script>
     <script>
+      {% if page.handle == 'bbq-rustler' and request.design_mode != true %}
+      // This standalone reader goes straight to Shopify checkout. It has no
+      // Rebuy cart or Stamped reviews. Use the loaders' existing instance
+      // checks to skip both widget bundles without filtering other app scripts.
+      window.Rebuy = window.Rebuy || {};
+      window.Rebuy._status = window.Rebuy._status || 'disabled';
+      window.StampedFn = window.StampedFn || {};
+      {% endif %}
       // Keep readers on the book domain. Markets still localizes prices and checkout.
       window.__XGEO_AUTO_REDIRECTS_INITIALIZED = true;
       // Return to the same recipe or chapter after a country switch.
