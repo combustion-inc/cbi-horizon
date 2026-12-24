@@ -867,6 +867,7 @@ function pageLabel(n) {
   const label =
     first === 0 ? (platesOnly ? 'Chapter I' : 'Turn the page') : platesOnly ? (leaves[n].dataset.numeral ? 'Chapter ' + leaves[n].dataset.numeral : leaves[n].dataset.section) :
       single && !joined(n) ? 'Page ' + n : 'Pages ' + first + '–' + (first + 1);
+  position.parentElement.classList.remove('at-end');
   if (list.includes(last) && rearCase) {
     position.textContent = 'Close book';
     position.setAttribute('aria-label','Close the book');
@@ -1179,6 +1180,7 @@ function endControls() {
   back.disabled=forward.disabled=false;
   back.setAttribute('aria-label','Reopen to the last page');
   forward.setAttribute('aria-label','Back to the table');
+  position.parentElement.classList.add('at-end');
   position.textContent='Reopen';
   position.setAttribute('aria-label',back.getAttribute('aria-label'));
   $('.spoken').textContent='Back cover. Reopen the book or return to the table.';
@@ -1187,6 +1189,7 @@ function releaseRear(){
   if (!rear) return;
   cancelAnimationFrame(rear.frame);
   rear=null;
+  position.parentElement.classList.remove('at-end');
   rearCase.hidden=true;
   camera.classList.remove('closing-rear','rear-shut','rear-facing');
   volume.removeAttribute('inert');

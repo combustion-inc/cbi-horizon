@@ -5613,7 +5613,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .rr .cookbook .cook-controls{gap:clamp(7px,2vw,15px);flex:1;justify-content:flex-end}
  .rr .cookbook .counter-head{column-gap:6px;font-size:clamp(16px,4.5vw,19px)}
 }
-@media(max-width:420px){
+@media(max-width:480px){
  .rr .cook-controls .to-crouton .compact-link{display:inline}
  .rr .cook-controls .to-crouton .full-link{display:none}
  .rr .cookbook .cook-controls{justify-content:space-between;max-width:76vw}
@@ -5690,3 +5690,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 91%,transparent);
  mask-composite:intersect
 }
+/* Two destinations on the back cover. Each label is part of its arrow. */
+.rr .stepper .end-option,.rr .stepper.at-end button.position{display:none}
+.rr[data-openings].bound .stepper.at-end button:is(.back,.forward){
+  display:flex;align-items:center;justify-content:center;gap:8px;min-width:94px;
+  min-height:44px;white-space:nowrap;padding-inline:3px
+}
+.rr .stepper.at-end .end-option{display:inline;font:italic 18px/1.1 var(--type);letter-spacing:0}
+.rr[data-openings].bound.handset.single .stepper.at-end{gap:clamp(20px,7vw,44px)}
+.rr.handset.single .stepper.at-end .end-option{font-size:17px}
+.rr .gallery-grid figcaption a{color:inherit;font:inherit;text-decoration:none;text-align:inherit}
+.rr .gallery-grid figcaption a::before{content:"";position:absolute;inset:-.55em 0}
