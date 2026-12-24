@@ -239,6 +239,10 @@ const halfTone=[87,80,850,464];
 const pictureTrims={
  "a-cup-of-coffee": [96, 78, 832, 468], "two-cooks": [111, 66, 802, 423], "workshop-cut": [188, 73, 648, 1152], "the-missing-pages": [100, 67, 824, 464], "charcoal": [104, 64, 816, 459], "finish-your-chew": [100, 65, 824, 464],
  'in-the-saddle':[87,86,850,447],
+ 'dolly-track':[87,80,850,464],
+ 'empty-sky':[98,705,828,466],
+ 'pendleton':[87,80,850,464],
+ 'card-table':[87,80,850,464],
  'two-takes':[104,542,816,431],
  'in-the-workshop':[199.5,80,625,1111],
  'a-fire-in-the-egg':[87,80,850,1100],
@@ -306,7 +310,7 @@ function varnish(host,leaf,kind){
   gloss.style.setProperty('--falloff',(h*.82/14.10).toFixed(2)+'%');
  } else if(kind==='painting'||kind==='endpainting'){
   gloss.style.clipPath=plateShape(kind==='endpainting'?[103,143,818,1091]:[116,104,792,1056],false);
-  if(kind==='painting')host.style.setProperty('--picture-edge',gloss.style.clipPath);
+  host.style.setProperty('--picture-edge',gloss.style.clipPath);
  }
  leaf._varnish=phase=>{
   if(phase<=0||reduce.matches){gloss.style.removeProperty('--reflection-x');gloss.style.removeProperty('--veiling');gloss.style.removeProperty('--diameter');return}
@@ -1060,7 +1064,7 @@ const fromHash = () => {
   if (live >= 0) return live;
   if (platesOnly) {
     // Keep bookmarks from the longer Diablo Canyon proof working.
-    const aliases = {"a-considerable-apparatus": "a-cup-of-coffee", "a-saturday-afternoon": "meet-mr-stall", "the-optical-bench": "a-cup-of-coffee", "riding-the-light": "a-cup-of-coffee", "in-the-reflection": "a-cup-of-coffee", "under-wraps": "two-cooks", "a-few-more-pages": "cracking-the-egg", "an-hour-of-smoke": "cracking-the-egg", "under-the-hamburgers": "workshop-cut", "in-the-workshop": "workshop-cut", "the-last-take": "workshop-cut", "the-underside": "fitting-the-egg", "a-fire-in-the-egg": "fitting-the-egg", "a-poor-use-of-daylight": "big-green-egg-of-arabia", "how-long-to-hold-it": "big-green-egg-of-arabia", "a-match-in-the-desert": "big-green-egg-of-arabia", "two-sunrises": "charcoal", "a-lone-harmonica": "charcoal", "kitchen-plate": "a-jury-of-my-own-choosing", "three-men": "a-jury-of-my-own-choosing", "between-takes": "finish-your-chew", "the-verdict": "finish-your-chew", "ill-call-it": "a-jury-of-my-own-choosing", "the-gallows": "first-time", "a-saturday-off": "saturday", "the-countdown": "first-time", "over-black": "first-time", "in-the-street": "first-time", "in-good-company": "cast-and-crew", "behind-the-camera": "cast-and-crew", "in-the-garden": "cast-and-crew", "the-afternoon-sun": "cast-and-crew", "three-chairs": "cast-and-crew", "one-more-day": "a-detour", "diablo-canyon": "cowboy", "diablo-canyon-plate": "in-the-saddle", "two-dollies": "finish-your-chew", "the-reception": "finish-your-chew", "freight": "the-walk", "the-walk-to-the-kitchen": "a-jury-of-my-own-choosing", "alone": "the-walk", "exteriors": "cowboy", "my-direction": "the-walk"};
+    const aliases = {"a-considerable-apparatus": "a-cup-of-coffee", "a-saturday-afternoon": "meet-mr-stall", "the-optical-bench": "a-cup-of-coffee", "riding-the-light": "a-cup-of-coffee", "in-the-reflection": "a-cup-of-coffee", "under-wraps": "two-cooks", "a-few-more-pages": "cracking-the-egg", "an-hour-of-smoke": "cracking-the-egg", "under-the-hamburgers": "workshop-cut", "in-the-workshop": "workshop-cut", "the-last-take": "workshop-cut", "the-underside": "fitting-the-egg", "a-fire-in-the-egg": "fitting-the-egg", "a-poor-use-of-daylight": "big-green-egg-of-arabia", "how-long-to-hold-it": "big-green-egg-of-arabia", "a-match-in-the-desert": "big-green-egg-of-arabia", "two-sunrises": "charcoal", "a-lone-harmonica": "pan-of-water", "kitchen-plate": "a-jury-of-my-own-choosing", "three-men": "a-jury-of-my-own-choosing", "between-takes": "finish-your-chew", "the-verdict": "finish-your-chew", "ill-call-it": "a-jury-of-my-own-choosing", "the-gallows": "first-time", "a-saturday-off": "finish-your-chew", "the-countdown": "first-time", "over-black": "first-time", "in-the-street": "first-time", "in-good-company": "cast-and-crew", "behind-the-camera": "cast-and-crew", "in-the-garden": "cast-and-crew", "the-afternoon-sun": "card-table", "three-chairs": "cast-and-crew", "one-more-day": "a-detour", "diablo-canyon": "cowboy", "diablo-canyon-plate": "in-the-saddle", "two-dollies": "finish-your-chew", "the-reception": "finish-your-chew", "freight": "the-walk", "the-walk-to-the-kitchen": "a-jury-of-my-own-choosing", "alone": "the-walk", "exteriors": "cowboy", "my-direction": "the-walk", "riding": "dolly-track", "saturday": "finish-your-chew"};
     if (Object.hasOwn(aliases,name)) return Math.max(0,leaves.findIndex(l=>l.id===aliases[name]));
   }
   const id = Object.hasOwn(previousIds,name) ? previousIds[name] : name;
@@ -2104,6 +2108,12 @@ for(const leaf of leaves.filter(el=>el.classList.contains('canyon-leaf'))){
 // The photograph can yield a little room first. Only a still-crowded page
 // needs a smaller scale. Keep the controls outside this calculation.
 const fittedLeaves=new WeakMap();
+// Type that arrives after a page was fitted changes its measure. Fit again.
+let typeArrivals=0;
+document.fonts.addEventListener('loadingdone',()=>{
+ typeArrivals++;
+ for(const page of leaves)if(page.classList.contains('show'))fitPage(page);
+},{signal});
 function fitLeaf(page,view){
  if(largerType && page.matches('.canyon-leaf') && page.querySelector('.transcript')){
    fittedLeaves.delete(page);
@@ -2111,7 +2121,7 @@ function fitLeaf(page,view){
    return;
  }
  if(view===page || !single || !root.classList.contains('handset') || !page.clientHeight || page.classList.contains('without-print'))return;
- const key=[page.clientWidth,page.clientHeight,innerWidth,innerHeight,document.fonts.status].join('/');
+ const key=[page.clientWidth,page.clientHeight,innerWidth,innerHeight,document.fonts.status,typeArrivals].join('/');
  if(fittedLeaves.get(page)===key && view.scrollHeight<=view.clientHeight)return;
  fittedLeaves.set(page,key);
  const set=n=>view.style.setProperty('--leaf-scale',n);
@@ -2125,10 +2135,10 @@ function fitLeaf(page,view){
    };
    const width=page.clientWidth, height=page.clientHeight;
    const regular=Math.min(width*.05,Math.sqrt(width*height)*.0355);
-   // Let a short column use the space above the folio. Keep a common
-   // ceiling by width and leave standalone illustrations at their own scale.
-   const textPage=view.querySelector('.transcript p[data-copy]') && page.id!=='first-time';
-   let lo=regular*.83,hi=textPage?Math.min(width*.054,regular*1.15):regular*1.05;
+   // One ceiling for every page of text, so the type holds still as the
+   // pages turn. Standalone illustrations keep their own scale.
+   const textPage=view.querySelector('.transcript p[data-copy]');
+   let lo=regular*.83,hi=regular*(textPage?1.02:1.05);
    let type=hi;
    if(!measure(hi,1.245)){
      for(let i=0;i<6;i++){
@@ -2147,7 +2157,7 @@ function fitLeaf(page,view){
      if(base>1&&spare>2){
        // A larger drop cap can change the wraps. If that happens, keep the
        // best line height that still fits, including the page number.
-       let line=1.245, top=Math.min(height>1.7*width?1.38:1.34,line+1.18*(spare-1)/base);
+       let line=1.245, top=Math.min(1.3,line+1.18*(spare-1)/base);
        if(!measure(type,top)){
          for(let i=0;i<5 && top-line>.003;i++){
            const mid=(line+top)/2;
@@ -4384,31 +4394,21 @@ const {showCookbook,closeCookbook}=(()=>{
 })();
 
 
-// A trip to the screening room is a single browser history entry. Never
-// contact YouTube on arrival, including when restoring a saved reader page.
-{
-  const ticket=$('.admission'), room=$('#screening'), screen=$('.screen');
+// With a film set, the ticket is a plain link to YouTube and there is no
+// screening room. Until then it opens a Coming soon card, which is a single
+// browser history entry.
+if($('#screening')){
+  const ticket=$('.admission'), room=$('#screening');
   const back=$('.leave-screening');
   function enter(push){
     if(room.open || !atTable || zoomingTable) return;
     if(push)try{history.pushState({...history.state,rrScreen:true},'','#film')}catch{}
-    if(screen && /^[\w-]{11}$/.test(room.dataset.film)){
-      const player=document.createElement('iframe');
-      player.title=$('#film-name').textContent;
-      player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen=true;
-      player.referrerPolicy='strict-origin-when-cross-origin';
-      player.src='https://www.youtube-nocookie.com/embed/'+room.dataset.film+'?playsinline=1&rel=0&autoplay='+(push?'1':'0');
-      screen.replaceChildren(player);
-    }else{
-      const poster=room.querySelector('template');
-      if(poster)poster.replaceWith(poster.content.cloneNode(true));
-    }
+    const poster=room.querySelector('template');
+    if(poster)poster.replaceWith(poster.content.cloneNode(true));
     room.showModal();
     back.focus({preventScroll:true});
   }
   function exit(){
-    screen?.replaceChildren();
     room.close();
     ticket.focus({preventScroll:true});
   }

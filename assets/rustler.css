@@ -4643,7 +4643,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr .admission{
  position:absolute;left:55.1%;top:96%;width:max(80px,calc(.52 * var(--cover-size)));min-height:44px;
  display:grid;place-items:center;transform:translate(-50%,-50%) rotate(4deg);padding:0;
- background:none;z-index:6;touch-action:manipulation;cursor:pointer;
+ background:none;text-decoration:none;z-index:6;touch-action:manipulation;cursor:pointer;
  filter:drop-shadow(.2px 1.4px .5px #230e05da) drop-shadow(1.2px 3px 3px #140901bd);
 }
 .rr .admission svg{pointer-events:none}
@@ -4675,16 +4675,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  font:italic 500 clamp(17px,1.6vw,24px) var(--type);color:inherit;min-height:44px;cursor:pointer}
 .rr .leave-screening span{margin-right:.24em}
 .rr #film-name{font:500 clamp(22px,min(6.6vw,5dvh),52px)/1.05 var(--type);color:inherit;text-align:center;margin:0}
-.rr .screen{width:min(96vw,calc((100dvh - 176px)*1.7778),1680px);min-width:200px;aspect-ratio:16/9;min-height:200px;background:#080706}
-.rr .screen iframe{display:block;width:100%;height:100%;border:none}
-.rr .youtube-link{color:inherit;font-size:17px;text-decoration:underline}
 .rr .advance-bill{text-align:center}
 .rr .advance-bill img{height:min(56dvh,90vw);width:auto;max-width:82vw;object-fit:contain;display:block;margin:auto}
 .rr .advance-bill p{font:italic 500 clamp(21px,3vw,36px) var(--type);margin:2.2dvh 0 0}
 @media(max-height:520px){
  .rr #screening .house{padding-top:45px;padding-bottom:6px;gap:5px}
  .rr #film-name{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
- .rr .screen{width:min(94vw,calc((100dvh - 86px)*1.7778))}
  .rr .advance-bill p{margin-top:6px}
 }
 @media(max-aspect-ratio:4/5) and (max-height:645px){
@@ -5510,7 +5506,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  position:absolute;top:50%;left:50%;height:26%;transform:translate(-43%,-50%);stroke:#fff1d5;filter:drop-shadow(0 1px 2px #22140766)
 }
 .rr[data-openings] #the-missing-pages.five-leaf .playline{position:absolute;width:100%;color:#3e2919}
-.rr[data-openings] #the-missing-pages.five-leaf #egg-tab{left:25%;width:50%;top:64.25%;--lean:-5deg;animation:none}
+.rr[data-openings] #the-missing-pages.five-leaf #egg-tab{left:29.5%;width:41%;top:68.4%;--lean:-5deg;animation:none}
 .rr[data-openings] #the-missing-pages.five-leaf #egg-tab .slip-stack{animation:none}
 .rr[data-openings] #the-missing-pages.five-leaf .unfold-pages{
  display:block;position:absolute;top:89.5%;width:100%;text-align:center;color:var(--wine);font:italic 505 3.15cqw/1.2 var(--type);
@@ -5520,7 +5516,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .leaf-content{display:flex}
 /* Leave room for the tilted foldout to rise above its box. */
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .transcript{
- padding-bottom:4.5cqw;font-size:min(var(--dc-type,4.3cqw),4.4cqw)
+ padding-bottom:4.5cqw;font-size:min(var(--dc-type,4.3cqw),5.1cqw)
 }
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf #egg-tab{position:relative;flex:none;left:auto;top:auto;align-self:center;margin:auto auto 0;width:51%}
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .unfold-pages{position:static;flex:none;margin-top:3.2cqw;font-size:clamp(13px,4cqw,22px)}
@@ -5565,7 +5561,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr[data-openings].handset.single .five-leaf:is(#a-jury-of-my-own-choosing,#big-green-egg-of-arabia) .story-name{font-size:min(1.84em,7.8cqw)}
 @media (max-height:575px) and (orientation:portrait), (orientation:landscape) and (max-height:500px){
  .rr[data-openings].handset.single.bound .sheets > .five-leaf:is(#the-missing-pages,.dc-cinema,.dc-compare):not(#workshop-cut) .plate-window{width:89%;margin-top:3.7cqw}
- .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf #egg-tab{width:43%}
+ .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf #egg-tab{width:39%}
  .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .unfold-pages{margin-top:2.8cqw}
  .rr[data-openings].handset.single #charcoal :is(.playline,.other-sun){font-size:3.42cqw}
 }
@@ -6095,21 +6091,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 /* Follow the final shot. The printed line leads into the drawing. */
 .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript{
- margin:12cqw 11% 0 10%;text-align:left;flex:none
+ margin:0 7.8% 0 6.4%;text-align:justify;flex:none
 }
 .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript p[data-copy]{
- text-align:left;text-align-last:left;text-indent:1.24em;text-wrap:pretty
+ text-align:justify;text-align-last:left;text-indent:0;text-wrap:wrap
 }
 .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript p[data-copy]+p[data-copy]{
- font-size:inherit;margin-top:.13em
+ font-size:inherit;margin-top:.19lh;text-indent:1.2em
 }
-.rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript em{font-style:normal}
 .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript .drawing{
- display:block;width:94%;max-width:100%;height:auto;margin:1.05em auto 0
+ display:block;width:72%;max-width:100%;height:auto;margin:.5em auto .3em
 }
 .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript .end{
- text-align:center;margin:1.05em 0 0;font-size:.8em;letter-spacing:.17em
+ text-align:center;margin:2em 0 0;font-size:.8em;letter-spacing:.17em
 }
+/* Words that shouldn't be divided: names, and a paragraph's last word. */
+.rr .whole{-webkit-hyphens:manual;hyphens:manual}
+/* Safari ignores hyphenate-limit-chars. These keep it from ending a line on "Scrug-" or "al-". */
+.rr[data-openings].handset .transcript p[data-copy]{-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}
+/* The picture sits below the text on this page, so the text needs the page's own top margin. */
+.rr[data-openings].handset.single.bound .sheets > #empty-sky.five-leaf.dc-cinema .transcript{padding-top:6.3cqw}
+/* Center each caption under its picture, clear of the first line of text. */
+.rr[data-openings]:not(.handset) :is(#dolly-track,#card-table) .dc-caption{left:6.25%;height:7.5cqw}
+.rr[data-openings]:not(.handset) #empty-sky .dc-caption{left:5.9%;height:6.05cqw}
+/* This caption runs to two lines on a phone. */
+.rr[data-openings].handset.single.bound .sheets > #dolly-track.five-leaf.dc-cinema .plate-window{aspect-ratio:1024/calc(var(--dc-height) + 30)}
+.rr[data-openings].handset.single #dolly-track .dc-caption{height:13.3cqw}
+/* Keep the last line of a full page clear of the page number. */
+.rr[data-openings].handset.single.bound .sheets > :is(#the-missing-pages,.canyon-leaf):has(p[data-copy]) .phone-number{padding-top:max(.6em,2.4cqw)}
+.rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript{padding-bottom:.5em}
+/* A phone on its side shows a whole page in very little height. Give the type some of the pictures' room. */
+@media (orientation:landscape) and (max-height:500px){
+ .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript .drawing{width:52%}
+ .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf.dc-cinema .plate-window{width:76%}
+ .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf #egg-tab{width:32%}
+ .rr[data-openings].handset.single.bound .sheets > #two-takes.dc-cinema .plate-window{width:84%;margin-inline:auto}
+}
+/* On a phone these two pictures brought a patch of their own paper with them. Trim them to the curve of the page, like the others. */
+.rr[data-openings].handset.single #canyon-compare .exposure img{clip-path:polygon(0% 6.89%,2% 6.04%,4% 5.3%,6% 4.66%,9% 3.81%,12% 2.97%,16% 2.22%,20% 1.48%,25% 0.95%,30% 0.64%,36% 0.42%,42% 0.42%,50% 0.64%,58% 1.06%,66% 1.48%,74% 1.8%,82% 2.22%,90% 2.54%,95% 2.75%,100% 3.07%,100% 96.72%,95% 96.72%,90% 96.61%,82% 96.4%,74% 96.29%,66% 96.19%,58% 95.97%,50% 95.87%,42% 95.76%,36% 95.76%,30% 95.87%,25% 95.97%,20% 96.29%,16% 96.5%,12% 96.93%,9% 97.25%,6% 97.67%,4% 97.88%,2% 98.31%,0% 98.41%)}
+.rr[data-openings].handset.single .kitchen-title.coda:not(.without-print) .printed-leaf{clip-path:var(--picture-edge);mask-image:none}
 /* Light on the tabletop is continuous under the branded mark. */
 .rr .table-scene::before{
  background:radial-gradient(ellipse clamp(244px,27vw,610px) clamp(108px,14vw,290px) at min(21vw,120px) min(7vh,39px),#e1a46762 20%,transparent 100%),
@@ -6143,7 +6163,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  color:#652419;cursor:pointer;font:italic 570 max(11.6px,3.15cqw)/1 var(--type);white-space:nowrap;letter-spacing:0;
  width:34%;height:7.5cqw;padding:0;margin:0;background:none;touch-action:manipulation
 }
-.rr[data-openings] #charcoal .reshoot-film:not(.active) button.start{left:34%;width:26%}
+.rr[data-openings] #charcoal .reshoot-film:not(.active) span.paired-label{left:14%;width:36%}
+.rr[data-openings] #charcoal .reshoot-film:not(.active) button.start{left:50%;width:36%}
 .rr[data-openings] #charcoal .reshoot-film:not(.active) button.start .playline{position:static;display:flex;width:100%;height:100%;align-items:center;justify-content:center;font:inherit;color:inherit;line-height:1;transform:none}
 .rr[data-openings] #charcoal .reshoot-film:not(.active) button.players{left:60%;width:40%}
 .rr[data-openings] #charcoal .reshoot-film :is(.players,.playline)::before{content:"▶";font:normal 62%/1 system-ui;margin-right:.34em}
