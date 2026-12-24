@@ -58,6 +58,21 @@
       }
     </style>
     <script src="{{ 'rustler.js' | asset_url }}" fetchpriority="high" defer></script>
+    <script>
+      // Keep readers on the book domain. Markets still localizes prices and checkout.
+      window.__XGEO_AUTO_REDIRECTS_INITIALIZED = true;
+      // Return to the same recipe or chapter after a country switch.
+      document.addEventListener('formdata', function (event) {
+        const data = event.formData, hash = location.hash;
+        if (!hash || data.get('form_type') !== 'localization') return;
+        const action = new URL(event.target.action, location.href);
+        const back = data.get('return_to');
+        if (action.origin === location.origin && action.pathname.endsWith('/localization') &&
+            back && back.split('?')[0] === location.pathname && !back.includes('#')) {
+          data.set('return_to', back + hash);
+        }
+      });
+    </script>
     {{ content_for_header }}
   </head>
   <body>

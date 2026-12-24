@@ -72,6 +72,16 @@ function pauseFilms(){
 function quiet(){
   for (const film of all('.reshoot-film.active,.reshoot-film[aria-busy]')) film.resetFilm();
 }
+function constrainedVideo(limit=10) {
+  const net=navigator.connection;
+  return !!net && (net.saveData || /^(slow-2g|2g|3g)$/.test(net.effectiveType) ||
+    (net.downlink>0 && net.downlink<limit));
+}
+function clipFor(box,small,full,low) {
+  if(low && constrainedVideo(3))return low;
+  const width=box.getBoundingClientRect().width*Math.min(window.devicePixelRatio||1,2);
+  return small && (width<=1100 || constrainedVideo()) ? small : full;
+}
 for (const film of all('.reshoot-film')) {
   const q=s=>film.querySelector(s),v=q('video'),seek=q('input'),wide=q('.wide');
   const sync=()=>{
@@ -106,15 +116,7 @@ for (const film of all('.reshoot-film')) {
     }
     const fromRetry=document.activeElement===q('.warning');
     filmWarning(false);
-    if(!v.hasAttribute('src')) {
-      const connection=navigator.connection;
-      const limited=connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType||'') ||
-        (connection?.downlink>0 && connection.downlink<3);
-      const small=film.getBoundingClientRect().width<=470;
-      const adaptive=v.dataset.hls && v.canPlayType('application/vnd.apple.mpegurl');
-      v.src=limited && v.dataset.compact ? v.dataset.compact :
-        (small && adaptive ? v.dataset.hls : small && v.dataset.compact ? v.dataset.compact : v.dataset.filmSrc);
-    }
+    if(!v.hasAttribute('src'))v.src=clipFor(film,v.dataset.compact,v.dataset.filmSrc,v.dataset.low);
     film.classList.add('active','waiting');
     film.setAttribute('aria-busy','true');
     if(fromRetry)q('.toggle').focus({preventScroll:true});
@@ -132,7 +134,7 @@ for (const film of all('.reshoot-film')) {
     filmWarning(false);
     film.classList.remove('active','playing');
     ready();
-    if(v.hasAttribute('src')){v.removeAttribute('src');v.load();}
+    if(v.hasAttribute('src')){v.removeAttribute('src');v.preload='none';v.load();}
     sync();
   };
   q('.warning').onclick=()=>{v.src=v.canPlayType('application/vnd.apple.mpegurl') && v.dataset.hls && v.src!==v.dataset.hls ? v.dataset.hls : v.dataset.filmSrc;v.load();play()};
@@ -147,7 +149,18 @@ for (const film of all('.reshoot-film')) {
     else if(film.requestFullscreen)await film.requestFullscreen().catch(()=>v.webkitEnterFullscreen?.());
     else v.webkitEnterFullscreen?.();
   };
-  document.addEventListener('fullscreenchange',()=>wide.setAttribute('aria-label',document.fullscreenElement===film?'Exit full screen':'Full screen'),{signal});
+  document.addEventListener('fullscreenchange',()=>{
+    const full=document.fullscreenElement===film;
+    wide.setAttribute('aria-label',full?'Exit full screen':'Full screen');
+    if(!full || !film.classList.contains('active') || constrainedVideo() ||
+        !v.dataset.filmSrc || v.getAttribute('src')!==v.dataset.compact)return;
+    const at=v.currentTime,playing=!v.paused;
+    // With preload=none a paused video would still be blank in Chrome.
+    if(!playing)v.preload='auto';
+    v.src=v.dataset.filmSrc;
+    v.currentTime=at;
+    if(playing)v.play().catch(fail);
+  },{signal});
   seek.oninput=()=>{v.currentTime=Number(seek.value);sync()};
   seek.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -839,7 +852,6 @@ performanceButton?.addEventListener('click',ev=>{
   box.setAttribute('aria-label','Recording Big Green Egg of Arabia');
   box.innerHTML='<video playsinline controls preload="none" aria-label="Five string players of the Oregon East Symphony in Pendleton"></video><button class="try-music" hidden type="button">Retry recording</button><div><i>Big Green Egg of Arabia</i><button type="button" class="players-back" autofocus>Back to the book</button></div>';
   const clip=box.querySelector('video'),retry=box.querySelector('.try-music');
-  const lower=navigator.connection?.saveData||/^(slow-)?[23]g$/.test(navigator.connection?.effectiveType);
   let closed=false,failed=false;
   function dismiss(){
     if(closed)return;
@@ -857,7 +869,8 @@ performanceButton?.addEventListener('click',ev=>{
   }
   function startSession(){
     retry.hidden=true;
-    clip.src=(lower||failed)?performanceButton.dataset.smaller:performanceButton.dataset.session;
+    const {smaller,session}=performanceButton.dataset;
+    clip.src=failed && clip.getAttribute('src')===session && smaller ? smaller : clipFor(clip,smaller,session);
     clip.play().catch(error=>{
       if(error.name!=='NotAllowedError'&&error.name!=='AbortError')issue();
     });
@@ -898,8 +911,6 @@ if(compare)compare.addEventListener('click',ev=>{
   const movie=q('video');
   movie.setAttribute('aria-label', compare.dataset.label);
   const play=q('.sun-play'),seek=q('.sun-seek'),clock=q('.sun-clock'),note=q('.sun-note');
-  const low=navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType);
-  const src=low && compare.dataset.otherCompact ? compare.dataset.otherCompact : compare.dataset.other;
   let failed=false,closed=false;
   const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   function progress(){
@@ -926,7 +937,7 @@ if(compare)compare.addEventListener('click',ev=>{
     failed=false;
     note.hidden=false;note.textContent='Loading…';play.textContent='Pause';
     seek.disabled=true;
-    movie.src=src;resume();
+    movie.src=clipFor(movie,compare.dataset.otherCompact,compare.dataset.other);resume();
   }
   function toggle(){
     if(failed)load();
@@ -1201,7 +1212,7 @@ for(const leaf of leaves.filter(el=>el.matches('.canyon-leaf,.kitchen-title'))){
   };
   let deadline;
   sheet.showCopy=()=>{
-    if(!sheet.naturalWidth && sheet.hasAttribute('src'))sheet.dataset.failed='1';
+    if(sheet.hasAttribute('src') && (!sheet.complete || !sheet.naturalWidth))sheet.dataset.failed='1';
     refresh();
   };
   sheet.awaitPrint=()=>{
@@ -2438,7 +2449,7 @@ root.addEventListener('wheel', e => {
   e.preventDefault();
   if (latched) return;
   wheelSum+=delta;
-  if (Math.abs(wheelSum)>=14) {
+  if (Math.abs(wheelSum)>=40) {
     latched=true;
     lastTurn=now;
     advance(Math.sign(wheelSum));
@@ -2501,7 +2512,8 @@ desk.addEventListener('touchend',e=>{
 // stops momentum. The arrows and outer edges always turn in their own direction.
 let point;
 desk.addEventListener('pointerdown',e=>{
-  point=e.isPrimary && e.button===0 && !e.target.closest('.aperture,button,input,select,a,video,audio')
+  const selecting=largerType && e.pointerType==='mouse' && e.target.closest('.transcript');
+  point=e.isPrimary && e.button===0 && !selecting && !e.target.closest('.aperture,button,input,select,a,video,audio')
     ? {x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'} : null;
 },{signal});
 desk.addEventListener('pointercancel',()=>{point=null},{signal});
@@ -3734,7 +3746,11 @@ const {syncCounter} = (() => {
   // variant must never fall through to a similar (but wrong) mount or dial.
   const currency = root.dataset.currency;
   const showCurrency=root.dataset.country!=='US'||currency!=='USD';
-  if(showCurrency)$('.pick-up').textContent+=' · '+currency;
+  if(showCurrency){
+    $('.pick-up').textContent+=' · '+currency;
+    const guide=$('.ticket-guide');
+    if(guide)guide.dataset.currency=currency;
+  }
   const price = new Intl.NumberFormat(document.documentElement.lang || 'en', {
     style:'currency', currency, currencyDisplay:'narrowSymbol',
     minimumFractionDigits:0, maximumFractionDigits:2

@@ -3213,7 +3213,7 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
 }
 .rr.handset.single.bound .camera .sheets{inset:0}
 .rr[data-openings].handset.single.bound .sheets > .canyon-leaf{
- background:var(--rr-paper) 5.3% center / 210.18% 100% no-repeat;
+ background:#d8c8a4 var(--rr-paper) 5.3% center / 210.18% 100% no-repeat;
  overflow:hidden;
  scrollbar-width:none;touch-action:pan-y pinch-zoom;cursor:auto;
 }
@@ -3630,14 +3630,11 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
 @media (aspect-ratio > 4/5) and (max-height:435px){
  .rr .buy-set{--tag-width:143px;--turn:-3deg}
 }
-/* In a short portrait window the invitation fits beside the logo. Reserve
-   the last row for the loose tag, clear of the Engine and its cord. */
 @media (max-aspect-ratio:4/5) and (max-height:555px){
  .rr .still-life{width:min(98vw,calc(52dvh - 56px));translate:0 -4%}
  .rr .shop-head{padding-inline:10px}
  .rr .shop-head .rr-logo{width:24vw}
- .rr .pick-up{inset:0 auto auto 53%;translate:-50%;font-size:4vw;white-space:nowrap}
- .rr .pick-up:before,.rr .pick-up:after{display:none}
+ .rr .pick-up{display:none}
  .rr .buy-set{--tag-width:147px;left:calc(50% - 45vw);top:103%;--turn:-3deg}
  .rr .price b{font-size:2.16em}
 }
@@ -4802,15 +4799,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .rr .table-scene .gear .price.sold b{font-size:calc(var(--card) * .116);white-space:nowrap;max-width:none}
 }
 .rr .table-scene .buy-set{
- width:calc(var(--tag-width) * 1.16);aspect-ratio:3.32;
+ width:max(150px,calc(var(--tag-width) * 1.045));aspect-ratio:3.32;
  padding-inline:calc(.158 * var(--tag-width)) calc(.05 * var(--tag-width));
- font-size:calc(.074 * var(--tag-width))
+ font-size:max(11.5px,calc(.069 * var(--tag-width)))
 }
 .rr .buy-set .set-name{letter-spacing:-.025em}
 .rr .buy-set .set-price strong:empty{display:none}
 .rr .fit-guide{display:inline-flex;align-items:center;min-height:30px}
 @media(max-height:370px) and (min-aspect-ratio:1/1){
- .rr .table-scene .buy-set{width:143px;left:max(calc(50% - 48vw),-39cqw)}
+ .rr .table-scene .buy-set{width:143px;font-size:calc(.074 * var(--tag-width));left:max(calc(50% - 48vw),-39cqw)}
 }
 @media(min-width:981px) and (min-height:621px) and (aspect-ratio > 4/5){
  .rr .table-scene .buy-set{left:max(50% - 47vw,-11.5cqw)}
@@ -5118,20 +5115,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 .rr .shop-head .ticket-guide{font-style:italic;text-shadow:0 1px 3px #100905;pointer-events:none}
-.rr .recipe-legend{
- color:#f0d7a4;font:italic 580 1.35em/1 var(--type);position:absolute;display:block;top:65%;left:4%;width:94%;text-align:center;
- pointer-events:none;text-shadow:0 1px 2px #431907,0 -.8px .2px #3f1e10;letter-spacing:.01em
-}
-.rr .recipe-legend:after,.rr .recipe-legend:before{
- content:"";display:block;width:44%;height:1px;background:#e6c89988;margin:.21em auto;box-shadow:0 1px .6px #542a1670
-}
-.rr .oven-board .recipe-legend{font-size:3.8cqw}
+/* The closed recipe book and the moving cover share the original artwork. */
+.rr :is(.little-book,.oven-board) .recipe-legend{display:none}
 .rr .admission{isolation:isolate}
 @media(max-aspect-ratio:4/5){
  .rr .admission{width:40cqw;left:31%;top:61.45%;transform:translate(-50%,-50%) rotate(-2deg)}
  .rr .engine{--angle:64deg;top:82.4%}
  .rr .little-book{width:29.8cqw;left:82.3%;--lean:7deg}
- .rr .recipe-legend{font-size:clamp(14px,5.3cqw,28px)}
  .rr .shop-head .ticket-guide{font-size:clamp(14px,4.35vw,20px)}
 }
 @media (max-height:645px) and (max-aspect-ratio:4/5){
@@ -5139,6 +5129,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 @media (max-height:555px) and (max-aspect-ratio:4/5){
  .rr .ticket-guide{align-self:flex-end}
+ .rr .ticket-guide[data-currency]::after{content:" · " attr(data-currency)}
 }
 @media(aspect-ratio > 4/5) and (max-height:620px){
  .rr .ticket-guide{font-size:clamp(13px,2.4vw,16px)}
@@ -5766,7 +5757,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .rr .table-scene .buy-set{top:109%}
 }
 @media(aspect-ratio > 4/5) and (max-width:450px){
- .rr .table-scene .buy-set{--tag-width:143px;width:143px;top:min(114%,calc(50dvh + 53.8% - 53px));left:calc(50% - 47vw)}
+ .rr .table-scene .buy-set{--tag-width:143px;width:143px;font-size:calc(.074 * var(--tag-width));top:min(114%,calc(50dvh + 53.8% - 53px));left:calc(50% - 47vw)}
 }
 @media(max-height:550px) and (orientation:portrait){
  .rr .counter .imprint{display:none}
@@ -6008,6 +5999,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font-size: var(--dc-type);
   scrollbar-width: thin;
 }
+.rr[data-openings].larger-type .sheets > .canyon-leaf .transcript{
+ -webkit-user-select:text;user-select:text;cursor:text
+}
 .rr[data-openings].handset.single.bound.larger-type .sheets > .canyon-leaf.credits .transcript,
 .rr[data-openings].handset.single.bound.larger-type .sheets > :is(#a-detour,#the-missing-pages) .transcript {
   font-size: var(--dc-type);
@@ -6073,13 +6067,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 /* Short labels stay with the objects. Use the existing stock and type. */
-.rr .table-scene .little-book .recipe-legend{
- color:#fff6d7;font-size:clamp(14px,1.98cqw,30px);font-weight:630;isolation:isolate;text-shadow:0 .5px 1.2px #160802,0 0 4px #321306
-}
-.rr .table-scene .recipe-legend:before,.rr .table-scene .recipe-legend:after{margin:.13em auto}
-.rr .table-scene .recipe-legend{
- background:radial-gradient(ellipse 51% 88% at 50% 50%,#170c0666,transparent);
-}
 .rr :is(.contact-prints,#desk-insert) .paper-label{
  position:absolute;pointer-events:none;letter-spacing:.006em;display:block;font:italic 590 clamp(13px,1.9cqw,24px)/1.1 var(--type),serif;
  color:#421f0d;background:#f4e4c3;box-shadow:0 1px 1px #16080377;
@@ -6099,7 +6086,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 .rr .cookbook .cook-controls button:focus-visible,.rr .cookbook a:focus-visible,.rr .admission:focus-visible{outline:2px solid #fff1d5;outline-offset:1px}
 @media(max-aspect-ratio:4/5){
- .rr .table-scene .little-book .recipe-legend{font-size:clamp(14px,5.4cqw,28px)}
  .rr :is(.contact-prints,#desk-insert) .paper-label{font-size:clamp(13px,4cqw,22px)}
  .rr #desk-insert .paper-label{font-size:clamp(12px,3.65cqw,20px)}
 }
