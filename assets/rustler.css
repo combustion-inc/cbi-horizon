@@ -5538,6 +5538,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 .rr.stowed #the-missing-pages.five-leaf .unfold-pages,.rr.insert-open #the-missing-pages.five-leaf .unfold-pages{visibility:hidden}
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .leaf-content{display:flex}
+/* Leave room for the tilted foldout to rise above its box. */
+.rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .transcript{
+ padding-bottom:4.5cqw;font-size:min(var(--dc-type,4.3cqw),4.4cqw)
+}
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf #egg-tab{position:relative;flex:none;left:auto;top:auto;align-self:center;margin:auto auto 0;width:51%}
 .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .unfold-pages{position:static;flex:none;margin-top:3.2cqw;font-size:clamp(13px,4cqw,22px)}
 .rr[data-openings] #charcoal .reshoot-film:not(.active) .playline{width:32%}
