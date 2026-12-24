@@ -356,7 +356,7 @@ body{margin:0}html{background:#19140e}@font-face {
 }
 .rr .sheets:before,
 .rr .facsimile:after {
-  background: url('./rr-fibre-840.webp') left top/50% 100%;
+  background: var(--rr-fibre,url('./rr-fibre-840.webp')) left top/50% 100%;
   mix-blend-mode: soft-light;
   opacity: 0.31;
 }
@@ -781,7 +781,7 @@ body{margin:0}html{background:#19140e}@font-face {
   }
   .rr .library .volume:before,
   .rr .library .facsimile:after {
-    background-image: url('./rr-fibre-840.webp');
+    background-image: var(--rr-fibre,url('./rr-fibre-840.webp'));
   }
 }
 /* Single right leaf with a vertical reading space when the phone is short. */
@@ -945,7 +945,7 @@ body{margin:0}html{background:#19140e}@font-face {
   border-radius: inherit;
 }
 .rr .volume:before {
-  background: url('./rr-fibre-840.webp') left center/50% 100%;
+  background: var(--rr-fibre,url('./rr-fibre-840.webp')) left center/50% 100%;
   mix-blend-mode: soft-light;
   opacity: 0.24;
   mask-image: linear-gradient(90deg, #0005 43%, #000 51%);
@@ -4171,7 +4171,7 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
  container-type:inline-size;
  background-color:#efe4ca;
  background-image:linear-gradient(95deg,#3023134a,#a28d5c10 4%,transparent 16%,#fffdf955 62%,#c0b29845 83%,#fffefe6e 98%,#93837354),
- linear-gradient(#806e5538,transparent 5%,#f9efd900 75%,#8a765a1f 95%,#fff9ea80 99%,#63533c44),url('./rr-fibre-840.webp');
+ linear-gradient(#806e5538,transparent 5%,#f9efd900 75%,#8a765a1f 95%,#fff9ea80 99%,#63533c44),var(--rr-fibre,url('./rr-fibre-840.webp'));
  background-size:100% 100%,100% 100%,140% auto;background-position:center;background-blend-mode:normal,normal,soft-light;
  box-shadow:inset 0 1px 0 #fffbf194,inset 0 -1px #7e674ca6;
 }
@@ -4810,7 +4810,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    radial-gradient(ellipse var(--diameter) var(--falloff,71%) at var(--reflection-x) var(--reflection-y,48%),#fff0e0 0%,#fff0decc 18%,#fde9cb5b 48%,#f7dbb905 89%,transparent 100%);
   opacity:var(--veiling);mix-blend-mode:screen;
 }
-.rr[data-openings] .print-varnish::after{content:'';position:absolute;inset:0;background:url('./rr-fibre-840.webp') center center / 75% auto;mix-blend-mode:multiply;opacity:.78;filter:grayscale(1) contrast(3.5) brightness(.99);
+.rr[data-openings] .print-varnish::after{content:'';position:absolute;inset:0;background:var(--rr-fibre,url('./rr-fibre-840.webp')) center center / 75% auto;mix-blend-mode:multiply;opacity:.78;filter:grayscale(1) contrast(3.5) brightness(.99);
  mask-image:radial-gradient(ellipse var(--diameter) var(--falloff,71%) at var(--reflection-x) var(--reflection-y,48%),#000 0%,#0009 35%,transparent 89%)}
 .rr[data-openings] #in-the-workshop .aperture:not(:fullscreen){
  left:var(--workshop-x,20.18%);top:var(--workshop-y,5.41%);width:var(--workshop-w,61.63%);height:var(--workshop-h,79.17%)
@@ -4925,7 +4925,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  margin:auto;inset:0;width:min(960px,96vw,111dvh);height:fit-content;max-width:100%;max-height:96dvh;
  padding:0;overflow:auto;border:0;color:var(--sepia);
  background:linear-gradient(100deg,#ead8b7a3,#f7ecd3b8 16%,#f8efd7b0 82%,#eddcbb98),
-  #f2e3c5 url('./rr-fibre-840.webp') center/620px auto;
+  #f2e3c5 var(--rr-fibre,url('./rr-fibre-840.webp')) center/620px auto;
  box-shadow:0 12px 50px #000b,inset 0 0 65px #86674735;
  font:normal 490 20px/1.2 var(--type);text-align:center;overscroll-behavior:contain;
 }
@@ -6222,3 +6222,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 .rr[data-openings]:not(.handset) #two-takes.missing-still .transcript{inset:6% 9% auto;max-height:30%}
 .rr[data-openings]:not(.handset) .missing-still .transcript p+p{text-indent:1.15em;margin-top:.24em}
+
+/* Keep the type close to neighboring pages on short phones. The video,
+   foldout and end drawing share the available height with the text. */
+.rr[data-openings].handset.single.bound:not(.larger-type) .sheets > :is(#the-missing-pages,#first-time).five-leaf .leaf-content {
+ container-type:size; container-name:rustler-folio
+}
+@container rustler-folio (min-aspect-ratio: 68/100) {
+ #rustler.rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf.dc-cinema .plate-window{
+   width:clamp(78%,calc(75cqh - 12cqw),100%);margin:3.7cqw auto 0
+ }
+ .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf #egg-tab{width:clamp(35%,calc(55cqh - 30cqw),51%)}
+ .rr[data-openings].handset.single.bound .sheets > #the-missing-pages.five-leaf .unfold-pages{margin-top:2.3cqw}
+ .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript .drawing{width:clamp(55%,calc(54cqh - 18cqw),72%)}
+ .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript .end{margin-top:.85em}
+}
+
+@media (max-width:540px) {
+ .rr.light-print{--rr-fibre:url('./rr-fibre-840.webp?width=480')}
+}

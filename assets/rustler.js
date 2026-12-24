@@ -77,8 +77,21 @@ function constrainedVideo(limit=10) {
   return !!net && (net.saveData || /^(slow-2g|2g|3g)$/.test(net.effectiveType) ||
     (net.downlink>0 && net.downlink<limit));
 }
+// Safari doesn't always report network speed. Only use the lighter
+// clips when two independent book assets actually arrived slowly.
+// Ignore cached responses, the store's scripts, and server wait time.
+function slowStart(){
+  if(navigator.connection?.downlink>0 || !window.performance?.getEntriesByType)return false;
+  const transfers=performance.getEntriesByType('resource').filter(e=>
+    e.name.startsWith(location.origin+'/cdn/shop/') && e.startTime<4000 &&
+    /\/(?:rr-garamond(?:-i)?\.woff2|rr-lp-(?:cover|engine|pair)-\d+\.webp|rustler\.(?:css|js))(?:\?|$)/.test(e.name) &&
+    e.transferSize>12000 && e.responseStart>0 && e.responseEnd-e.responseStart>1100);
+  return transfers.length>=2;
+}
+const lightPrint=constrainedVideo(3)||slowStart();
+root.classList.toggle('light-print',lightPrint);
 function clipFor(box,small,full,low) {
-  if(low && constrainedVideo(3))return low;
+  if(low && (constrainedVideo(3) || slowStart()))return low;
   const width=box.getBoundingClientRect().width*Math.min(window.devicePixelRatio||1,2);
   return small && (width<=1100 || constrainedVideo()) ? small : full;
 }
@@ -1152,6 +1165,17 @@ function wantedArt(image){
   if(!root.classList.contains('handset'))return true;
   return !image.matches('.title-plate img,.dc-prose .printed-leaf,.canyon-leaf:not(.kitchen-copy)[data-side="verso"] .printed-leaf,.kitchen-copy.text-page .printed-leaf');
 }
+// The images in the projecting stack are small previews. The album
+// and the unfolded map load from their own, full-size sources.
+function readerImage(image,src,phone) {
+  if(!phone || !src || !src.includes('/cdn/shop/') || src.includes('width='))return src;
+  if(image.matches('.snapshot,#mapbtn img'))return src+'&width=240';
+  if(innerWidth<=540 && image.closest('#in-the-saddle')){
+    const px=Math.ceil(innerWidth*(lightPrint?2:Math.min(devicePixelRatio||1,3))/80)*80;
+    if(px<1140 || image.closest('.wipe'))return src+'&width='+Math.max(px,680);
+  }
+  return src;
+}
 function loadPlate(image) {
   const leaf=image.closest('.canyon-leaf');
   const phone=root.classList.contains('handset');
@@ -1162,7 +1186,8 @@ function loadPlate(image) {
   }
   if(phone && image.dataset.small){
     image.removeAttribute('srcset');
-    if(image.getAttribute('src')!==image.dataset.small)image.src=image.dataset.small;
+    const src=readerImage(image,image.dataset.small,phone);
+    if(image.getAttribute('src')!==src)image.src=src;
     image.classList.add('plate-only');
     return;
   }
@@ -1173,7 +1198,8 @@ function loadPlate(image) {
     if(image.sizes!==sizes)image.sizes=sizes;
     if(image.srcset!==set)image.srcset=set;
   }
-  if(image.dataset.art && image.getAttribute('src')!==image.dataset.art)image.src=image.dataset.art;
+  const src=readerImage(image,image.dataset.art,phone);
+  if(src && image.getAttribute('src')!==src)image.src=src;
 }
 function prepareArt(list,ahead=false) {
   if(!root.classList.contains('book-ready'))return;
@@ -1190,7 +1216,7 @@ function prepareArt(list,ahead=false) {
     }
     leaf.refreshPair?.();
     if(i===list[0]&&i>=2&&current>=2&&!ahead){
-      for(const image of all('#mapbtn img,.snapshot')){
+      for(const image of [...all('#mapbtn img'),...all('.print-stack .snapshot').slice(1,4)]){
         image.fetchPriority='low';
         if(image.dataset.art)loadPlate(image);
         image.loading='eager';
@@ -1295,6 +1321,7 @@ function prepareNext(list) {
   if (navigator.connection?.saveData) return;
   nextArt = setTimeout(() => {
     if (article || panel || !root.isConnected || intro) return;
+    if (lightPrint && $('.reshoot-film.active'))return;
     const end = list[list.length - 1], next = end + (joined(end) ? 2 : 1);
     if (next <= last) prepareArt(spreadAt(next),true);
     if (end>=last-1 && rearStock) primeRear();
@@ -1304,7 +1331,7 @@ function prepareNext(list) {
     }
     const prev=normalize(list[0]-1);
     if (prev>=2) prepareArt(spreadAt(prev),true);
-  }, 170);
+  }, lightPrint && list.some(i=>leaves[i].querySelector('.reshoot-film'))?1500:170);
 }
 signal.addEventListener('abort', () => clearTimeout(nextArt), { once: true });
 function visible(n, announce = true, preserve = false) {
