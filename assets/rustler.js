@@ -72,7 +72,9 @@ function quiet(){
 }
 for (const film of all('.reshoot-film')) {
   const q=s=>film.querySelector(s),v=q('video'),seek=q('input'),wide=q('.wide');
+  const prompt=q('.watch-for');
   const sync=()=>{
+    if(prompt)prompt.hidden=!(v.currentTime>=54.84 && v.currentTime<57.35 && film.classList.contains('active'));
     seek.value=v.currentTime;
     seek.style.setProperty('--progress',100*v.currentTime/seek.max+'%');
     const seconds=Math.floor(v.currentTime);
