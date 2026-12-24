@@ -72,9 +72,7 @@ function quiet(){
 }
 for (const film of all('.reshoot-film')) {
   const q=s=>film.querySelector(s),v=q('video'),seek=q('input'),wide=q('.wide');
-  const prompt=q('.watch-for');
   const sync=()=>{
-    if(prompt)prompt.hidden=!(v.currentTime>=54.84 && v.currentTime<57.35 && film.classList.contains('active'));
     seek.value=v.currentTime;
     seek.style.setProperty('--progress',100*v.currentTime/seek.max+'%');
     const seconds=Math.floor(v.currentTime);
@@ -131,11 +129,6 @@ for (const film of all('.reshoot-film')) {
     });
   };
   q('.toggle').onclick=q('.pause').onclick=()=>v.paused?play():v.pause();
-  q('.cc').onclick=()=>{
-    const cc=v.textTracks[0];if(!cc)return;
-    cc.mode=cc.mode==='showing'?'disabled':'showing';
-    q('.cc').setAttribute('aria-pressed',cc.mode==='showing');
-  };
   wide.hidden=!film.requestFullscreen&&!v.webkitEnterFullscreen;
   wide.onclick=async()=>{
     if(document.fullscreenElement)await document.exitFullscreen();
@@ -730,28 +723,26 @@ function fitOptics(leaf){
 }
 if(platesOnly)fitOptics($('#a-cup-of-coffee'));
 // Each alternate view plays in the same element. Closing the comparison
-// restores the plate, its captions and its original play button.
+// restores the plate and its original play button.
 const compare=$('#charcoal .other-sun');
 if(compare){
- const film=compare.closest('.reshoot-film'),movie=film.querySelector('video'),cc=movie.querySelector('track');
+ const film=compare.closest('.reshoot-film'),movie=film.querySelector('video');
  const panel=document.createElement('dialog');
  panel.className='suns-view';
  panel.setAttribute('aria-label','The two match cuts');
  const line=document.createElement('div');
  line.innerHTML='<span><i>Barbecue Rustler</i> above <i>Lawrence of Arabia</i></span><button type="button" autofocus>Back to the book</button>';
  panel.append(line);root.append(panel);
- const backToPlate=line.querySelector('button'),previous=movie.getAttribute('aria-label'),tracks=cc.getAttribute('src');
+ const backToPlate=line.querySelector('button'),previous=movie.getAttribute('aria-label');
  const ended=movie.onended,fail=movie.onerror;
  function dismiss(){
    if(movie.parentElement!==panel)return;
    movie.pause();
    movie.controls=false;
    movie.onended=ended;movie.onerror=fail;
-   cc.src=tracks;
    movie.setAttribute('aria-label',previous);
    film.prepend(movie);
    film.resetFilm();
-   movie.textTracks[0].mode=film.querySelector('.cc').getAttribute('aria-pressed')==='true'?'showing':'disabled';
    if(panel.open)panel.close();
    compare.focus({preventScroll:true});
  }
@@ -761,10 +752,8 @@ if(compare){
    line.querySelector('span').innerHTML='<i>Barbecue Rustler</i> above <i>Lawrence of Arabia</i>';
    movie.onended=null;movie.onerror=()=>{line.querySelector('span').textContent='The comparison could not load. Close and try again.'};
    movie.controls=true;
-   cc.src=compare.dataset.cc;
    movie.src=(navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType)) && compare.dataset.otherCompact ? compare.dataset.otherCompact : compare.dataset.other;
    movie.setAttribute('aria-label',compare.dataset.label);
-   movie.textTracks[0].mode=film.querySelector('.cc').getAttribute('aria-pressed')==='true'?'showing':'disabled';
    panel.prepend(movie);panel.showModal();movie.play().catch(()=>{});
  },{signal});
  panel.addEventListener('close',dismiss,{signal});

@@ -3968,7 +3968,6 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
 }
 .rr .reshoot-film video {visibility:hidden}
 .rr .reshoot-film.active video {visibility:visible;background:#1c140b}
-.rr .reshoot-film video::cue {font:normal 500 95%/1.1 system-ui,sans-serif;color:#fff;background:#16100bbe}
 .rr .reshoot-film .playline,.rr .reshoot-film .controls{
   display:flex;align-items:center;justify-content:center;position:absolute;top:99%;left:0;
   width:100%;height:8.15cqw;gap:.57em;
@@ -3997,8 +3996,6 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
 }
 .rr .reshoot-film input::-webkit-slider-thumb {appearance:none;width:.7em;height:.7em;border-radius:50%;background:#6f2919}
 .rr .reshoot-film input::-moz-range-thumb {width:.7em;height:.7em;border:none;border-radius:50%;background:#6f2919}
-.rr .reshoot-film .cc{letter-spacing:-.025em;font-size:.94em}
-.rr .reshoot-film .cc[aria-pressed=true]{text-decoration:underline;text-underline-offset:.18em}
 .rr .reshoot-film .warning:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;background:#261507d6;color:#faf0dd;font-size:4cqw;padding:1em;z-index:3}
 .rr .reshoot-film.active .start,.rr .reshoot-film:not(.active) :is(.controls,.pause),
 .rr .reshoot-film.playing .when-stopped,.rr .reshoot-film:not(.playing) .when-playing,.rr .reshoot-film [hidden]{display:none}
@@ -4108,7 +4105,6 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
  mask-composite:intersect
 }
 .rr.handset.single .kitchen-copy .aperture button{-webkit-tap-highlight-color:transparent}
-.rr.handset.single .film-page video::cue{font-size:12px}
 
 .rr .print-legend span{text-wrap:balance}
 .rr.handset.single .kitchen-copy.text-page .transcript{line-height:1.22}
@@ -4772,7 +4768,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr.handset.single .reshoot-film:not(:fullscreen) .controls button{min-width:42px}
 .rr.handset.single .reshoot-film:not(:fullscreen) .controls input{height:100%}
 .rr.handset.single .reshoot-film:not(:fullscreen) .controls svg{width:15px;height:15px}
-.rr.handset.single .reshoot-film:not(:fullscreen) .controls .cc{font-size:14px}
 .rr.handset.single .reshoot-film:not(:fullscreen) .controls button,.rr.handset.single #the-missing-pages .reshoot-film:not(.active) .start{touch-action:manipulation}
 
 .rr .table-help{display:none}
@@ -5701,13 +5696,3 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rr.handset.single .stepper.at-end .end-option{font-size:17px}
 .rr .gallery-grid figcaption a{color:inherit;font:inherit;text-decoration:none;text-align:inherit}
 .rr .gallery-grid figcaption a::before{content:"";position:absolute;inset:-.55em 0}
-
-/* The smoke dissolves at the same moment as the tiny change of light.
-   This short direction goes between the existing two film titles. */
-.rr #two-takes .reshoot-film .watch-for[hidden],.rr #two-takes .reshoot-film:not(.active) .watch-for{display:none}
-.rr #two-takes .reshoot-film .watch-for:not([hidden]){
- position:absolute;z-index:3;top:7%;left:4%;pointer-events:none;white-space:nowrap;
- color:white;font:550 clamp(11px,3.05cqw,23px)/1.15 var(--type);
- text-shadow:0 1px 2px #000,0 1px 5px #000,0 0 8px #251903;
-}
-.rr #two-takes .reshoot-film:fullscreen .watch-for:not([hidden]){font-size:clamp(16px,3.2vmin,42px)}
