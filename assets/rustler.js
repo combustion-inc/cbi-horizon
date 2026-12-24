@@ -814,6 +814,7 @@ const previousIds = {
 };
 const fromHash = () => {
   const name=location.hash.slice(1);
+  if (name==='back-cover') return last;
   // A re-used name belongs to this edition before any of its old aliases.
   const live = leaves.findIndex(l => l.id === name);
   if (live >= 0) return live;
@@ -840,9 +841,9 @@ const base = (n) => (n < 2 ? 0 : single ? n : n - (n % 2));
 const spreadAt = (n) => (single && n >= 2 ? [n] : [base(n), base(n) + 1]);
 function place(n) {
   if(root.classList.contains('insert-open') || history.state?.rrInsert)return;
-  if(photoRoute() || (atTable && (shopRoute()||recipeRoute())))return;
+  if(photoRoute() || recipeRoute() || (atTable && shopRoute()))return;
   const url = new URL(location.href);
-  url.hash = n < 2 ? (intro && !panel ? 'cover' : 'rustler') : leaves[n].id;
+  url.hash = rear && !panel ? 'back-cover' : n < 2 ? (intro && !panel ? 'cover' : 'rustler') : leaves[n].id;
   if (atTable && !panel) url.hash='';
   if (shot && panel === 'screenplay') url.searchParams.set('shot', shot);
   else url.searchParams.delete('shot');
@@ -866,6 +867,15 @@ function pageLabel(n) {
   const label =
     first === 0 ? (platesOnly ? 'Chapter I' : 'Turn the page') : platesOnly ? (leaves[n].dataset.numeral ? 'Chapter ' + leaves[n].dataset.numeral : leaves[n].dataset.section) :
       single && !joined(n) ? 'Page ' + n : 'Pages ' + first + '–' + (first + 1);
+  if (list.includes(last) && rearCase) {
+    position.textContent = 'Close book';
+    position.setAttribute('aria-label','Close the book');
+    $('.spoken').textContent = 'Final page. Close the book.';
+    back.disabled=forward.disabled=false;
+    back.setAttribute('aria-label','Previous page');
+    forward.setAttribute('aria-label','Close the book');
+    return;
+  }
   position.textContent = label;
   position.setAttribute('aria-label', label + (first ? '. Go to contents' : '. Turn the page'));
   $('.spoken').textContent = leaves[n].dataset.section + ', ' + label;
@@ -1012,6 +1022,7 @@ function prepareNext(list) {
     if (article || panel || !root.isConnected || intro) return;
     const end = list[list.length - 1], next = end + (joined(end) ? 2 : 1);
     if (next <= last) prepareArt(spreadAt(next));
+    if (end>=last-1 && rearStock) primeRear();
     if (single && (list[0]===0 || list[0]===2)) {
       still(binding.dataset.front);
       still(binding.dataset.reverse);
@@ -1158,6 +1169,97 @@ function closeBook(fromTitle=false) {
   const cover=board.querySelector('img');
   cover.decode().catch(()=>{if(intro===state&&cover.complete&&!cover.naturalWidth)finishCover()});
 }
+const rearCase=$('.rear-case'),rearBoard=$('.rear-board'),endTurn=$('.last-turn');
+const rearStock=$('.rear-cloth'),rearArt=$('.rear-lining img');
+let rear=null;
+function primeRear(){
+  if (!rearStock.hasAttribute('src')) rearStock.src=rearStock.dataset.cloth;
+}
+function endControls() {
+  back.disabled=forward.disabled=false;
+  back.setAttribute('aria-label','Reopen to the last page');
+  forward.setAttribute('aria-label','Back to the table');
+  position.textContent='Reopen';
+  position.setAttribute('aria-label',back.getAttribute('aria-label'));
+  $('.spoken').textContent='Back cover. Reopen the book or return to the table.';
+}
+function releaseRear(){
+  if (!rear) return;
+  cancelAnimationFrame(rear.frame);
+  rear=null;
+  rearCase.hidden=true;
+  camera.classList.remove('closing-rear','rear-shut','rear-facing');
+  volume.removeAttribute('inert');
+  rearArt.removeAttribute('src');
+  for (const name of ['--rear-turn','--rear-cast','--rear-angle','--rear-x','--rear-size']) camera.style.removeProperty(name);
+}
+function alignRear() {
+  const im=leaves[last].querySelector('.printed-leaf');
+  const r=im.getBoundingClientRect(), c=camera.getBoundingClientRect();
+  const width=single?c.width:c.width/2;
+  if(!width || !c.height)return;
+  const src=im.currentSrc||im.src;
+  if(src && rearArt.src!==src)rearArt.src=src;
+  rearArt.style.cssText='left:'+100*(r.x-c.right+width)/width+'%;top:'+100*(r.y-c.y)/c.height+'%;width:'+100*r.width/width+'%;height:'+100*r.height/c.height+'%';
+}
+function drawRear(t) {
+  const v=t*t*(3-2*t);
+  const set=(k,x)=>camera.style.setProperty('--rear-'+k,x);
+  set('x',(single?0:25*v)+'%');
+  set('angle',(-3.1*v)+'deg');
+  camera.classList.toggle('rear-facing',v>=.5);
+  set('turn',((v>=.5?180:0)-180*v)+'deg');
+  set('size',1-(single ? .115 : .075)*v);
+  set('cast',.38*Math.sin(Math.PI*v));
+  camera.classList.toggle('rear-shut',t===1);
+}
+function swingRear(dir,instant=false) {
+  if (rear?.direction===dir) return;
+  closeNav();
+  if(!rear){
+    if(dir<0 || motion || panel || article || !spreadAt(current).includes(last))return;
+    quiet();
+    waiting=null;
+    current=last;
+    primeRear();
+    alignRear();
+    rear={t:0,frame:0,direction:0};
+    rearCase.hidden=false;
+    volume.setAttribute('inert','');
+    camera.classList.add('closing-rear');
+    place(last);
+  } else if(dir<0 && rear.t===1) {
+    alignRear();
+  }
+  const state=rear;
+  cancelAnimationFrame(state.frame);
+  state.direction=dir;
+  if(dir>0)endControls();
+  else pageLabel(last);
+  let previous=performance.now();
+  function draw(now) {
+    if(state!==rear)return;
+    if(instant || reduce.matches)state.t=dir>0?1:0;
+    else state.t=Math.min(1,Math.max(0,state.t+dir*Math.max(0,now-previous)/780));
+    previous=now;
+    drawRear(state.t);
+    if (dir>0?state.t<1:state.t>0) {
+      state.frame=requestAnimationFrame(draw);
+    } else if(dir<0) {
+      const focus=rearCase.contains(document.activeElement);
+      releaseRear();
+      place(last);
+      pageLabel(last);
+      if(focus)endTurn.focus({preventScroll:true});
+    } else {
+      state.direction=0;
+      if(!nav.classList.contains('open'))rearBoard.focus({preventScroll:true});
+    }
+  }
+  draw(previous);
+}
+if(endTurn)endTurn.onclick=()=>{if(idle()&&!magnified()&&!motion&&!rear)swingRear(1)};
+if(rearBoard)rearBoard.onclick=()=>{if(idle()&&!magnified()&&rear)swingRear(rear.direction<0?1:-1)};
 board.onclick=()=>swing(intro?.direction>0 || intro?.loading ? -1:1);
 $('.again').onclick=()=>{
   if (intro) {closeNav();swing(-1);return}
@@ -1231,6 +1333,10 @@ function closeNav() {
   openMenu(false);
 }
 function advance(dir) {
+  if(rear) {
+    if(dir>0 && rear.direction===0)return $('.return-table').click();
+    return swingRear(dir);
+  }
   if (intro && !intro.progress && !intro.loading && !intro.direction && dir<0) return $('.return-table').click();
   if (intro) return swing(dir);
   if (motion) {
@@ -1248,7 +1354,11 @@ function advance(dir) {
   }
   if (dir<0 && (waiting?.n ?? current)===0) { settle(); closeBook(true); return; }
   const n = base(waiting?.n ?? current);
-  if ((dir < 0 && n === 0) || (dir > 0 && spreadAt(n).includes(last))) return;
+  if (dir<0 && n===0) return;
+  if (dir>0 && spreadAt(n).includes(last)) {
+    if(!waiting && rearCase) swingRear(1);
+    return;
+  }
   flip(n === 0 ? 2 : n + dir * (single && !(dir > 0 && joined(n)) ? 1 : 2));
 }
 // A leaf keeps its original layout and controls for the entire turn.
@@ -1268,6 +1378,7 @@ for (const b of inspectors) b.onclick=()=> {
   if (!motion && !intro) inspectPage(b.getAttribute('aria-pressed')==='false'?b:null);
 };
 function settle() {
+  releaseRear();
   waiting=null;
   inspectPage(null);
   finishCover();
@@ -1406,7 +1517,7 @@ function animateTurn(before,n,focus) {
 
 function resize() {
   // A browser toolbar changing height during the cover's dwell must not open it.
-  if (!intro || article || panel || current) settle();
+  if (!rear && (!intro || article || panel || current)) settle();
   // Keep phone pages legible in either orientation. The title and its
   // facing plate remain a single composition with separate magnification.
   const room = root.getBoundingClientRect();
@@ -1438,7 +1549,12 @@ function resize() {
   root.classList.toggle('single', single && !article && current >= 2);
   root.classList.toggle('bound', !article && !panel);
   if (!platesOnly) $('.change-mode').textContent = article ? 'Read the book' : 'Read as an article';
-  if (!article && !panel) visible(current,!intro,true);
+  if (!article && !panel) visible(current,!intro&&!rear,true);
+  if (rear) {
+    alignRear();
+    drawRear(rear.t);
+    if(rear.direction>=0)endControls();
+  }
 }
 window.addEventListener('beforeprint', settle, { signal });
 // Panels use the same permanent leaf anchors as the book. They scroll as
@@ -1670,6 +1786,7 @@ signal.addEventListener('abort',()=>fitObserver.disconnect(),{once:true});
 current = fromHash();
 resize();
 if (initialPanel) openPanel(initialPanel, query.get('shot') || '', true);
+else if (!article && location.hash==='#back-cover' && rearCase) swingRear(1,true);
 else if (!article && location.hash==='#cover') closeBook();
 else if (startAtTable && !article) {
   atTable=true;
@@ -1715,9 +1832,11 @@ window.addEventListener(
         returnToArticle = article;
         openPanel(view, params.get('shot') || '', true);
       } else {
+        const atEnd=location.hash==='#back-cover';
         const covered=location.hash==='#cover';
         openBook(current, !platesOnly && view === 'article');
         if (covered) closeBook();
+        else if (atEnd && rearCase) swingRear(1,true);
       }
       if (saved.rrScroll !== undefined) {
         anchorController?.abort();
@@ -1784,10 +1903,12 @@ window.addEventListener(
     if (!location.hash || location.hash==='#film' || location.hash==='#table') return showTable(false);
     if (atTable) hideTable(false);
     const i = fromHash();
+    const atEnd=location.hash==='#back-cover';
     const covered=location.hash==='#cover';
     if (panel) openBook(i);
     else flip(i, false, true);
     if(covered) closeBook();
+    else if(atEnd && rearCase) swingRear(1,true);
   },
   { signal },
 );
@@ -1825,6 +1946,8 @@ for (const link of all('a[href^="#"]:not(.return-book)'))
 back.onclick = () => advance(-1);
 forward.onclick = () => advance(1);
 position.onclick = (event) => {
+  if(rear)return swingRear(-1);
+  if(rearCase && spreadAt(current).includes(last))return advance(1);
   if (intro) return swing(intro.direction>0 || intro.loading ? -1:1);
   if (current<2) return advance(1);
   const index=leaves.findIndex(l=>l.id==='contents' || l.matches('.index'));
@@ -1919,7 +2042,7 @@ desk.addEventListener('touchstart',e=>{
   down=null;
   const el=e.target;
   if(!idle() || magnified() || e.touches.length!==1 ||
-     el.closest('.wipe,.reshoot-film,.alternatives a,select,iframe,video,audio,a,input,button:not(.front-board):not(.playline):not(.inspect-title):not(.inspect-plate)')) return;
+     el.closest('.wipe,.reshoot-film,.alternatives a,select,iframe,video,audio,a,input,button:not(.front-board):not(.last-turn):not(.rear-board):not(.playline):not(.inspect-title):not(.inspect-plate)')) return;
   const {clientX:x,clientY:y,identifier:id}=e.touches[0];
   down={x,y,id,page:current,time:performance.now()};
 },{signal,passive:true});
@@ -2503,6 +2626,7 @@ async function hideTable(motion=true){
 }
 let returningToTable=false;
 async function showTable(motion=true,animate=motion){
+  if(rear)animate=false;
   if(atTable||zoomingTable)return;
   const depth = motion && history.state?.rrBookDepth;
   if (depth>0 && depth<history.length) {

@@ -4272,17 +4272,10 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
 .rr.handset.single .register dl,.rr.handset.single .register div{margin:0;padding:0}
 .rr.handset.single .register dt{font:italic 430 .9em/1.12 var(--type);margin:.83em 0 .19em;color:#603723;text-wrap:balance}
 .rr.handset.single .register dd{font:465 1.08em/1.38 var(--type);margin:0 auto;text-wrap:balance}
-.rr[data-openings].handset.single.bound #a-detour .leaf-content{justify-content:safe center}
-.rr.handset.single #a-detour .transcript{margin-block:auto;padding-block:8cqw;line-height:1.32}
-.rr.handset.single #a-detour .transcript p:nth-last-child(2){text-indent:0;margin-top:1.55em}
-.rr.handset.single #a-detour .transcript p:last-child{font:italic 1.45em/1.25 var(--type);transform:rotate(-4deg);text-align:right;text-indent:0;margin:.55em .8em .3em auto;width:43%;height:2em;overflow:hidden;color:transparent;background:url('./rr-company-sign.webp') no-repeat right center/contain}
-.rr.handset.single #a-detour .phone-number{display:none}
 .rr.handset.single #diablo-again .phone-number{display:none}
 .rr .credits.without-print .register{text-align:center}
 .rr .credits.without-print .register dd{margin:.2em auto .7em}
 .rr .credits.without-print .register dt{font-style:italic}
-.rr.handset.single #a-detour .transcript em{display:inline-block}
-@media(max-width:342px){.rr.handset.single #a-detour .transcript em{display:inline}}
 
 /*
 Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
@@ -4929,10 +4922,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 /* Give the title and its punctuation a common line in the dedication. */
-.rr[data-openings].handset.single #a-detour .transcript p:nth-last-child(2){text-indent:0;margin-top:1.55em;text-wrap:balance}
-.rr[data-openings].handset.single #a-detour .transcript p:nth-last-child(2) em{display:inline}
-.rr[data-openings].handset.single #a-detour .transcript p:nth-last-child(2) em::before{content:"";display:block}
-.rr[data-openings].handset.single #a-detour .transcript p:last-child{margin:.55em .8em .3em auto;text-indent:0}
 .rr[data-openings].handset.single :is(#the-walk,#smoke-drawing) .transcript p+p{margin-top:.22lh}
 @media (orientation:landscape) and (max-height:525px) {
  .rr[data-openings].handset.single .kitchen-title[data-side=recto]:not(.coda,.without-print) .leaf-content{
@@ -5611,3 +5600,93 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  display:flex;flex-direction:column;flex:1 0 auto;justify-content:space-evenly
 }
 .rr[data-openings].handset.single.bound #a-cup-of-coffee.five-leaf .transcript > *{flex:none}
+.rr .cook-controls .to-crouton{
+  margin-left:0;white-space:nowrap;justify-content:center;color:#f4daaa;gap:.38em;
+  font:inherit;text-decoration:none;line-height:1.1;touch-action:manipulation
+}
+.rr .cook-controls .to-crouton svg{width:.71em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.rr .cook-controls .to-crouton:focus-visible{outline:2px solid #f4daaa;outline-offset:2px}
+.rr .cook-controls .to-crouton:hover{color:#fff4d9;text-decoration:none}
+.rr .cook-controls .to-crouton:hover svg{fill:#e9c58b58}
+.rr .to-crouton .compact-link{display:none}
+@media(max-width:790px){
+ .rr .cookbook .cook-controls{gap:clamp(7px,2vw,15px);flex:1;justify-content:flex-end}
+ .rr .cookbook .counter-head{column-gap:6px;font-size:clamp(16px,4.5vw,19px)}
+}
+@media(max-width:420px){
+ .rr .cook-controls .to-crouton .compact-link{display:inline}
+ .rr .cook-controls .to-crouton .full-link{display:none}
+ .rr .cookbook .cook-controls{justify-content:space-between;max-width:76vw}
+}
+@media(max-width:365px){
+ .rr .cookbook .counter-head{padding-inline:max(7px,env(safe-area-inset-left)) max(7px,env(safe-area-inset-right))}
+ .rr .cookbook .cook-controls{gap:4px;max-width:none}
+ .rr .cook-controls .to-crouton{gap:.22em}
+}
+@media(max-width:335px){
+ .rr .cook-controls .to-crouton svg{display:none}
+ .rr .cookbook .counter-head{font-size:15px}
+}
+.rr[data-openings].handset.single.bound #a-detour .leaf-content{justify-content:safe center}
+.rr.handset.single #a-detour .phone-number{display:none}
+.rr[data-openings].handset.single.bound .sheets #a-detour .transcript{
+  padding:0;line-height:1.35;margin:auto;text-align:center;font-size:min(4.65cqw,24px);transform:translateY(-5%)
+}
+.rr[data-openings].handset.single.bound .sheets #a-detour .transcript p{
+  margin:0;text-indent:0;text-align:center;text-align-last:center;line-height:inherit
+}
+.rr[data-openings].handset.single.bound .sheets #a-detour .transcript em{white-space:nowrap}
+.rr[data-openings].handset.single.bound .sheets #a-detour .transcript em::before{content:"";display:block}
+.rr[data-openings].handset.single.bound .sheets #a-detour .transcript .last-words{display:block}
+.rr[data-openings].handset.single.bound .sheets #a-detour .transcript p:last-child{
+  margin:1.55em auto 0;transform:rotate(-4deg);width:46%;aspect-ratio:645/142;
+  overflow:hidden;color:transparent;background:url('./rr-company-sign.webp') no-repeat center/contain
+}
+.rr.bound .sheets #diablo-again .last-turn{
+  position:absolute;z-index:6;inset:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer;
+  background:transparent;color:transparent;border:0;box-shadow:none;touch-action:pan-y pinch-zoom
+}
+.rr.bound .sheets #diablo-again .last-turn:focus-visible{outline:2px solid #f7d59f;outline-offset:-8px}
+.rr .rear-case[hidden],.rr:not(.bound) .last-turn{display:none}
+.rr .rear-case{position:absolute;inset:0;z-index:9;perspective:max(2700px,390vw);pointer-events:none}
+.rr.bound .camera.closing-rear :is(.rear-case,.volume){
+  transform-origin:25% 50%;transform:translateX(var(--rear-x,0%)) rotateZ(var(--rear-angle,0deg)) scale(var(--rear-size,1))
+}
+.rr.bound .camera.closing-rear .volume{clip-path:inset(-20% 50% -20% -20%);pointer-events:none}
+.rr.bound .camera.rear-shut .volume,.rr.bound.single .camera.closing-rear .volume,
+.rr[data-openings].bound .camera.closing-rear .keepsake{visibility:hidden;pointer-events:none}
+.rr .rear-case .rear-board{
+ display:block;position:absolute;left:50%;top:0;width:50%;height:100%;
+ margin:0;padding:0;border:none;color:inherit;background:none;box-shadow:none;cursor:pointer;
+ transform-origin:0% 50%;transform:rotateY(var(--rear-turn,0deg));
+ pointer-events:auto;touch-action:pan-y pinch-zoom
+}
+.rr.single .rear-case .rear-board{left:0;width:100%;transform-origin:50% 50%}
+.rr.bound.single .camera.closing-rear :is(.rear-case,.volume){transform-origin:center}
+.rr .rear-board :is(.rear-lining,.rear-outside){
+  position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
+  overflow:hidden;border-radius:1% 1.5% 1.5% 1%
+}
+.rr .rear-lining{
+  background:#cbad82 var(--rr-paper) right center/200% 100% no-repeat;
+  box-shadow:0 7px 14px #130c0680
+}
+.rr.single .rear-lining{background:var(--rr-stock) center/100% 100% no-repeat}
+.rr .rear-board img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;max-height:none}
+.rr .rear-board .rear-outside{
+  background:#524f30;
+  box-shadow:0 2px 1px #29200e,1px 5px 0 #967b54,2px 7px 0 #5f4e30,3px 10px 1px #342918,4px 13px 4px #050301b0,1.5vw 2vw 3vw #080401bf
+}
+.rr .rear-board :is(.rear-lining,.rear-outside)::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,#251605,#28180544);opacity:var(--rear-cast,0)
+}
+@media print{.rr .rear-case,.rr .last-turn{display:none!important}}
+
+.rr .rear-board,.rr #diablo-again .last-turn{-webkit-tap-highlight-color:transparent}
+.rr:not(.single) .rear-facing .rear-board{left:0;transform-origin:100% 50%}
+.rr .camera:not(.rear-facing) .rear-board .rear-outside,.rr .rear-facing .rear-board .rear-lining{visibility:hidden}
+.rr .rear-shut .rear-board:focus-visible{outline:2px solid #edce8b;outline-offset:5px}
+.rr.single .rear-lining img{
+ mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 91%,transparent);
+ mask-composite:intersect
+}
