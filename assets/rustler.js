@@ -145,9 +145,13 @@ for (const film of all('.reshoot-film')) {
   q('.toggle').onclick=q('.pause').onclick=()=>v.paused?play():v.pause();
   wide.hidden=!film.requestFullscreen&&!v.webkitEnterFullscreen;
   wide.onclick=async()=>{
-    if(document.fullscreenElement)await document.exitFullscreen();
-    else if(film.requestFullscreen)await film.requestFullscreen().catch(()=>v.webkitEnterFullscreen?.());
-    else v.webkitEnterFullscreen?.();
+    if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}return}
+    if(film.requestFullscreen && document.fullscreenEnabled!==false){
+      try{await film.requestFullscreen();return}catch{}
+    }
+    if(v.webkitEnterFullscreen && v.readyState>=1){
+      try{v.webkitEnterFullscreen()}catch{}
+    }
   };
   document.addEventListener('fullscreenchange',()=>{
     const full=document.fullscreenElement===film;
@@ -298,7 +302,7 @@ function varnish(host,leaf,kind){
    if(film){
     // The scene, verdict and oven comparison include encoded letterbox or
     // pillarbox bars, at most 3.13% per side. Hold the crop through every cut.
-    const zoom=leaf.matches('#charcoal,#finish-your-chew,#two-cooks')?1.074:1;
+    const zoom=leaf.matches('#charcoal,#finish-your-chew,#pendleton')?1.074:leaf.id==='two-cooks'?1.012:1;
     if(zoom!==1)film.style.setProperty('--rr-film-zoom',zoom);
     for(const [name,v] of Object.entries(plateShape([x,y,w,h],verso,true,zoom)))
      film.style.setProperty('--workshop-'+name,v);
@@ -1171,16 +1175,26 @@ function loadPlate(image) {
   }
   if(image.dataset.art && image.getAttribute('src')!==image.dataset.art)image.src=image.dataset.art;
 }
-function prepareArt(list) {
+function prepareArt(list,ahead=false) {
   if(!root.classList.contains('book-ready'))return;
   for(const i of list){
     const leaf=leaves[i];
     const images=[...leaf.querySelectorAll('img')];
-    if(i===list[0]&&i>=2&&current>=2)images.push(...all('#mapbtn img,.snapshot'));
     for(const image of images){
       if(!wantedArt(image))continue;
-      if(image.dataset.art)loadPlate(image);
+      if(image.dataset.art){
+        image.fetchPriority=ahead?'low':'high';
+        loadPlate(image);
+      }
       image.loading='eager';
+    }
+    leaf.refreshPair?.();
+    if(i===list[0]&&i>=2&&current>=2&&!ahead){
+      for(const image of all('#mapbtn img,.snapshot')){
+        image.fetchPriority='low';
+        if(image.dataset.art)loadPlate(image);
+        image.loading='eager';
+      }
     }
     for(const movie of leaf.querySelectorAll('video[poster]'))still(movie.poster);
   }
@@ -1193,17 +1207,42 @@ for(const leaf of leaves.filter(el=>el.matches('.canyon-leaf,.kitchen-title'))){
   const retry=document.createElement('button');
   retry.type='button';retry.className='art-retry';retry.textContent='Reload illustration';
   retry.hidden=true;
-  leaf.querySelector('.leaf-content').append(retry);
+  const player=leaf.querySelector('.reshoot-film');
+  (player||leaf.querySelector('.leaf-content')).append(retry);
+  if(half){
+    const wipe=half.closest('.wipe'),control=wipe.querySelector('input');
+    let generation=0;
+    const busy=pending=>{
+      control.disabled=pending;
+      wipe.inert=pending;
+      wipe.setAttribute('aria-busy',String(pending));
+      leaf.classList.toggle('pair-pending',pending);
+    };
+    leaf.refreshPair=()=>{
+      const next=++generation;
+      const pair=[sheet,half];
+      if(!pair.every(img=>img.complete && img.naturalWidth && img.hasAttribute('src'))){busy(true);return}
+      Promise.all(pair.map(img=>img.decode().catch(()=>{}))).then(()=>{
+        if(next===generation && !signal.aborted && pair.every(img=>img.complete&&img.naturalWidth&&img.hasAttribute('src')))busy(false)
+      });
+    };
+    busy(true);
+  }
   function refresh(){
     const failed=sheet.dataset.failed==='1' && wantedArt(sheet);
     const other=half?.dataset.failed==='1';
-    leaf.classList.toggle('without-print',failed);
+    leaf.classList.toggle('without-print',failed&&!player);
+    leaf.classList.toggle('missing-still',failed&&!!player);
     leaf.classList.toggle('without-wipe',!!other);
     retry.hidden=!failed&&!other;
+    leaf.refreshPair?.();
     if(leaf.classList.contains('show'))requestAnimationFrame(()=>fitPage(leaf));
   }
   for(const img of [sheet,half].filter(Boolean)){
-    img.addEventListener('error',()=>{img.dataset.failed='1';refresh()},{signal});
+    img.addEventListener('error',()=>{
+      if(!img.hasAttribute('src')||!img.complete||img.naturalWidth)return;
+      img.dataset.failed='1';refresh();
+    },{signal});
     img.addEventListener('load',()=>{img.dataset.failed='';refresh()},{signal});
   }
   retry.onclick=()=>{
@@ -1214,20 +1253,7 @@ for(const leaf of leaves.filter(el=>el.matches('.canyon-leaf,.kitchen-title'))){
       else if(src)img.src=src;
     }
   };
-  let deadline;
-  sheet.showCopy=()=>{
-    if(sheet.hasAttribute('src') && (!sheet.complete || !sheet.naturalWidth))sheet.dataset.failed='1';
-    refresh();
-  };
-  sheet.awaitPrint=()=>{
-    clearTimeout(deadline);
-    deadline=setTimeout(()=>{
-      if(!signal.aborted && leaf.classList.contains('show') && !sheet.complete)sheet.showCopy();
-    },2000);
-  };
 }
-// Release distant sheets once the turn has settled. Keep the reader's chosen
-// loose photograph and the preceding spread for a quick turn back.
 function releaseDistant(list){
  if(motion||(intro&&!atTable)||panel||article)return;
  if(atTable)list=[];
@@ -1237,6 +1263,7 @@ function releaseDistant(list){
    if(art?.hasAttribute('src')&&(!art.dataset.photo||art.dataset.photo==='saddle')){
      art.removeAttribute('srcset');art.removeAttribute('src');
      delete art.dataset.failed;
+     leaf.refreshPair?.();
    }
  });
 }
@@ -1257,7 +1284,7 @@ function readyForTurn(list, crossing=false) {
   }
   if (!work.length) return;
   return new Promise(done => {
-    const timeout = setTimeout(()=>{art.forEach(img=>img.showCopy?.());done()}, 2000);
+    const timeout = setTimeout(done, 2000);
     Promise.all(work).then(()=>{ clearTimeout(timeout); done(); });
   });
 }
@@ -1269,14 +1296,14 @@ function prepareNext(list) {
   nextArt = setTimeout(() => {
     if (article || panel || !root.isConnected || intro) return;
     const end = list[list.length - 1], next = end + (joined(end) ? 2 : 1);
-    if (next <= last) prepareArt(spreadAt(next));
+    if (next <= last) prepareArt(spreadAt(next),true);
     if (end>=last-1 && rearStock) primeRear();
     if (single && (list[0]===0 || list[0]===2)) {
       still(binding.dataset.front);
       still(binding.dataset.reverse);
     }
     const prev=normalize(list[0]-1);
-    if (prev>=2) prepareArt(spreadAt(prev));
+    if (prev>=2) prepareArt(spreadAt(prev),true);
   }, 170);
 }
 signal.addEventListener('abort', () => clearTimeout(nextArt), { once: true });
@@ -1291,10 +1318,6 @@ function visible(n, announce = true, preserve = false) {
     el.classList.toggle('show', list.includes(i));
     if (!preserve && list.includes(i)) readingSurface(el).scrollTop = 0;
   });
-  for(const i of list){
-    const art=leaves[i].querySelector('.printed-leaf');
-    if(art && wantedArt(art) && !art.complete)art.awaitPrint();
-  }
   watchPages(list);
   prepareNext(list);
   if (announce) pageLabel(n);
@@ -1415,7 +1438,7 @@ function swing(direction, ready=false) {
   intro.direction=direction;
   coverControls();
   if (direction>0 && !navigator.connection?.saveData) {
-    if (last>=2) prepareArt(spreadAt(2));
+    if (last>=2) prepareArt(single && last>=3?[2,3]:spreadAt(2),true);
     if (single) {still(binding.dataset.paper,'high');still(binding.dataset.reverse,'high');}
   }
   const state=intro;
@@ -3176,6 +3199,7 @@ async function hideTable(motion=true){
   primeOpening();
   root.classList.add('book-ready');
   prepareArt(spreadAt(0));
+  if(single && !navigator.connection?.saveData && last>=3)prepareArt([3],true);
   if(motion)await approach(true);
   tableControls(false);
   zoomingTable=false;
