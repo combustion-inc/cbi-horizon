@@ -6117,6 +6117,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* This caption runs to two lines on a phone. */
 .rr[data-openings].handset.single.bound .sheets > #dolly-track.five-leaf.dc-cinema .plate-window{aspect-ratio:1024/calc(var(--dc-height) + 30)}
 .rr[data-openings].handset.single #dolly-track .dc-caption{height:13.3cqw}
+.rr[data-openings].handset.single #card-table .dc-caption{font-size:clamp(10px,3.9cqw,19px)}
 /* Keep the last line of a full page clear of the page number. */
 .rr[data-openings].handset.single.bound .sheets > :is(#the-missing-pages,.canyon-leaf):has(p[data-copy]) .phone-number{padding-top:max(.6em,2.4cqw)}
 .rr[data-openings].handset.single.bound .sheets > #first-time.five-leaf .transcript{padding-bottom:.5em}
