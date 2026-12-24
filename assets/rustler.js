@@ -3309,7 +3309,9 @@ const observePrints=new IntersectionObserver(entries=>{
    const b=entry.target;
    if(!entry.isIntersecting||photos.hidden||printGrid.hidden||b.childElementCount)continue;
    observePrints.unobserve(b);
-   b.append(chip(Number(b.dataset.frame)));
+   const i=Number(b.dataset.frame);
+   b.append(primedPrints.get(i)||chip(i));
+   primedPrints.delete(i);
  }
 },{root:printGrid,rootMargin:'215px 0px'});
 let lookaheadId=0;
@@ -3365,14 +3367,13 @@ function disposeGallery(){
  clearTimeout(addressTimer);clearTimeout(photoResize);
  stopPrint();observePrints.disconnect();
  for(const node of [...photoCopies.values(),...smallPrints.values()])if(!node.complete)node.removeAttribute('src');
- photoCopies.clear();smallPrints.clear();cardLinks.clear();
+ photoCopies.clear();smallPrints.clear();cardLinks.clear();primedPrints.clear();
  nearby.replaceChildren();print.replaceChildren();delete print.dataset.frame;
 }
 signal.addEventListener('abort',disposeGallery,{once:true});
 portrait.addEventListener('change',showNeighbors,{signal});
-let primedPile=false;
+const primedPrints=new Map();
 function primePile(){
-  if(primedPile)return;
   if(signal.aborted||document.hidden||!atTable||table.inert||zoomingTable||!photos.hidden||photoRequest)return;
   if(!countPhotos||compactNetwork()||navigator.onLine===false||root.querySelector('dialog[open]'))return;
   const cover=tableBook.querySelector('img');
@@ -3380,23 +3381,17 @@ function primePile(){
     cover.addEventListener('load',primePile,{once:true,signal});
     return;
   }
-  primedPile=true;
-  fullOf(0,'low').decode().catch(()=>{primedPile=false});
+  warmAlbum();
 }
-// Wait for the cover. The remaining instruments need not hold up photograph 1.
 if(startAtTable && !location.hash)requestAnimationFrame(primePile);
 function warmAlbum(){
- if(compactNetwork()||!photos.hidden)return;
- fullOf(photoIndex,'high');
- proofOf(photoIndex);proofOf(wrapPhoto(photoIndex+1));
+  if(compactNetwork()||!photos.hidden||navigator.onLine===false)return;
+  for(let i=photoIndex;i<Math.min(countPhotos,photoIndex+4);i++){
+    if(!primedPrints.has(i))primedPrints.set(i,chip(i));
+  }
 }
 for(const source of [pile,$('.print-stack')].filter(Boolean)){
-  source.addEventListener('pointerdown',()=>{
-    if(!compactNetwork()&&photos.hidden){
-      fullOf(photoIndex,'high');
-      warmAlbum();
-    }
-  },{signal,passive:true});
+  source.addEventListener('pointerdown',warmAlbum,{signal,passive:true});
   source.addEventListener('focus',warmAlbum,{signal});
   source.addEventListener('pointerenter',warmAlbum,{signal,passive:true});
 }
@@ -3576,7 +3571,7 @@ function openPhotos(startVisit=true){
   if(zoomingTable)return;
   const fromBook=!atTable && (startVisit||history.state?.rrBook);
   if(startVisit){
-    try{history.pushState({rrPhotos:true,rrBook:fromBook},'','#photos/'+(photoIndex+1))}catch{}
+    try{history.pushState({rrPhotos:true,rrBook:fromBook,rrPrint:photoIndex},'','#photos/all')}catch{}
   }
   if(fromBook){
     pauseFilms();
@@ -3592,11 +3587,13 @@ function openPhotos(startVisit=true){
   photos.toggleAttribute('data-from-book',!!fromBook);
   root.classList.add('viewing-prints');
   photos.hidden=false;
-  const route=location.hash.split('/')[1];
-  if(route==='all'){
-    photoIndex=wrapPhoto(history.state?.rrPrint||0);
+  const number=Number(location.hash.split('/')[1]);
+  if(!startVisit&&number>=1&&number<=countPhotos){
+    inspectPhoto(number-1);
+  }else{
+    if(!startVisit)photoIndex=wrapPhoto(history.state?.rrPrint||0);
     showAllPhotos();
-  }else inspectPhoto(+route>=1&&+route<=countPhotos?+route-1:startVisit?photoIndex:0);
+  }
 }
 function closePhotos(fromButton=true){
   if(photos.hidden)return;
@@ -3663,7 +3660,7 @@ window.addEventListener('keydown',e=>{
   if(photos.hidden||e.ctrlKey||e.metaKey||e.altKey||e.target===selectSet)return;
   if(!printGrid.hidden){
     const i=thumbnails.indexOf(e.target);
-    if(e.key==='Escape')inspectPhoto(photoIndex);
+    if(e.key==='Escape')closePhotos();
     else if(i>=0&&e.key==='ArrowLeft')thumbnails[wrapPhoto(i-1)].focus();
     else if(i>=0&&e.key==='ArrowRight')thumbnails[wrapPhoto(i+1)].focus();
     else if(i>=0&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
