@@ -2640,27 +2640,16 @@ html:has(.rr.bound) {overscroll-behavior-x:none}
   .rr.single .vertical-film .ink .reel {width:min(55cqw,32vh)}
 }
 
-.rr .volume > :is(.inspect-title,.inspect-plate) {display:none}
-@media screen and (orientation:portrait) and (max-width:820px) {
-  .rr.bound:not(.turning) .fronts:not(.covering) .volume > :is(.inspect-title,.inspect-plate) {
-    display:block;position:absolute;z-index:3;inset:0 auto 0 0;width:50%;height:100%;
-    padding:0;border:0;box-shadow:none;background:none;cursor:zoom-in;touch-action:pinch-zoom;
-  }
-  .rr.bound:not(.turning) .fronts:not(.covering) .volume > .inspect-plate {left:50%}
-  .rr.bound .fronts .volume > [aria-pressed=true] {cursor:zoom-out!important}
-  .rr.bound .camera.fronts:not(.covering):has(.inspect-title[aria-pressed=true]) {transform:scale(1.78) translate(22.7%,-3.5%)}
-  .rr.bound .camera.fronts:not(.covering):has(.inspect-plate[aria-pressed=true]) {transform:scale(1.78) translate(-22.7%,3.5%)}
-  .rr.bound:has(.fronts [aria-pressed=true]) .stepper {bottom:1dvh}
-  @media (prefers-reduced-motion:no-preference) {
-    .rr.bound:not(.turning) .camera.fronts:not(.covering) {transition:transform .32s ease-out}
-  }
+/* On phones the two title leaves are a single route into Chapter I. */
+.rr .volume > .begin-reading {display:none}
+.rr.bound.handset:not(.turning) .fronts:not(.covering) .volume > .begin-reading {
+  display:block;position:absolute;z-index:3;inset:0;width:100%;height:100%;
+  padding:0;border:0;box-shadow:none;background:none;cursor:pointer;
+  touch-action:pinch-zoom;-webkit-tap-highlight-color:transparent
 }
+.rr .begin-reading:focus-visible {outline-offset:-5px}
 .rr.single .excerpt .ink > small {margin-bottom:1.25em}
 .rr.single .excerpt .ink > a {margin-top:1.3em}
-@media (min-aspect-ratio: 3/4) and (orientation:portrait) {
-  .rr.bound .camera.fronts:not(.covering):has(.inspect-title[aria-pressed=true]) {transform:scale(1.41) translate(19%,-2%)}
-  .rr.bound .camera.fronts:not(.covering):has(.inspect-plate[aria-pressed=true]) {transform:scale(1.41) translate(-19%,2%)}
-}
 
 /* A single original photograph crosses the seam. Each moving leaf clips its
    own side. Narrow screens and the article use the complete negative. */

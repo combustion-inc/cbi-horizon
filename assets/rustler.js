@@ -1564,7 +1564,11 @@ function swingRear(dir,instant=false) {
 }
 if(endTurn)endTurn.onclick=()=>{if(idle()&&!magnified()&&!motion&&!rear)swingRear(1)};
 if(rearBoard)rearBoard.onclick=()=>{if(idle()&&!magnified()&&rear)swingRear(rear.direction<0?1:-1)};
-board.onclick=()=>swing(intro?.direction>0 || intro?.loading ? -1:1);
+board.onclick=()=>{
+  // A second tap while the cover is opening must not close it again.
+  if(single && (intro?.direction>0 || intro?.loading))return;
+  swing(intro?.direction>0 || intro?.loading ? -1:1);
+};
 $('.again').onclick=()=>{
   if (intro) {closeNav();swing(-1);return}
   const here=!panel&&!article&&!current;
@@ -1672,25 +1676,14 @@ function advance(dir) {
 }
 // A leaf keeps its original layout and controls for the entire turn.
 let motion = null, grip = null;
-// Keep the title and portrait paired. On small screens either half can be
-// brought close enough to read without starting a turn or losing the angle.
-const inspectors = [$('.inspect-title'), $('.inspect-plate')];
-function inspectPage(button) {
-  if(!single && button===inspectors[1]){
-    const image=leaves[1].querySelector('.title-plate img');
-    image.dataset.full='1';
-    loadPlate(image);
-  }
-  inspectors.forEach(b=>b.setAttribute('aria-pressed', String(b===button)));
-}
-for (const b of inspectors) b.onclick=()=> {
-  if (!motion && !intro) inspectPage(b.getAttribute('aria-pressed')==='false'?b:null);
+// The title and portrait make one opening spread. Leave zoom to a pinch.
+$('.begin-reading').onclick=()=>{
+  if(current<2 && idle() && !intro && !motion && !waiting && !magnified())advance(1);
 };
 function settle() {
   letGo();
   releaseRear();
   waiting=null;
-  inspectPage(null);
   finishCover();
   if (!motion) return;
   cancelAnimationFrame(motion.frame);
@@ -1863,7 +1856,7 @@ function resize() {
   // A browser toolbar changing height during the cover's dwell must not open it.
   if (!rear && (!intro || article || panel || current)) settle();
   // Keep phone pages legible in either orientation. The title and its
-  // facing plate remain a single composition with separate magnification.
+  // facing plate remain a single composition.
   const room = root.getBoundingClientRect();
   const width = room.width || innerWidth;
   const height = Math.min(window.innerHeight, room.height || innerHeight);
@@ -2474,21 +2467,39 @@ function magnification() {
 }
 window.visualViewport?.addEventListener('resize',magnification,{signal});
 magnification();
+// Keep presses on media, comparisons and selection tools out of navigation.
+const leafControl='.aperture,.wipe,.reshoot-film,.alternatives,a,button,input,select,textarea,iframe,video,audio,[contenteditable],[role="button"],[role="slider"]';
+function tapLeaf(leaf,clientX,touch){
+  const rect=leaf.getBoundingClientRect(),x=(clientX-rect.left)/rect.width;
+  if(single && current>=2){
+    if(x<(touch ? .18 : .30))return advance(-1);
+    if(touch && x>.82)return advance(1);
+  }
+  const view=readingSurface(leaf);
+  if(leaf.classList.contains('scrollable') && view.scrollTop+view.clientHeight<view.scrollHeight-4)return readOn(view);
+  advance(single || leaf.dataset.side!=='verso'?1:-1);
+}
 // Vertical touch is exclusively for reading, including at either end of a leaf.
 // Native pan-y scrolls the text and leaves pinch zoom available.
 desk.addEventListener('touchstart',e=>{
   down=null;
-  const el=e.target;
-  if(!idle() || magnified() || e.touches.length!==1 ||
-     el.closest('.wipe,.reshoot-film,.alternatives a,select,iframe,video,audio,a,input,button:not(.front-board):not(.last-turn):not(.rear-board):not(.playline):not(.inspect-title):not(.inspect-plate)')) return;
+  if(!idle() || magnified() || e.touches.length!==1)return;
+  // Mobile Chrome can snap the event target onto a nearby play button when
+  // the finger is on paper. Use the contact point for single-page taps.
+  const t=e.touches[0];
+  const el=single && current>=2 ? document.elementFromPoint(t.clientX,t.clientY) || e.target : e.target;
+  if(el.closest('.wipe,.reshoot-film,.alternatives a,select,iframe,video,audio,a,input,button:not(.front-board):not(.last-turn):not(.rear-board):not(.playline):not(.begin-reading)')) return;
   const {clientX:x,clientY:y,identifier:id}=e.touches[0];
-  down={x,y,id,page:current,time:performance.now()};
+  const leaf=single && current>=2 && !motion && !waiting && !intro && !rear &&
+    !el.closest(leafControl) && el.closest('.sheets > section.show');
+  down={x,y,id,page:current,time:performance.now(),leaf};
 },{signal,passive:true});
 desk.addEventListener('touchmove',e=>{
   if(!down)return;
   if(e.touches.length!==1){down=point=null;return}
   const t=e.touches[0],dx=Math.abs(t.clientX-down.x),dy=Math.abs(t.clientY-down.y);
   if(Math.max(dx,dy)<10)return;
+  down.leaf=null;
   point=null;
   // Once this is a scroll, a sideways drift at the end cannot turn the page.
   if(dy>=dx)down=null;
@@ -2501,6 +2512,15 @@ desk.addEventListener('touchend',e=>{
   const t=e.changedTouches[0];
   if(!t || a.id!==t.identifier)return;
   const dx=t.clientX-a.x,dy=t.clientY-a.y;
+  // Some mobile browsers suppress clicks on body copy. Handle actual taps
+  // here once and disarm the delegated click, even when motion is reduced.
+  if(a.leaf && Math.hypot(dx,dy)<=10){
+    point=null;
+    if(motion || waiting || performance.now()-a.time>550 || window.getSelection()?.isCollapsed===false)return;
+    if(e.cancelable)e.preventDefault();
+    tapLeaf(a.leaf,t.clientX,true);
+    return;
+  }
   const distance=performance.now()-a.time<260?30:Math.min(64,innerWidth*.12);
   if(Math.abs(dx)<distance || Math.abs(dx)<Math.abs(dy)*1.5)return;
   if(e.cancelable)e.preventDefault();
@@ -2508,12 +2528,11 @@ desk.addEventListener('touchend',e=>{
   advance(-Math.sign(dx));
 },{signal,passive:false});
 
-// Keep the middle of a phone page quiet when a reader rests a thumb or
-// stops momentum. The arrows and outer edges always turn in their own direction.
+// Mouse, pen and fallback clicks share the same page-turn logic.
 let point;
 desk.addEventListener('pointerdown',e=>{
   const selecting=largerType && e.pointerType==='mouse' && e.target.closest('.transcript');
-  point=e.isPrimary && e.button===0 && !selecting && !e.target.closest('.aperture,button,input,select,a,video,audio')
+  point=e.isPrimary && e.button===0 && !selecting && !e.target.closest(leafControl)
     ? {x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'} : null;
 },{signal});
 desk.addEventListener('pointercancel',()=>{point=null},{signal});
@@ -2597,17 +2616,10 @@ window.visualViewport?.addEventListener('resize',()=>{if(magnified())dropPage()}
 desk.addEventListener('click',e=>{
   const press=point,leaf=e.target.closest('.sheets > section.show');
   point=null;
-  if(!press || !leaf || intro || motion || !idle() || magnified() ||
-     e.target.closest('.aperture,button,input,select,a,video,audio'))return;
+  if(!press || !leaf || intro || motion || waiting || !idle() || magnified() ||
+     e.target.closest(leafControl))return;
   if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)return;
-  const rect=leaf.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width;
-  if(press.touch && single && current>=2){
-    if(x<.18 || x>.82)advance(x<.5?-1:1);
-    return;
-  }
-  const view=readingSurface(leaf);
-  if(leaf.classList.contains('scrollable') && view.scrollTop+view.clientHeight<view.scrollHeight-4)return readOn(view);
-  advance(single && current>=2 ? (x<.3?-1:1) : leaf.dataset.side==='verso'?-1:1);
+  tapLeaf(leaf,e.clientX,press.touch);
 },{signal});
 
 // The paper and type stay still. Only replace the top portion of the plate
