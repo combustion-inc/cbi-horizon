@@ -60,6 +60,24 @@
     <script src="{{ 'rustler.js' | asset_url }}" fetchpriority="high" defer></script>
     <script>
       {% if page.handle == 'bbq-rustler' and request.design_mode != true %}
+      function rememberRustlerTap(event) {
+        if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const button = event.target.closest?.('button.table-book, button.contact-prints');
+        const table = button?.closest('#rustler.bootstrap.at-table:not([data-ready]) .table-scene');
+        if (!table || table.inert || table.hidden || button.disabled) return;
+        const destination = button.classList.contains('table-book') ? '#cover' : '#photos/all';
+        if (location.hash === destination) return;
+        if (table.dataset.firstTap && location.hash === table.dataset.firstTap) {
+          location.replace(destination);
+        } else if (!location.hash || location.hash === '#table') {
+          location.hash = destination;
+        } else return;
+        table.dataset.firstTap = destination;
+      }
+      document.addEventListener('click', rememberRustlerTap);
+      document.addEventListener('DOMContentLoaded', () => {
+        document.removeEventListener('click', rememberRustlerTap);
+      }, { once:true });
       // This standalone reader goes straight to Shopify checkout. It has no
       // Rebuy cart or Stamped reviews. Use the loaders' existing instance
       // checks to skip both widget bundles without filtering other app scripts.

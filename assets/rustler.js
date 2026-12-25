@@ -95,6 +95,173 @@ function clipFor(box,small,full,low) {
   const width=box.getBoundingClientRect().width*Math.min(window.devicePixelRatio||1,2);
   return small && (width<=1100 || constrainedVideo()) ? small : full;
 }
+// Only a reader's Play gesture can start a transfer. Match the current
+// film URL so an editorial replacement can never play an older cut.
+const startupFilms = new Map([
+  ["https://cdn.shopify.com/videos/c/vp/34a52bb1994742b7aabdd9e4e5b4885e/34a52bb1994742b7aabdd9e4e5b4885e.HD-720p-4.5Mbps-105699668.mp4",["https://cdn.shopify.com/videos/c/o/v/1e927aeed1274cd1a7b79712fd11cc06.mp4",5974332,65.81575]],
+  ["https://cdn.shopify.com/videos/c/vp/5473165014a94bc4bef79696acc6bdde/5473165014a94bc4bef79696acc6bdde.HD-1080p-7.2Mbps-106407326.mp4",["https://cdn.shopify.com/videos/c/o/v/a39bf6f45bda4c6bb9cb8c5c7d616732.mp4",2101576,27.77775]],
+  ["https://cdn.shopify.com/videos/c/vp/2fff757b0af7488d8a356466134ae375/2fff757b0af7488d8a356466134ae375.HD-1080p-7.2Mbps-106407367.mp4",["https://cdn.shopify.com/videos/c/o/v/5afa88a7058a421dbf080403915dc554.mp4",6378857,80.747333]],
+  ["https://cdn.shopify.com/videos/c/vp/65cde57fc88c437fb918b820b82f2734/65cde57fc88c437fb918b820b82f2734.HD-1080p-3.3Mbps-106103527.mp4",["https://cdn.shopify.com/videos/c/o/v/a3fc94661a0c4a97adf127bc83c6e73c.mp4",4959584,64.230833]],
+  ["https://cdn.shopify.com/videos/c/vp/3877e64539684915b8f07d44423fee9c/3877e64539684915b8f07d44423fee9c.HD-720p-2.1Mbps-106407351.mp4",["https://cdn.shopify.com/videos/c/o/v/b0a94bc4246644939ff1fd74ec329430.mp4",2247784,30.864167]],
+  ["https://cdn.shopify.com/videos/c/vp/67441da2361a4f44a82e4d6015188df5/67441da2361a4f44a82e4d6015188df5.HD-720p-2.1Mbps-106407430.mp4",["https://cdn.shopify.com/videos/c/o/v/cdc152df434a4c1f958cc7e021cc7afc.mp4",5534028,75.5755]],
+  ["https://cdn.shopify.com/videos/c/vp/3a2e24d76a0c45b3b5d15c2a411b9ef0/3a2e24d76a0c45b3b5d15c2a411b9ef0.HD-1080p-4.8Mbps-106407340.mp4",["https://cdn.shopify.com/videos/c/o/v/4e2c62733fc1499d9002bc8552916875.mp4",4686405,56.056]],
+  ["https://cdn.shopify.com/videos/c/vp/08314fe70d2a44f39c783d24d2aafb88/08314fe70d2a44f39c783d24d2aafb88.HD-720p-3.0Mbps-106407400.mp4",["https://cdn.shopify.com/videos/c/o/v/743c951be5d641b1a67706125ac31308.mp4",5171599,71.32125]]
+]);
+const activeTransfers = new WeakMap();
+function releaseTransfer(v) {
+  activeTransfers.get(v)?.close();
+}
+function startClip(v, box, small, full, low, onFailure) {
+  releaseTransfer(v);
+  const regular = clipFor(box,small,full,low);
+  const stream = startupFilms.get(full);
+  if (!stream || !window.performance?.getEntriesByType) {
+    v.src=regular;
+    return;
+  }
+  const startup = document.readyState !== 'complete' ||
+    performance.now()-(performance.getEntriesByType('navigation')[0]?.loadEventEnd || 0)<2200;
+  const slow = lightPrint || constrainedVideo(3);
+  const observed = !navigator.connection?.downlink && startup &&
+    performance.getEntriesByType('resource').some(e =>
+      /\/assets\/rustler\.js\?/.test(e.name) && e.responseStart && e.responseEnd-e.responseStart>480);
+  if (!startup || !(slow || observed || constrainedVideo(7))) {
+    v.src=regular;
+    return;
+  }
+  const [url,size,duration]=stream;
+  const type='video/mp4; codecs="avc1.64001f,mp4a.40.2"';
+  const Media=window.MediaSource || window.ManagedMediaSource;
+  if (!Media?.isTypeSupported?.(type) || !window.ReadableStream) {
+    v.src=regular;
+    return;
+  }
+  const ctrl=new AbortController();
+  const options={signal:ctrl.signal};
+  const managed=Media===window.ManagedMediaSource;
+  const wasRemoteDisabled=v.disableRemotePlayback;
+  let source,link,timeout;
+  function close(){
+    if(ctrl.signal.aborted)return;
+    clearTimeout(timeout);
+    ctrl.abort();
+    activeTransfers.delete(v);
+    signal.removeEventListener('abort',close);
+    if(link)URL.revokeObjectURL(link);
+    if(managed)v.disableRemotePlayback=wasRemoteDisabled;
+  }
+  // A seek outside the buffered portion, or a CDN/decoder failure,
+  // hands the same position back to the normal native player.
+  function native(){
+    if(ctrl.signal.aborted)return;
+    const at=v.currentTime, resume=!v.paused || !!v.error;
+    close();
+    if(!resume)v.preload='auto';
+    v.src=regular;
+    if(at>0)v.currentTime=at;
+    if(resume)v.play().catch(onFailure);
+  }
+  function watch(){
+    if(ctrl.signal.aborted)return;
+    clearTimeout(timeout);
+    timeout=setTimeout(native,10000);
+  }
+  async function fill(){
+    const buffer=source.addSourceBuffer(type);
+    source.duration=duration;
+    const append=bytes=>new Promise((done,fail)=>{
+      if(ctrl.signal.aborted)return fail();
+      buffer.onupdateend=done;
+      buffer.onerror=buffer.onabort=fail;
+      buffer.appendBuffer(bytes);
+    });
+    // While the store is still loading, request short, adjacent byte
+    // ranges. Append in file order, then stream the rest in one request.
+    let offset=0;
+    const part=async(n)=>{
+      const first=offset,end=n?Math.min(first+n,size):size;
+      offset=end;
+      const range='bytes='+first+'-'+(n?end-1:'');
+      const res=await fetch(url,{headers:{Range:range},priority:'high',...options});
+      if(res.status!==206)throw Error('No range');
+      if(!n)return res.body.getReader();
+      const data=await res.arrayBuffer();
+      if(data.byteLength!==end-first)throw Error('Short range');
+      watch();
+      return data;
+    };
+    // One small initial buffer is enough on ordinary mobile data.
+    // The slower tier needs coverage through the first 15s of contention.
+    const limited=slow || observed;
+    const lanes=limited ? 6 : 4;
+    const steps=limited ? [31,24,26,34,44,64] : [36,54];
+    const lengths=steps.flatMap(kib=>Array(lanes).fill(kib*1024));
+    const prefix=lengths.reduce((sum,n)=>sum+n,0);
+    if(prefix>=size)throw Error('Short film');
+    const requests=[];
+    function issue(){
+      if(ctrl.signal.aborted || requests.length>lengths.length)return;
+      // The last request has no end offset. Never overlap a range.
+      const request=part(lengths[requests.length]);
+      requests.push(request);
+      request.then(issue,native);
+    }
+    for(let i=0;i<lanes;i++)issue();
+    const head=await Promise.all(requests.slice(0,lanes));
+    if(ctrl.signal.aborted)return;
+    await append(await new Blob(head).arrayBuffer());
+    for(let i=lanes;i<lengths.length;i++){
+      if(ctrl.signal.aborted)return;
+      await append(await requests[i]);
+    }
+    if(ctrl.signal.aborted)return;
+    const reader=await requests[lengths.length];
+    let count=prefix;
+    const bytes=new Uint8Array(32768);
+    let used=0;
+    while(!ctrl.signal.aborted){
+      const {done,value}=await reader.read();
+      if(done)break;
+      watch();
+      count+=value.length;
+      // Coalesce tiny network packets into a single decoder update.
+      if(used+value.length<bytes.length){
+        bytes.set(value,used);
+        used+=value.length;
+      }else{
+        if(used){
+          const batch=new Uint8Array(used+value.length);
+          batch.set(bytes.subarray(0,used));
+          batch.set(value,used);
+          await append(batch);
+          used=0;
+        }else await append(value);
+      }
+    }
+    if(ctrl.signal.aborted)return;
+    if(count!==size)throw Error('Incomplete film');
+    if(used)await append(bytes.subarray(0,used));
+    clearTimeout(timeout);
+    source.endOfStream();
+  }
+  try{
+    source=new Media();
+    link=URL.createObjectURL(source);
+    activeTransfers.set(v,{close,native});
+    signal.addEventListener('abort',close,{once:true});
+    if(managed)v.disableRemotePlayback=true;
+    window.addEventListener('pagehide',e=>{
+      if(!e.persisted)close();
+    },options);
+    source.addEventListener('sourceopen',()=>fill().catch(native),{once:true,...options});
+    v.addEventListener('seeking',()=>{
+      if(source.readyState!=='open' || !v.buffered.length)return;
+      if(v.currentTime>v.buffered.end(v.buffered.length-1))native();
+    },options);
+    v.src=link;
+    watch();
+  }catch{close();v.src=regular}
+}
 for (const film of all('.reshoot-film')) {
   const q=s=>film.querySelector(s),v=q('video'),seek=q('input'),wide=q('.wide');
   const sync=()=>{
@@ -129,7 +296,7 @@ for (const film of all('.reshoot-film')) {
     }
     const fromRetry=document.activeElement===q('.warning');
     filmWarning(false);
-    if(!v.hasAttribute('src'))v.src=clipFor(film,v.dataset.compact,v.dataset.filmSrc,v.dataset.low);
+    if(!v.hasAttribute('src'))startClip(v,film,v.dataset.compact,v.dataset.filmSrc,v.dataset.low,fail);
     film.classList.add('active','waiting');
     film.setAttribute('aria-busy','true');
     if(fromRetry)q('.toggle').focus({preventScroll:true});
@@ -141,6 +308,7 @@ for (const film of all('.reshoot-film')) {
     }
   };
   film.resetFilm=()=>{
+    releaseTransfer(v);
     v.pause();
     if(document.fullscreenElement===film)document.exitFullscreen().catch(()=>{});
     if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen?.();
@@ -150,7 +318,7 @@ for (const film of all('.reshoot-film')) {
     if(v.hasAttribute('src')){v.removeAttribute('src');v.preload='none';v.load();}
     sync();
   };
-  q('.warning').onclick=()=>{v.src=v.canPlayType('application/vnd.apple.mpegurl') && v.dataset.hls && v.src!==v.dataset.hls ? v.dataset.hls : v.dataset.filmSrc;v.load();play()};
+  q('.warning').onclick=()=>{releaseTransfer(v);v.src=v.canPlayType('application/vnd.apple.mpegurl') && v.dataset.hls && v.src!==v.dataset.hls ? v.dataset.hls : v.dataset.filmSrc;v.load();play()};
   q('.start').onclick=e=>{
     play();
     if(!e.detail && film.classList.contains('active') && q('.warning').hidden)q('.toggle').focus({preventScroll:true});
@@ -188,7 +356,7 @@ for (const film of all('.reshoot-film')) {
   },{signal});
   v.ontimeupdate=sync;
   v.onloadedmetadata=()=>{if(isFinite(v.duration))seek.max=v.duration;sync()};
-  v.onerror=fail;
+  v.onerror=e=>activeTransfers.has(v)?activeTransfers.get(v).native():fail(e);
   v.onplay=v.onpause=()=>{
     if(v.paused)ready();
     film.classList.toggle('playing',!v.paused);
@@ -955,10 +1123,14 @@ if(compare)compare.addEventListener('click',ev=>{
     });
   }
   function load(){
+    const failedOnce=failed;
+    releaseTransfer(movie);
     failed=false;
     note.hidden=false;note.textContent='Loading…';play.textContent='Pause';
     seek.disabled=true;
-    movie.src=clipFor(movie,compare.dataset.otherCompact,compare.dataset.other);resume();
+    if(failedOnce)movie.src=clipFor(movie,compare.dataset.otherCompact,compare.dataset.other);
+    else startClip(movie,movie,compare.dataset.otherCompact,compare.dataset.other,null,issue);
+    resume();
   }
   function toggle(){
     if(failed)load();
@@ -970,6 +1142,7 @@ if(compare)compare.addEventListener('click',ev=>{
     closed=true;
     signal.removeEventListener('abort',dismiss);
     movie.onerror=movie.onloadedmetadata=movie.onloadeddata=movie.onplaying=movie.onpause=movie.onended=movie.onseeked=movie.ontimeupdate=null;
+    releaseTransfer(movie);
     movie.pause();movie.removeAttribute('src');movie.load();
     if(panel.open)panel.close();
     panel.remove();
@@ -983,7 +1156,7 @@ if(compare)compare.addEventListener('click',ev=>{
   movie.onplaying=()=>{if(!failed){note.hidden=true;play.textContent='Pause'}};
   movie.onpause=()=>{if(!failed){play.textContent='Play';progress()}};
   movie.onended=()=>{play.textContent='Replay';progress()};
-  movie.onerror=issue;
+  movie.onerror=()=>activeTransfers.has(movie)?activeTransfers.get(movie).native():issue();
   movie.ontimeupdate=progress;
   const level=q('.sun-volume');
   const setMuteLabel=()=>{level.textContent=movie.muted?'Unmute':'Mute'};
@@ -1321,7 +1494,7 @@ function prepareNext(list) {
   if (navigator.connection?.saveData) return;
   nextArt = setTimeout(() => {
     if (article || panel || !root.isConnected || intro) return;
-    if (lightPrint && $('.reshoot-film.active'))return;
+    if ($('.reshoot-film.active,.suns-view[open]'))return;
     const end = list[list.length - 1], next = end + (joined(end) ? 2 : 1);
     if (next <= last) prepareArt(spreadAt(next),true);
     if (end>=last-1 && rearStock) primeRear();
@@ -1331,7 +1504,7 @@ function prepareNext(list) {
     }
     const prev=normalize(list[0]-1);
     if (prev>=2) prepareArt(spreadAt(prev),true);
-  }, lightPrint && list.some(i=>leaves[i].querySelector('.reshoot-film'))?1500:170);
+  }, (lightPrint || constrainedVideo(7)) && list.some(i=>leaves[i].querySelector('.reshoot-film'))?1500:170);
 }
 signal.addEventListener('abort', () => clearTimeout(nextArt), { once: true });
 function visible(n, announce = true, preserve = false) {
